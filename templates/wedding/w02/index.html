@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Աննա և Դավիթ — Հարսանյաց հրավեր</title>
+  <!-- Ձևանմուշի օրինակ․ Google-ում չի երևում -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 19 հունիսի, 2027">
+  <meta name="theme-color" content="#f1eee6">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+Armenian:wght@300;400&family=Noto+Sans+Armenian:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       Once · W02 «Սերը՝ դա…»
+       Հիմնական գույնը փոխելու համար փոխեք միայն --accent-ը։
+       ========================================================= */
+    :root {
+      --accent: #5b6534;        /* ձիթապտղի (olive) կանաչ */
+      --accent-soft: #8a9160;
+      --paper: #f1eee6;         /* թղթի կաթնագույն ֆոն */
+      --ink: #2a2a25;
+      --muted: #6b6a60;
+      --serif: "Cormorant Garamond", "Noto Serif Armenian", Georgia, serif;
+      --mono: "IBM Plex Mono", "Noto Sans Armenian", ui-monospace, monospace;
+      --script: "Great Vibes", cursive;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: var(--mono); font-weight: 300; color: var(--ink); line-height: 1.65; font-size: 14px;
+      /* Համակարգչում՝ մուգ մշուշոտ ֆոն, մեջտեղում հեռախոսի լայնությամբ հրավերը */
+      background: #3b3d33 url("photo2.jpg") center / cover fixed;
+    }
+    body::before { content: ""; position: fixed; inset: 0; background: rgba(40,42,34,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .card { max-width: 460px; margin: 0 auto; background: var(--paper); overflow: hidden; position: relative; min-height: 100vh; box-shadow: 0 0 60px rgba(0,0,0,.35); }
+    .sec { position: relative; padding: 56px 28px; text-align: center; }
+    .caps { font-family: var(--serif); text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: 1.15rem; }
+    html[lang="hy"] .caps { font-family: "Noto Serif Armenian", serif; font-weight: 300; font-size: 1rem; }
+    .script { font-family: var(--script); color: var(--accent); font-weight: 400; line-height: 1; }
+    .text { max-width: 32ch; margin: 0 auto; }
+
+    /* ---------- Լեզուների փոխանջատիչ ---------- */
+    .lang { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; gap: 2px; background: rgba(241,238,230,.9); border: 1px solid rgba(91,101,52,.35); border-radius: 999px; padding: 3px; }
+    .lang button { font: 400 11px/1 var(--mono); letter-spacing: .06em; border: 0; background: none; color: var(--accent); padding: 7px 9px; border-radius: 999px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+
+    /* ---------- 1. Սերը՝ դա… ---------- */
+    .hero { padding-top: 72px; }
+    .hero__title { text-align: left; margin-bottom: 18px; }
+    .lovewall { position: relative; height: 380px; margin: 0 -28px; }
+    .lovewall__lines { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; overflow: hidden; pointer-events: none; }
+    .lovewall__lines span { white-space: nowrap; font-size: 3.4rem; opacity: .85; transform: translateX(-12%); }
+    .lovewall__lines span:nth-child(even) { transform: translateX(-30%); }
+    .polaroid { position: absolute; left: 50%; top: 50%; width: 62%; transform: translate(-50%,-50%) rotate(-3deg); background: #fff; padding: 8px 8px 30px; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+    .polaroid img { aspect-ratio: 4/5; object-fit: cover; width: 100%; filter: grayscale(1) contrast(1.05); }
+    .hero__sub { margin-top: 26px; text-align: right; }
+
+    /* ---------- 2. Ծրար ---------- */
+    .envelope { position: relative; width: 100%; max-width: 330px; margin: 120px auto 10px; aspect-ratio: 1.45; transform: rotate(-4deg); }
+    .envelope__back { position: absolute; inset: 0; background: var(--accent); border-radius: 4px; }
+    .envelope__letter { position: absolute; left: 10%; right: 10%; top: -34%; height: 92%; background: #fbfaf6; padding: 16px 14px; font-size: 11.5px; line-height: 1.55; box-shadow: 0 2px 10px rgba(0,0,0,.12); transform: rotate(5deg); }
+    .envelope__front { position: absolute; inset: 0; background: linear-gradient(to top right, #4f582c 50%, transparent 50.5%) left / 50.5% 100% no-repeat, linear-gradient(to top left, #535d2f 50%, transparent 50.5%) right / 50.5% 100% no-repeat; border-radius: 0 0 4px 4px; }
+    .envelope__front::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, #5f6937 40%); clip-path: polygon(0 100%, 50% 42%, 100% 100%); }
+    .envelope__sign { position: absolute; right: 12%; bottom: 10%; font-size: 1.5rem; color: #e9e6d6; transform: rotate(-4deg); }
+
+    /* ---------- 3. Օրացույց ---------- */
+    .cal { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 0 -28px; }
+    .cal > div { padding: 8px 0 10px; border-right: 1px solid var(--ink); position: relative; }
+    .cal > div:last-child { border-right: 0; }
+    .cal__wd { font-family: var(--serif); text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; border-bottom: 1px solid var(--ink); padding-bottom: 6px; margin: 0 -1px; }
+    html[lang="hy"] .cal__wd { font-family: "Noto Serif Armenian", serif; font-size: .7rem; }
+    .cal__m { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; color: var(--muted); }
+    .cal__d { font-family: var(--serif); font-size: 4.2rem; line-height: 1; font-weight: 400; }
+    .circle { position: absolute; left: 50%; top: 50%; width: 125%; height: 130%; transform: translate(-50%,-50%); overflow: visible; pointer-events: none; }
+    .circle path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 2s ease .3s; }
+    .is-visible .circle path { stroke-dashoffset: 0; }
+    .save { font-size: 2rem; margin: 30px 0 22px; color: var(--ink); }
+
+    /* ---------- 4. Հասցեներ ---------- */
+    .wave { display: block; width: calc(100% + 56px); margin: 34px -28px 0; height: 60px; }
+    .wave path { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+    .place { margin-top: 26px; }
+    .place__time { font-family: var(--serif); font-size: 2rem; color: var(--accent); line-height: 1; }
+    .place__what { margin: 6px 0 2px; }
+    .place__name { font-weight: 400; }
+    .btn { display: inline-block; margin-top: 14px; padding: 10px 22px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: none; cursor: pointer; transition: background .3s, color .3s; }
+    .btn:hover, .btn:focus-visible { background: var(--accent); color: var(--paper); }
+    .photo-tall { width: 68%; margin: 46px auto 0; transform: rotate(2deg); }
+    .photo-tall img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+
+    /* ---------- 5. Ցանկություններ ---------- */
+    .wishes__title { font-size: 2.6rem; margin-bottom: 26px; }
+    .wish { position: relative; width: 82%; padding: 22px 26px; margin-bottom: 26px; font-size: 12.5px; line-height: 1.55; }
+    .wish:nth-child(even) { margin-left: auto; }
+    .wish::before, .wish::after { content: ""; position: absolute; inset: 0; border: 1.3px solid var(--accent); border-radius: 46% 54% 44% 56% / 58% 42% 58% 42%; }
+    .wish::after { inset: 3px -4px -2px 4px; transform: rotate(-2deg); border-radius: 52% 48% 56% 44% / 44% 60% 40% 56%; opacity: .75; }
+    .wish__n { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+
+    /* ---------- 6. Կապ ---------- */
+    .contact { position: relative; background: #fbfaf6; padding: 30px 22px 24px; margin: 30px 6px 0; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .clip { position: absolute; left: 16px; top: -14px; width: 16px; height: 42px; border: 2px solid #9c9a92; border-radius: 10px; }
+    .contact__title { font-size: 2.2rem; margin-bottom: 12px; }
+    .icons { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+    .icons a { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+    .icons svg { width: 18px; height: 18px; fill: var(--paper); }
+
+    /* ---------- 7. Cheers + RSVP ---------- */
+    .cheers { position: relative; padding-top: 30px; }
+    .cheers__lines { margin: 0 -28px; transform: rotate(-6deg); }
+    .cheers__lines span { display: block; white-space: nowrap; font-size: 3rem; line-height: 1.15; }
+    .cheers__lines span:nth-child(2) { transform: translateX(-18%); }
+    .rsvp-title { margin: 34px 0 6px; }
+    .rsvp { text-align: left; margin-top: 22px; display: grid; gap: 14px; }
+    .rsvp fieldset { border: 0; display: grid; gap: 8px; }
+    .rsvp legend { margin-bottom: 8px; font-weight: 400; }
+    .radio { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+    .radio input { accent-color: var(--accent); width: 17px; height: 17px; }
+    .field { width: 100%; font: 300 14px/1.4 var(--mono); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b9b6aa; padding: 10px 2px; border-radius: 0; }
+    .field:focus { outline: none; border-bottom-color: var(--accent); }
+    .field.is-invalid { border-bottom-color: #a33; }
+    .rsvp__row { display: grid; grid-template-columns: 1fr 110px; gap: 14px; }
+    .rsvp .btn { justify-self: center; padding: 13px 34px; background: var(--accent); color: var(--paper); }
+    .rsvp .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .rsvp__error { color: #a33; font-size: 12px; min-height: 1em; text-align: center; }
+    .rsvp__ok { margin-top: 20px; color: var(--accent); }
+
+    /* ---------- 8. Վերջ ---------- */
+    .final { padding: 40px 0 0; }
+    .final__photo { position: relative; width: 74%; }
+    .final__photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 45% 50%; filter: grayscale(1) contrast(1.05); }
+    .final__with { position: absolute; right: -27%; bottom: 8%; text-align: left; }
+    .final__with b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: .8; letter-spacing: .02em; }
+    .final__with i { display: block; font-family: var(--script); font-style: normal; color: var(--accent); font-size: 2.4rem; margin: -6px 0 0 40px; }
+    .final__names { padding: 30px 28px 40px; }
+    .made { display: block; text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 26px; text-decoration: none; }
+    .made span:last-child { font-family: var(--script); color: var(--accent); font-size: 1.2rem; }
+
+    /* Հայտնվելու անիմացիա */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .circle path { stroke-dashoffset: 0; transition: none; } }
+
+    /* Փոքր հեռախոսներ */
+    @media (max-width: 360px) {
+      .sec { padding: 48px 20px; }
+      .cal, .lovewall, .cheers__lines { margin-left: -20px; margin-right: -20px; }
+      .wave { width: calc(100% + 40px); margin-left: -20px; }
+      .cal__d { font-size: 3.4rem; }
+      .wish { width: 92%; }
+    }
+    /* Համակարգչում ֆոնը չշարժվի iOS-ում (fixed-ը այնտեղ չի աշխատում) */
+    @media (max-width: 480px) { body { background: var(--paper); } body::before { display: none; } .card { box-shadow: none; } }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Լեզու -->
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="hy">ՀԱՅ</button>
+    <button type="button" data-lang="ru">РУС</button>
+    <button type="button" data-lang="en">ENG</button>
+  </div>
+
+  <!-- 1. Սերը՝ դա… -->
+  <section class="sec hero">
+    <h1 class="caps hero__title" data-i18n="love">Սերը՝ դա…</h1>
+    <div class="lovewall">
+      <div class="lovewall__lines script" aria-hidden="true">
+        <span>I love you I love you I love you</span>
+        <span>I love you I love you I love you</span>
+        <span>I love you I love you I love you</span>
+        <span>I love you I love you I love you</span>
+      </div>
+      <figure class="polaroid"><img src="photo1.jpg" alt="Աննա և Դավիթ" width="735" height="902"></figure>
+    </div>
+    <p class="caps hero__sub reveal" data-i18n="dreams">…մեր համատեղ երազանքները</p>
+
+    <!-- 2. Ծրար՝ հրավերի տեքստով -->
+    <div class="envelope reveal">
+      <div class="envelope__back"></div>
+      <div class="envelope__letter" data-i18n="letter">Կատարվեց անհավանականը․ մեր անսահման սերը պատճառ դարձավ հավաքելու բոլոր հարազատներին և ընկերներին միասին։<br><br>Սիրով հրավիրում ենք Ձեզ նշելու մեզ համար ամենակարևոր օրը՝ մեր հարսանիքը։</div>
+      <div class="envelope__front"></div>
+      <span class="envelope__sign script">Anna &amp; David</span>
+    </div>
+  </section>
+
+  <!-- 3. Օրացույց -->
+  <section class="sec reveal" style="padding-top:20px">
+    <div class="cal">
+      <div><p class="cal__wd" data-i18n="fri">Ուրբաթ</p><p class="cal__m" data-i18n="month">Հունիսի</p><p class="cal__d">18</p></div>
+      <div>
+        <p class="cal__wd" data-i18n="sat">Շաբաթ</p><p class="cal__m" data-i18n="month">Հունիսի</p><p class="cal__d">19</p>
+        <svg class="circle" viewBox="0 0 140 160" aria-hidden="true"><path d="M78 12C40 6 14 40 16 82c2 44 36 70 70 64 34-6 50-44 44-82C124 30 96 8 64 14 48 17 36 26 30 34"/></svg>
+      </div>
+      <div><p class="cal__wd" data-i18n="sun">Կիրակի</p><p class="cal__m" data-i18n="month">Հունիսի</p><p class="cal__d">20</p></div>
+    </div>
+    <p class="script save">save our date!</p>
+    <p class="text" data-i18n="intro">Սպասում ենք Ձեզ 2027 թվականի հունիսի 19-ին։ Օրը կսկսենք եկեղեցում, իսկ հետո կշարունակենք ջերմ երեկոյով ռեստորանում։</p>
+
+    <!-- 4. Հասցեներ -->
+    <svg class="wave" viewBox="0 0 460 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c40-30 70 18 110 6s50-40 90-30 40 38 90 30 60-34 100-26 50 26 70 14"/></svg>
+
+    <div class="place reveal">
+      <p class="place__time">14:00</p>
+      <p class="caps place__what" data-i18n="ceremony">Պսակադրություն</p>
+      <p class="place__name" data-i18n="church">Սուրբ Աննա եկեղեցի</p>
+      <p data-i18n="churchAddr">Երևան, Աբովյան փողոց</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St+Anna+Church+Yerevan" data-i18n="map">Քարտեզ</a>
+    </div>
+    <div class="place reveal">
+      <p class="place__time">18:00</p>
+      <p class="caps place__what" data-i18n="party">Հարսանյաց երեկո</p>
+      <p class="place__name" data-i18n="rest">«Ֆլորենցիա» ռեստորան</p>
+      <p data-i18n="restAddr">Երևան, Բարբյուսի փ. 64/2</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Florence+restaurant+Barbyusi+64%2F2+Yerevan" data-i18n="map">Քարտեզ</a>
+    </div>
+
+    <figure class="photo-tall reveal"><img src="photo2.jpg" alt="" width="736" height="907" loading="lazy"></figure>
+  </section>
+
+  <!-- 5. Ցանկություններ -->
+  <section class="sec">
+    <h2 class="caps wishes__title" style="font-size:1.2rem" data-i18n="wishesT">Մեր փոքրիկ խնդրանքները</h2>
+    <div class="wishes">
+      <p class="wish reveal"><span class="wish__n">1</span><span data-i18n="w1">Նվերի հարցում մի՛ մտահոգվեք․ ծրարը կօգնի իրականացնել մեր համատեղ երազանքները։</span></p>
+      <p class="wish reveal"><span class="wish__n">2</span><span data-i18n="w2">Ծաղիկների փոխարեն կուրախանանք մեկ սպիտակ վարդի․ այդպես մենք կունենանք մեկ մեծ ու գեղեցիկ ծաղկեփունջ։</span></p>
+      <p class="wish reveal"><span class="wish__n">3</span><span data-i18n="w3">Կուրախանանք, եթե Ձեր հագուստում լինեն բնական երանգներ՝ կաթնագույն, բեժ և ձիթապտղի կանաչ։</span></p>
+      <p class="wish reveal"><span class="wish__n">4</span><span data-i18n="w4">Մեր փոքրիկ հյուրերի համար կլինի առանձին անկյուն և անիմատորներ, որպեսզի ծնողները նույնպես վայելեն տոնը։</span></p>
+    </div>
+
+    <!-- 6. Կապ -->
+    <div class="contact reveal">
+      <span class="clip" aria-hidden="true"></span>
+      <h2 class="caps" style="margin-bottom:10px" data-i18n="contactT">Կապ</h2>
+      <p class="text" data-i18n="contact">Բոլոր հարցերի համար կարող եք դիմել մեր կազմակերպչին՝</p>
+      <p style="margin-top:6px;font-weight:400" data-i18n="org">Մարիամ</p>
+      <!-- Իրական պատվերում #-ի փոխարեն դրեք կազմակերպչի Telegram/WhatsApp հղումը -->
+      <div class="icons">
+        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.8 14.3l-.4 4 -1.5-4.7 10.4-6.6-8.5 7.3z"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Cheers + հաստատում (RSVP) -->
+  <section class="sec cheers">
+    <div class="cheers__lines script" aria-hidden="true">
+      <span>Cheers! Cheers! Cheers! Cheers!</span>
+      <span>Cheers! Cheers! Cheers! Cheers!</span>
+    </div>
+    <h2 class="caps rsvp-title reveal" data-i18n="rsvpT">Խնդրում ենք հաստատել Ձեր ներկայությունը</h2>
+    <p class="reveal" style="color:var(--muted)" data-i18n="rsvpUntil">մինչև հունիսի 1-ը</p>
+
+    <form class="rsvp reveal" id="rsvp-form" novalidate>
+      <fieldset>
+        <legend data-i18n="q1">Կկարողանա՞ք մասնակցել</legend>
+        <label class="radio"><input type="radio" name="attending" value="yes" checked><span data-i18n="yes">Այո, սիրով կգամ</span></label>
+        <label class="radio"><input type="radio" name="attending" value="no"><span data-i18n="no">Ցավոք, չեմ կարողանա</span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="q2">Ո՞ւմ կողմից եք</legend>
+        <label class="radio"><input type="radio" name="side" value="bride" checked><span data-i18n="bride">Հարսի</span></label>
+        <label class="radio"><input type="radio" name="side" value="groom"><span data-i18n="groom">Փեսայի</span></label>
+      </fieldset>
+      <div class="rsvp__row">
+        <input class="field" type="text" name="name" id="rsvp-name" autocomplete="name" required data-i18n-ph="name" placeholder="Անուն, ազգանուն">
+        <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" data-i18n-ph="guests" placeholder="Քանի՞ հոգի">
+      </div>
+      <textarea class="field" name="message" rows="3" data-i18n-ph="msg" placeholder="Մաղթանք (ըստ ցանկության)"></textarea>
+      <input type="hidden" name="lang" id="rsvp-lang" value="hy">
+      <p class="rsvp__error" id="rsvp-error" role="alert"></p>
+      <button class="btn" type="submit" id="rsvp-submit" data-i18n="send">Ուղարկել</button>
+    </form>
+    <p class="rsvp__ok" id="rsvp-ok" hidden data-i18n="thanks">Շնորհակալություն, Ձեր պատասխանն ընդունված է։</p>
+  </section>
+
+  <!-- 8. With love -->
+  <footer class="final">
+    <div class="final__photo reveal">
+      <img src="photo1.jpg" alt="" width="735" height="902" loading="lazy">
+      <p class="final__with" aria-hidden="true"><b>WITH</b><i>Love</i></p>
+    </div>
+    <p class="caps final__names" data-i18n="names">Աննա և Դավիթ</p>
+    <a class="made" href="../../../" target="_blank" rel="noopener"><span data-i18n="made">Ստեղծված է</span> <span>Once</span></a>
+  </footer>
+</div>
+
+<script>
+  // Google Sheets-ի հասցեն (Apps Script)։ Դատարկ է՝ փորձնական ռեժիմ։
+  var FORM_ENDPOINT = "";
+
+  // ---------- Թարգմանություններ ----------
+  // Տեքստ փոխելու համար փոխեք այստեղ՝ երեք լեզուներով։
+  var T = {
+    hy: {
+      title: "Աննա և Դավիթ — Հարսանյաց հրավեր",
+      love: "Սերը՝ դա…", dreams: "…մեր համատեղ երազանքները",
+      letter: "Կատարվեց անհավանականը․ մեր անսահման սերը պատճառ դարձավ հավաքելու բոլոր հարազատներին և ընկերներին միասին։<br><br>Սիրով հրավիրում ենք Ձեզ նշելու մեզ համար ամենակարևոր օրը՝ մեր հարսանիքը։",
+      fri: "Ուրբաթ", sat: "Շաբաթ", sun: "Կիրակի", month: "Հունիսի",
+      intro: "Սպասում ենք Ձեզ 2027 թվականի հունիսի 19-ին։ Օրը կսկսենք եկեղեցում, իսկ հետո կշարունակենք ջերմ երեկոյով ռեստորանում։",
+      ceremony: "Պսակադրություն", church: "Սուրբ Աննա եկեղեցի", churchAddr: "Երևան, Աբովյան փողոց",
+      party: "Հարսանյաց երեկո", rest: "«Ֆլորենցիա» ռեստորան", restAddr: "Երևան, Բարբյուսի փ. 64/2", map: "Քարտեզ",
+      wishesT: "Մեր փոքրիկ խնդրանքները",
+      w1: "Նվերի հարցում մի՛ մտահոգվեք․ ծրարը կօգնի իրականացնել մեր համատեղ երազանքները։",
+      w2: "Ծաղիկների փոխարեն կուրախանանք մեկ սպիտակ վարդի․ այդպես մենք կունենանք մեկ մեծ ու գեղեցիկ ծաղկեփունջ։",
+      w3: "Կուրախանանք, եթե Ձեր հագուստում լինեն բնական երանգներ՝ կաթնագույն, բեժ և ձիթապտղի կանաչ։",
+      w4: "Մեր փոքրիկ հյուրերի համար կլինի առանձին անկյուն և անիմատորներ, որպեսզի ծնողները նույնպես վայելեն տոնը։",
+      contactT: "Կապ", contact: "Բոլոր հարցերի համար կարող եք դիմել մեր կազմակերպչին՝", org: "Մարիամ",
+      rsvpT: "Խնդրում ենք հաստատել Ձեր ներկայությունը", rsvpUntil: "մինչև հունիսի 1-ը",
+      q1: "Կկարողանա՞ք մասնակցել", yes: "Այո, սիրով կգամ", no: "Ցավոք, չեմ կարողանա",
+      q2: "Ո՞ւմ կողմից եք", bride: "Հարսի", groom: "Փեսայի",
+      name: "Անուն, ազգանուն", guests: "Քանի՞ հոգի", msg: "Մաղթանք (ըստ ցանկության)", send: "Ուղարկել",
+      sending: "Ուղարկվում է…", err: "Խնդրում ենք գրել Ձեր անունը և ազգանունը", fail: "Ինչ-որ բան սխալ գնաց։ Փորձեք կրկին։",
+      thanks: "Շնորհակալություն, Ձեր պատասխանն ընդունված է։", names: "Աննա և Դավիթ", made: "Ստեղծված է"
+    },
+    ru: {
+      title: "Анна и Давид — Приглашение на свадьбу",
+      love: "Любовь — это…", dreams: "…совместные мечты",
+      letter: "Случилось невероятное: наша безграничная любовь стала поводом собрать всех родных и близких вместе.<br><br>Приглашаем вас отметить самый важный для нас день — нашу свадьбу.",
+      fri: "Пятница", sat: "Суббота", sun: "Воскресенье", month: "Июня",
+      intro: "Ждём вас 19 июня 2027 года. День начнётся в церкви, а продолжится тёплым вечером в ресторане.",
+      ceremony: "Венчание", church: "Церковь Святой Анны", churchAddr: "Ереван, ул. Абовяна",
+      party: "Свадебный вечер", rest: "Ресторан «Флоренция»", restAddr: "Ереван, ул. Барбюса 64/2", map: "Карта",
+      wishesT: "Наши маленькие просьбы",
+      w1: "Не ломайте голову над подарком: конверт поможет исполнить наши совместные мечты.",
+      w2: "Вместо букетов будем рады одной белой розе — так у нас получится один большой и красивый букет.",
+      w3: "Будем рады, если в ваших нарядах будут природные оттенки: молочный, бежевый и оливковый.",
+      w4: "Для наших маленьких гостей будет отдельный уголок с аниматорами, чтобы родители тоже могли насладиться праздником.",
+      contactT: "Контакты", contact: "По всем вопросам вы можете обращаться к нашему организатору:", org: "Мариам",
+      rsvpT: "Пожалуйста, подтвердите ваше присутствие", rsvpUntil: "до 1 июня",
+      q1: "Сможете ли вы прийти?", yes: "Да, с радостью приду", no: "К сожалению, не смогу",
+      q2: "С чьей вы стороны?", bride: "Невесты", groom: "Жениха",
+      name: "Имя и фамилия", guests: "Гостей", msg: "Пожелание (по желанию)", send: "Отправить",
+      sending: "Отправляется…", err: "Пожалуйста, укажите имя и фамилию", fail: "Что-то пошло не так. Попробуйте ещё раз.",
+      thanks: "Спасибо, ваш ответ получен!", names: "Анна и Давид", made: "Создано в"
+    },
+    en: {
+      title: "Anna & David — Wedding invitation",
+      love: "Love is…", dreams: "…shared dreams",
+      letter: "Something wonderful happened: our endless love became the reason to bring all our family and friends together.<br><br>We warmly invite you to celebrate the most important day of our lives, our wedding.",
+      fri: "Friday", sat: "Saturday", sun: "Sunday", month: "June",
+      intro: "We look forward to seeing you on June 19, 2027. The day begins at the church and continues with a warm evening at the restaurant.",
+      ceremony: "Wedding ceremony", church: "St. Anna Church", churchAddr: "Abovyan St, Yerevan",
+      party: "Wedding reception", rest: "Florence Restaurant", restAddr: "64/2 Barbyus St, Yerevan", map: "Map",
+      wishesT: "A few little wishes",
+      w1: "Please don't worry about gifts: an envelope will help make our shared dreams come true.",
+      w2: "Instead of bouquets, we'd love one white rose from each of you, so together they become one big, beautiful bouquet.",
+      w3: "We'd be happy to see natural tones in your outfits: cream, beige and olive green.",
+      w4: "Our little guests will have their own corner with entertainers, so parents can enjoy the celebration too.",
+      contactT: "Contacts", contact: "For any questions, please contact our wedding planner:", org: "Mariam",
+      rsvpT: "Please confirm your attendance", rsvpUntil: "by June 1",
+      q1: "Will you be able to come?", yes: "Yes, with pleasure", no: "Sadly, I can't make it",
+      q2: "Whose guest are you?", bride: "Bride's", groom: "Groom's",
+      name: "Full name", guests: "Guests", msg: "A wish for us (optional)", send: "Send",
+      sending: "Sending…", err: "Please enter your full name", fail: "Something went wrong. Please try again.",
+      thanks: "Thank you, we've received your reply!", names: "Anna & David", made: "Made with"
+    }
+  };
+
+  var lang = "hy";
+  function setLang(l) {
+    if (!T[l]) l = "hy";
+    lang = l;
+    var d = T[l];
+    document.documentElement.lang = l;
+    document.title = d.title;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (d[k]) el.innerHTML = d[k]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.placeholder = d[el.getAttribute("data-i18n-ph")]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+    document.getElementById("rsvp-lang").value = l;
+    try { localStorage.setItem("once-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+  // Լեզուն՝ հղումից (?lang=ru), նախկին ընտրությունից կամ հեռախոսի լեզվից
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang"), saved = null;
+    try { saved = localStorage.getItem("once-lang"); } catch (e) {}
+    var nav = (navigator.language || "").slice(0, 2);
+    setLang(q || saved || (nav === "ru" ? "ru" : nav === "en" ? "en" : "hy"));
+  })();
+
+  // ---------- Հայտնվելու անիմացիա ----------
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-visible"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // ---------- Հաստատում (RSVP) ----------
+  (function () {
+    var form = document.getElementById("rsvp-form"), name = document.getElementById("rsvp-name"),
+        guests = document.getElementById("rsvp-guests"), err = document.getElementById("rsvp-error"),
+        btn = document.getElementById("rsvp-submit"), ok = document.getElementById("rsvp-ok");
+    form.querySelectorAll('input[name="attending"]').forEach(function (r) {
+      r.addEventListener("change", function () { var no = form.attending.value === "no"; guests.disabled = no; if (no) guests.value = ""; });
+    });
+    name.addEventListener("input", function () { name.classList.remove("is-invalid"); err.textContent = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (name.value.trim().length < 2) { name.classList.add("is-invalid"); err.textContent = T[lang].err; name.focus(); return; }
+      if (!FORM_ENDPOINT) { done(); return; } // փորձնական ռեժիմ
+      btn.disabled = true; btn.textContent = T[lang].sending;
+      fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+        .then(done)
+        .catch(function () { err.textContent = T[lang].fail; btn.disabled = false; btn.textContent = T[lang].send; });
+    });
+    function done() { form.hidden = true; ok.hidden = false; }
+  })();
+</script>
+</body>
+</html>
