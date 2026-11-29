@@ -49,10 +49,6 @@
     .script { font-family: var(--script); color: var(--accent); font-weight: 400; line-height: 1; }
     .text { max-width: 32ch; margin: 0 auto; }
 
-    /* ---------- Լեզուների փոխանջատիչ ---------- */
-    .lang { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; gap: 2px; background: rgba(241,238,230,.9); border: 1px solid rgba(91,101,52,.35); border-radius: 999px; padding: 3px; }
-    .lang button { font: 400 11px/1 var(--mono); letter-spacing: .06em; border: 0; background: none; color: var(--accent); padding: 7px 9px; border-radius: 999px; cursor: pointer; }
-    .lang button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 
     /* ---------- 1. Սերը՝ դա… ---------- */
     .hero { padding-top: 72px; }
@@ -166,7 +162,7 @@
       .wave { width: 100%; margin: 48px 0 0; height: 70px; }
       .places { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 820px; margin: 0 auto; }
       .photo-tall { width: 38%; margin-top: 64px; }
-      .wishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 900px; margin: 0 auto; }
+      .wishes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; max-width: 680px; margin: 0 auto; }
       .wish, .wish:nth-child(even) { width: auto; margin: 0; min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
       .wish:nth-child(2) { margin-top: 40px; }
       .cheers__lines { margin: 0 -72px; }
@@ -193,13 +189,6 @@
 <body>
 <div class="card">
 
-  <!-- Լեզու -->
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="hy">ՀԱՅ</button>
-    <button type="button" data-lang="ru">РУС</button>
-    <button type="button" data-lang="en">ENG</button>
-  </div>
-
   <!-- 1. Սերը՝ դա… -->
   <section class="sec hero">
     <div class="hero__left">
@@ -220,7 +209,7 @@
     <!-- 2. Ծրար՝ հրավերի տեքստով -->
     <div class="envelope reveal">
       <div class="envelope__back"></div>
-      <div class="envelope__letter" data-i18n="letter">Կատարվեց անհավանականը․ մեր անսահման սերը պատճառ դարձավ հավաքելու բոլոր հարազատներին և ընկերներին միասին։<br><br>Սիրով հրավիրում ենք Ձեզ նշելու մեզ համար ամենակարևոր օրը՝ մեր հարսանիքը։</div>
+      <div class="envelope__letter" data-i18n="letter">Մեր սիրո պատմությունը շարունակվում է, և այս գեղեցիկ օրը մենք ուզում ենք կիսել մեզ ամենահարազատ մարդկանց հետ։<br><br>Սիրով հրավիրում ենք Ձեզ մեր հարսանիքին։</div>
       <div class="envelope__front"></div>
       <span class="envelope__sign script">Anna &amp; David</span>
     </div>
@@ -271,7 +260,6 @@
     <div class="wishes">
       <p class="wish reveal"><span class="wish__n">1</span><span data-i18n="w1"></span></p>
       <p class="wish reveal"><span class="wish__n">2</span><span data-i18n="w2"></span></p>
-      <p class="wish reveal"><span class="wish__n">3</span><span data-i18n="w3"></span></p>
     </div>
   </section>
 
@@ -328,15 +316,14 @@
     hy: {
       title: "Աննա և Դավիթ — Հարսանյաց հրավեր",
       love: "Սերը՝ դա…", dreams: "…մեր համատեղ երազանքները",
-      letter: "Կատարվեց անհավանականը․ մեր անսահման սերը պատճառ դարձավ հավաքելու բոլոր հարազատներին և ընկերներին միասին։<br><br>Սիրով հրավիրում ենք Ձեզ նշելու մեզ համար ամենակարևոր օրը՝ մեր հարսանիքը։",
+      letter: "Մեր սիրո պատմությունը շարունակվում է, և այս գեղեցիկ օրը մենք ուզում ենք կիսել մեզ ամենահարազատ մարդկանց հետ։<br><br>Սիրով հրավիրում ենք Ձեզ մեր հարսանիքին։",
       fri: "Ուրբաթ", sat: "Շաբաթ", sun: "Կիրակի", month: "Հունիսի",
       intro: "Սպասում ենք Ձեզ 2027 թվականի հունիսի 19-ին։ Օրը կսկսենք Սաղմոսավանքում, իսկ հետո կշարունակենք ջերմ երեկոյով ռեստորանում։",
       ceremony: "Պսակադրություն", church: "Սաղմոսավանք", churchAddr: "գ. Սաղմոսավան, Արագածոտնի մարզ",
       party: "Հարսանյաց երեկո", rest: "«Ֆլորենցիա» ռեստորան", restAddr: "Երևան, Բարբյուսի փ. 64/2", map: "Քարտեզ",
       wishesT: "Մեր փոքրիկ խնդրանքները",
-      w1: "Ծաղկեփնջի փոխարեն բերեք մեկ սպիտակ վարդ․ երեկոյի վերջում դրանք կդառնան մեր ընդհանուր ծաղկեփունջը։",
-      w2: "Դրես-կոդ՝ բնական երանգներ․ կաթնագույն, բեժ և ձիթապտղի կանաչ։ Խնդրում ենք խուսափել սպիտակից․ դա հարսի գույնն է։",
-      w3: "Փոքրիկ հյուրերի համար կլինի առանձին խաղասենյակ և անիմատորներ, որպեսզի ծնողները նույնպես հանգիստ վայելեն երեկոն։",
+      w1: "Դրես-կոդ՝ բնական, մեղմ երանգներ․ կաթնագույն, բեժ և ձիթապտղի կանաչ։ Խնդրում ենք խուսափել սպիտակից․ դա հարսի գույնն է։",
+      w2: "Փոքրիկ հյուրերի համար կլինի առանձին խաղասենյակ և անիմատորներ, որպեսզի ծնողները նույնպես հանգիստ վայելեն երեկոն։",
       rsvpT: "Խնդրում ենք հաստատել Ձեր ներկայությունը", rsvpUntil: "մինչև հունիսի 1-ը",
       q1: "Կկարողանա՞ք մասնակցել", yes: "Այո, սիրով կգամ", no: "Ցավոք, չեմ կարողանա",
       q2: "Ո՞ւմ կողմից եք", bride: "Հարսի", groom: "Փեսայի",
@@ -348,15 +335,14 @@
     ru: {
       title: "Анна и Давид — Приглашение на свадьбу",
       love: "Любовь — это…", dreams: "…совместные мечты",
-      letter: "Случилось невероятное: наша безграничная любовь стала поводом собрать всех родных и близких вместе.<br><br>Приглашаем вас отметить самый важный для нас день — нашу свадьбу.",
+      letter: "Наша история любви продолжается, и этот прекрасный день мы хотим разделить с самыми близкими людьми.<br><br>С любовью приглашаем вас на нашу свадьбу.",
       fri: "Пятница", sat: "Суббота", sun: "Воскресенье", month: "Июня",
       intro: "Ждём вас 19 июня 2027 года. День начнётся в Сагмосаванке, а продолжится тёплым вечером в ресторане.",
       ceremony: "Венчание", church: "Монастырь Сагмосаванк", churchAddr: "с. Сагмосаван, Арагацотнская обл.",
       party: "Свадебный вечер", rest: "Ресторан «Флоренция»", restAddr: "Ереван, ул. Барбюса 64/2", map: "Карта",
       wishesT: "Наши маленькие просьбы",
-      w1: "Вместо букета принесите одну белую розу: в конце вечера они станут нашим общим букетом.",
-      w2: "Дресс-код: природные оттенки — молочный, бежевый и оливковый. Пожалуйста, не выбирайте белый: это цвет невесты.",
-      w3: "Для маленьких гостей будет отдельная игровая комната с аниматорами, чтобы родители тоже могли спокойно насладиться вечером.",
+      w1: "Дресс-код: мягкие природные оттенки — молочный, бежевый и оливковый. Пожалуйста, не выбирайте белый: это цвет невесты.",
+      w2: "Для маленьких гостей будет отдельная игровая комната с аниматорами, чтобы родители тоже могли спокойно насладиться вечером.",
       rsvpT: "Пожалуйста, подтвердите ваше присутствие", rsvpUntil: "до 1 июня",
       q1: "Сможете ли вы прийти?", yes: "Да, с радостью приду", no: "К сожалению, не смогу",
       q2: "С чьей вы стороны?", bride: "Невесты", groom: "Жениха",
@@ -368,15 +354,14 @@
     en: {
       title: "Anna & David — Wedding invitation",
       love: "Love is…", dreams: "…shared dreams",
-      letter: "Something wonderful happened: our endless love became the reason to bring all our family and friends together.<br><br>We warmly invite you to celebrate the most important day of our lives, our wedding.",
+      letter: "Our love story continues, and we would like to share this beautiful day with the people closest to our hearts.<br><br>We warmly invite you to our wedding.",
       fri: "Friday", sat: "Saturday", sun: "Sunday", month: "June",
       intro: "We look forward to seeing you on June 19, 2027. The day begins at Saghmosavank and continues with a warm evening at the restaurant.",
       ceremony: "Wedding ceremony", church: "Saghmosavank Monastery", churchAddr: "Saghmosavan village, Aragatsotn",
       party: "Wedding reception", rest: "Florence Restaurant", restAddr: "64/2 Barbyus St, Yerevan", map: "Map",
       wishesT: "A few little wishes",
-      w1: "Instead of a bouquet, please bring a single white rose. By the end of the evening, they will become our shared bouquet.",
-      w2: "Dress code: natural tones such as cream, beige and olive green. Please avoid white, it is reserved for the bride.",
-      w3: "Our little guests will have their own playroom with entertainers, so parents can relax and enjoy the evening too.",
+      w1: "Dress code: soft natural tones such as cream, beige and olive green. Please avoid white, it is reserved for the bride.",
+      w2: "Our little guests will have their own playroom with entertainers, so parents can relax and enjoy the evening too.",
       rsvpT: "Please confirm your attendance", rsvpUntil: "by June 1",
       q1: "Will you be able to come?", yes: "Yes, with pleasure", no: "Sadly, I can't make it",
       q2: "Whose guest are you?", bride: "Bride's", groom: "Groom's",
@@ -396,18 +381,10 @@
     document.title = d.title;
     document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (d[k]) el.innerHTML = d[k]; });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.placeholder = d[el.getAttribute("data-i18n-ph")]; });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
     document.getElementById("rsvp-lang").value = l;
-    try { localStorage.setItem("once-lang", l); } catch (e) {}
   }
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
-  // Լեզուն՝ հղումից (?lang=ru), նախկին ընտրությունից կամ հեռախոսի լեզվից
-  (function () {
-    var q = new URLSearchParams(location.search).get("lang"), saved = null;
-    try { saved = localStorage.getItem("once-lang"); } catch (e) {}
-    var nav = (navigator.language || "").slice(0, 2);
-    setLang(q || saved || (nav === "ru" ? "ru" : nav === "en" ? "en" : "hy"));
-  })();
+  // Հաճախորդի համար միայն հայերեն։ Թարգմանությունները պահված են վերևում՝ հետագայի համար։
+  setLang("hy");
 
   // ---------- Հայտնվելու անիմացիա ----------
   (function () {
