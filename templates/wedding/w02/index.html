@@ -9,6 +9,8 @@
   <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 19 հունիսի, 2027">
   <meta name="theme-color" content="#f1eee6">
 
+  <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+Armenian:wght@300;400&family=Noto+Sans+Armenian:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
@@ -39,6 +41,7 @@
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
 
+    [hidden] { display: none !important; }
     .card { max-width: 460px; margin: 0 auto; background: var(--paper); overflow: hidden; position: relative; min-height: 100vh; box-shadow: 0 0 60px rgba(0,0,0,.35); }
     .sec { position: relative; padding: 56px 28px; text-align: center; }
     .caps { font-family: var(--serif); text-transform: uppercase; letter-spacing: .14em; font-weight: 400; font-size: 1.15rem; }
@@ -86,7 +89,9 @@
     /* ---------- 4. Հասցեներ ---------- */
     .wave { display: block; width: calc(100% + 56px); margin: 34px -28px 0; height: 60px; }
     .wave path { fill: none; stroke: var(--accent); stroke-width: 1.6; }
-    .place { margin-top: 26px; }
+    .place { margin-top: 34px; }
+    .place__photo { width: 82%; max-width: 340px; margin: 0 auto 18px; border-radius: 999px 999px 0 0; overflow: hidden; }
+    .place__photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: saturate(.7) sepia(.08); }
     .place__time { font-family: var(--serif); font-size: 2rem; color: var(--accent); line-height: 1; }
     .place__what { margin: 6px 0 2px; }
     .place__name { font-weight: 400; }
@@ -97,19 +102,12 @@
 
     /* ---------- 5. Ցանկություններ ---------- */
     .wishes__title { font-size: 2.6rem; margin-bottom: 26px; }
-    .wish { position: relative; width: 82%; padding: 22px 26px; margin-bottom: 26px; font-size: 12.5px; line-height: 1.55; }
+    .wish { position: relative; width: 86%; padding: 28px 32px; margin-bottom: 26px; font-size: 12.5px; line-height: 1.55; }
     .wish:nth-child(even) { margin-left: auto; }
     .wish::before, .wish::after { content: ""; position: absolute; inset: 0; border: 1.3px solid var(--accent); border-radius: 46% 54% 44% 56% / 58% 42% 58% 42%; }
     .wish::after { inset: 3px -4px -2px 4px; transform: rotate(-2deg); border-radius: 52% 48% 56% 44% / 44% 60% 40% 56%; opacity: .75; }
     .wish__n { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--accent); line-height: 1; margin-bottom: 4px; }
 
-    /* ---------- 6. Կապ ---------- */
-    .contact { position: relative; background: #fbfaf6; padding: 30px 22px 24px; margin: 30px 6px 0; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
-    .clip { position: absolute; left: 16px; top: -14px; width: 16px; height: 42px; border: 2px solid #9c9a92; border-radius: 10px; }
-    .contact__title { font-size: 2.2rem; margin-bottom: 12px; }
-    .icons { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-    .icons a { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-    .icons svg { width: 18px; height: 18px; fill: var(--paper); }
 
     /* ---------- 7. Cheers + RSVP ---------- */
     .cheers { position: relative; padding-top: 30px; }
@@ -128,17 +126,20 @@
     .rsvp__row { display: grid; grid-template-columns: 1fr 110px; gap: 14px; }
     .rsvp .btn { justify-self: center; padding: 13px 34px; background: var(--accent); color: var(--paper); }
     .rsvp .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .rsvp .btn.is-sent, .rsvp .btn:disabled { background: var(--accent); border-color: var(--accent); opacity: 1; cursor: default; }
+    .rsvp :disabled { opacity: .7; }
     .rsvp__error { color: #a33; font-size: 12px; min-height: 1em; text-align: center; }
     .rsvp__ok { margin-top: 20px; color: var(--accent); }
 
     /* ---------- 8. Վերջ ---------- */
     .final { padding: 40px 0 0; }
-    .final__photo { position: relative; width: 74%; }
+    .final__row { display: flex; align-items: flex-end; gap: 18px; padding-right: 22px; }
+    .final__photo { flex: 0 0 62%; }
     .final__photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 45% 50%; filter: grayscale(1) contrast(1.05); }
-    .final__with { position: absolute; right: -27%; bottom: 8%; text-align: left; }
+    .final__with { padding-bottom: 6px; text-align: left; }
     .final__with b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: .8; letter-spacing: .02em; }
     .final__with i { display: block; font-family: var(--script); font-style: normal; color: var(--accent); font-size: 2.4rem; margin: -6px 0 0 40px; }
-    .final__names { padding: 30px 28px 40px; }
+    .final__names { padding: 30px 28px 40px; text-align: center; }
     .made { display: block; text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 26px; text-decoration: none; }
     .made span:last-child { font-family: var(--script); color: var(--accent); font-size: 1.2rem; }
 
@@ -147,6 +148,36 @@
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .circle path { stroke-dashoffset: 0; transition: none; } }
 
+    /* ---------- Համակարգիչ (լայն էկրան) ---------- */
+    @media (min-width: 960px) {
+      body { font-size: 15px; }
+      .card { max-width: 1080px; margin: 40px auto; min-height: 0; }
+      .sec { padding: 80px 72px; }
+      .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-top: 90px; }
+      .lovewall { margin: 0 -24px 0 -72px; height: 460px; }
+      .lovewall__lines span { font-size: 4.2rem; }
+      .polaroid { width: 64%; }
+      .hero__sub { text-align: left; margin-top: 0; }
+      .envelope { margin-top: 140px; max-width: 400px; }
+      .envelope__letter { font-size: 12.5px; padding: 22px 20px; }
+      .when { text-align: center; }
+      .cal { max-width: 640px; margin: 0 auto; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+      .cal__d { font-size: 5rem; }
+      .wave { width: 100%; margin: 48px 0 0; height: 70px; }
+      .places { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 820px; margin: 0 auto; }
+      .photo-tall { width: 38%; margin-top: 64px; }
+      .wishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 900px; margin: 0 auto; }
+      .wish, .wish:nth-child(even) { width: auto; margin: 0; min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
+      .wish:nth-child(2) { margin-top: 40px; }
+      .cheers__lines { margin: 0 -72px; }
+      .cheers__lines span { font-size: 4rem; }
+      .rsvp, .rsvp-title { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .final__row { max-width: 640px; margin: 0 auto; padding: 0; gap: 28px; }
+      .final__photo { flex-basis: 58%; }
+      .final__with b { font-size: 3.6rem; }
+      .final__with i { font-size: 3.2rem; }
+      .final__names { font-size: 1.3rem; }
+    }
     /* Փոքր հեռախոսներ */
     @media (max-width: 360px) {
       .sec { padding: 48px 20px; }
@@ -171,6 +202,7 @@
 
   <!-- 1. Սերը՝ դա… -->
   <section class="sec hero">
+    <div class="hero__left">
     <h1 class="caps hero__title" data-i18n="love">Սերը՝ դա…</h1>
     <div class="lovewall">
       <div class="lovewall__lines script" aria-hidden="true">
@@ -181,6 +213,8 @@
       </div>
       <figure class="polaroid"><img src="photo1.jpg" alt="Աննա և Դավիթ" width="735" height="902"></figure>
     </div>
+    </div>
+    <div class="hero__right">
     <p class="caps hero__sub reveal" data-i18n="dreams">…մեր համատեղ երազանքները</p>
 
     <!-- 2. Ծրար՝ հրավերի տեքստով -->
@@ -190,10 +224,11 @@
       <div class="envelope__front"></div>
       <span class="envelope__sign script">Anna &amp; David</span>
     </div>
+    </div>
   </section>
 
   <!-- 3. Օրացույց -->
-  <section class="sec reveal" style="padding-top:20px">
+  <section class="sec when reveal" style="padding-top:20px">
     <div class="cal">
       <div><p class="cal__wd" data-i18n="fri">Ուրբաթ</p><p class="cal__m" data-i18n="month">Հունիսի</p><p class="cal__d">18</p></div>
       <div>
@@ -208,19 +243,23 @@
     <!-- 4. Հասցեներ -->
     <svg class="wave" viewBox="0 0 460 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c40-30 70 18 110 6s50-40 90-30 40 38 90 30 60-34 100-26 50 26 70 14"/></svg>
 
-    <div class="place reveal">
-      <p class="place__time">14:00</p>
-      <p class="caps place__what" data-i18n="ceremony">Պսակադրություն</p>
-      <p class="place__name" data-i18n="church">Սուրբ Աննա եկեղեցի</p>
-      <p data-i18n="churchAddr">Երևան, Աբովյան փողոց</p>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St+Anna+Church+Yerevan" data-i18n="map">Քարտեզ</a>
-    </div>
-    <div class="place reveal">
-      <p class="place__time">18:00</p>
-      <p class="caps place__what" data-i18n="party">Հարսանյաց երեկո</p>
-      <p class="place__name" data-i18n="rest">«Ֆլորենցիա» ռեստորան</p>
-      <p data-i18n="restAddr">Երևան, Բարբյուսի փ. 64/2</p>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Florence+restaurant+Barbyusi+64%2F2+Yerevan" data-i18n="map">Քարտեզ</a>
+    <div class="places">
+      <div class="place reveal">
+        <figure class="place__photo"><img src="church.jpg" alt="Սաղմոսավանք" width="736" height="920" loading="lazy"></figure>
+        <p class="place__time">14:00</p>
+        <p class="caps place__what" data-i18n="ceremony">Պսակադրություն</p>
+        <p class="place__name" data-i18n="church">Սաղմոսավանք</p>
+        <p data-i18n="churchAddr">գ. Սաղմոսավան, Արագածոտնի մարզ</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=40.380536,44.396672" data-i18n="map">Քարտեզ</a>
+      </div>
+      <div class="place reveal">
+        <figure class="place__photo"><img src="restaurant.jpg" alt="Ռեստորան" width="1200" height="900" loading="lazy"></figure>
+        <p class="place__time">18:00</p>
+        <p class="caps place__what" data-i18n="party">Հարսանյաց երեկո</p>
+        <p class="place__name" data-i18n="rest">«Ֆլորենցիա» ռեստորան</p>
+        <p data-i18n="restAddr">Երևան, Բարբյուսի փ. 64/2</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Florence+restaurant+Barbyusi+64%2F2+Yerevan" data-i18n="map">Քարտեզ</a>
+      </div>
     </div>
 
     <figure class="photo-tall reveal"><img src="photo2.jpg" alt="" width="736" height="907" loading="lazy"></figure>
@@ -230,23 +269,9 @@
   <section class="sec">
     <h2 class="caps wishes__title" style="font-size:1.2rem" data-i18n="wishesT">Մեր փոքրիկ խնդրանքները</h2>
     <div class="wishes">
-      <p class="wish reveal"><span class="wish__n">1</span><span data-i18n="w1">Նվերի հարցում մի՛ մտահոգվեք․ ծրարը կօգնի իրականացնել մեր համատեղ երազանքները։</span></p>
-      <p class="wish reveal"><span class="wish__n">2</span><span data-i18n="w2">Ծաղիկների փոխարեն կուրախանանք մեկ սպիտակ վարդի․ այդպես մենք կունենանք մեկ մեծ ու գեղեցիկ ծաղկեփունջ։</span></p>
-      <p class="wish reveal"><span class="wish__n">3</span><span data-i18n="w3">Կուրախանանք, եթե Ձեր հագուստում լինեն բնական երանգներ՝ կաթնագույն, բեժ և ձիթապտղի կանաչ։</span></p>
-      <p class="wish reveal"><span class="wish__n">4</span><span data-i18n="w4">Մեր փոքրիկ հյուրերի համար կլինի առանձին անկյուն և անիմատորներ, որպեսզի ծնողները նույնպես վայելեն տոնը։</span></p>
-    </div>
-
-    <!-- 6. Կապ -->
-    <div class="contact reveal">
-      <span class="clip" aria-hidden="true"></span>
-      <h2 class="caps" style="margin-bottom:10px" data-i18n="contactT">Կապ</h2>
-      <p class="text" data-i18n="contact">Բոլոր հարցերի համար կարող եք դիմել մեր կազմակերպչին՝</p>
-      <p style="margin-top:6px;font-weight:400" data-i18n="org">Մարիամ</p>
-      <!-- Իրական պատվերում #-ի փոխարեն դրեք կազմակերպչի Telegram/WhatsApp հղումը -->
-      <div class="icons">
-        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.8 14.3l-.4 4 -1.5-4.7 10.4-6.6-8.5 7.3z"/></svg></a>
-        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
-      </div>
+      <p class="wish reveal"><span class="wish__n">1</span><span data-i18n="w1"></span></p>
+      <p class="wish reveal"><span class="wish__n">2</span><span data-i18n="w2"></span></p>
+      <p class="wish reveal"><span class="wish__n">3</span><span data-i18n="w3"></span></p>
     </div>
   </section>
 
@@ -284,8 +309,8 @@
 
   <!-- 8. With love -->
   <footer class="final">
-    <div class="final__photo reveal">
-      <img src="photo1.jpg" alt="" width="735" height="902" loading="lazy">
+    <div class="final__row reveal">
+      <figure class="final__photo"><img src="photo1.jpg" alt="" width="735" height="902" loading="lazy"></figure>
       <p class="final__with" aria-hidden="true"><b>WITH</b><i>Love</i></p>
     </div>
     <p class="caps final__names" data-i18n="names">Աննա և Դավիթ</p>
@@ -305,63 +330,60 @@
       love: "Սերը՝ դա…", dreams: "…մեր համատեղ երազանքները",
       letter: "Կատարվեց անհավանականը․ մեր անսահման սերը պատճառ դարձավ հավաքելու բոլոր հարազատներին և ընկերներին միասին։<br><br>Սիրով հրավիրում ենք Ձեզ նշելու մեզ համար ամենակարևոր օրը՝ մեր հարսանիքը։",
       fri: "Ուրբաթ", sat: "Շաբաթ", sun: "Կիրակի", month: "Հունիսի",
-      intro: "Սպասում ենք Ձեզ 2027 թվականի հունիսի 19-ին։ Օրը կսկսենք եկեղեցում, իսկ հետո կշարունակենք ջերմ երեկոյով ռեստորանում։",
-      ceremony: "Պսակադրություն", church: "Սուրբ Աննա եկեղեցի", churchAddr: "Երևան, Աբովյան փողոց",
+      intro: "Սպասում ենք Ձեզ 2027 թվականի հունիսի 19-ին։ Օրը կսկսենք Սաղմոսավանքում, իսկ հետո կշարունակենք ջերմ երեկոյով ռեստորանում։",
+      ceremony: "Պսակադրություն", church: "Սաղմոսավանք", churchAddr: "գ. Սաղմոսավան, Արագածոտնի մարզ",
       party: "Հարսանյաց երեկո", rest: "«Ֆլորենցիա» ռեստորան", restAddr: "Երևան, Բարբյուսի փ. 64/2", map: "Քարտեզ",
       wishesT: "Մեր փոքրիկ խնդրանքները",
-      w1: "Նվերի հարցում մի՛ մտահոգվեք․ ծրարը կօգնի իրականացնել մեր համատեղ երազանքները։",
-      w2: "Ծաղիկների փոխարեն կուրախանանք մեկ սպիտակ վարդի․ այդպես մենք կունենանք մեկ մեծ ու գեղեցիկ ծաղկեփունջ։",
-      w3: "Կուրախանանք, եթե Ձեր հագուստում լինեն բնական երանգներ՝ կաթնագույն, բեժ և ձիթապտղի կանաչ։",
-      w4: "Մեր փոքրիկ հյուրերի համար կլինի առանձին անկյուն և անիմատորներ, որպեսզի ծնողները նույնպես վայելեն տոնը։",
-      contactT: "Կապ", contact: "Բոլոր հարցերի համար կարող եք դիմել մեր կազմակերպչին՝", org: "Մարիամ",
+      w1: "Ծաղկեփնջի փոխարեն բերեք մեկ սպիտակ վարդ․ երեկոյի վերջում դրանք կդառնան մեր ընդհանուր ծաղկեփունջը։",
+      w2: "Դրես-կոդ՝ բնական երանգներ․ կաթնագույն, բեժ և ձիթապտղի կանաչ։ Խնդրում ենք խուսափել սպիտակից․ դա հարսի գույնն է։",
+      w3: "Փոքրիկ հյուրերի համար կլինի առանձին խաղասենյակ և անիմատորներ, որպեսզի ծնողները նույնպես հանգիստ վայելեն երեկոն։",
       rsvpT: "Խնդրում ենք հաստատել Ձեր ներկայությունը", rsvpUntil: "մինչև հունիսի 1-ը",
       q1: "Կկարողանա՞ք մասնակցել", yes: "Այո, սիրով կգամ", no: "Ցավոք, չեմ կարողանա",
       q2: "Ո՞ւմ կողմից եք", bride: "Հարսի", groom: "Փեսայի",
       name: "Անուն, ազգանուն", guests: "Քանի՞ հոգի", msg: "Մաղթանք (ըստ ցանկության)", send: "Ուղարկել",
       sending: "Ուղարկվում է…", err: "Խնդրում ենք գրել Ձեր անունը և ազգանունը", fail: "Ինչ-որ բան սխալ գնաց։ Փորձեք կրկին։",
-      thanks: "Շնորհակալություն, Ձեր պատասխանն ընդունված է։", names: "Աննա և Դավիթ", made: "Ստեղծված է"
+      thanks: "Շնորհակալություն, Ձեր պատասխանն ընդունված է։", names: "Աննա և Դավիթ", made: "Ստեղծված է",
+      sent: "Ուղարկված է ✓"
     },
     ru: {
       title: "Анна и Давид — Приглашение на свадьбу",
       love: "Любовь — это…", dreams: "…совместные мечты",
       letter: "Случилось невероятное: наша безграничная любовь стала поводом собрать всех родных и близких вместе.<br><br>Приглашаем вас отметить самый важный для нас день — нашу свадьбу.",
       fri: "Пятница", sat: "Суббота", sun: "Воскресенье", month: "Июня",
-      intro: "Ждём вас 19 июня 2027 года. День начнётся в церкви, а продолжится тёплым вечером в ресторане.",
-      ceremony: "Венчание", church: "Церковь Святой Анны", churchAddr: "Ереван, ул. Абовяна",
+      intro: "Ждём вас 19 июня 2027 года. День начнётся в Сагмосаванке, а продолжится тёплым вечером в ресторане.",
+      ceremony: "Венчание", church: "Монастырь Сагмосаванк", churchAddr: "с. Сагмосаван, Арагацотнская обл.",
       party: "Свадебный вечер", rest: "Ресторан «Флоренция»", restAddr: "Ереван, ул. Барбюса 64/2", map: "Карта",
       wishesT: "Наши маленькие просьбы",
-      w1: "Не ломайте голову над подарком: конверт поможет исполнить наши совместные мечты.",
-      w2: "Вместо букетов будем рады одной белой розе — так у нас получится один большой и красивый букет.",
-      w3: "Будем рады, если в ваших нарядах будут природные оттенки: молочный, бежевый и оливковый.",
-      w4: "Для наших маленьких гостей будет отдельный уголок с аниматорами, чтобы родители тоже могли насладиться праздником.",
-      contactT: "Контакты", contact: "По всем вопросам вы можете обращаться к нашему организатору:", org: "Мариам",
+      w1: "Вместо букета принесите одну белую розу: в конце вечера они станут нашим общим букетом.",
+      w2: "Дресс-код: природные оттенки — молочный, бежевый и оливковый. Пожалуйста, не выбирайте белый: это цвет невесты.",
+      w3: "Для маленьких гостей будет отдельная игровая комната с аниматорами, чтобы родители тоже могли спокойно насладиться вечером.",
       rsvpT: "Пожалуйста, подтвердите ваше присутствие", rsvpUntil: "до 1 июня",
       q1: "Сможете ли вы прийти?", yes: "Да, с радостью приду", no: "К сожалению, не смогу",
       q2: "С чьей вы стороны?", bride: "Невесты", groom: "Жениха",
       name: "Имя и фамилия", guests: "Гостей", msg: "Пожелание (по желанию)", send: "Отправить",
       sending: "Отправляется…", err: "Пожалуйста, укажите имя и фамилию", fail: "Что-то пошло не так. Попробуйте ещё раз.",
-      thanks: "Спасибо, ваш ответ получен!", names: "Анна и Давид", made: "Создано в"
+      thanks: "Спасибо, ваш ответ получен!", names: "Анна и Давид", made: "Создано в",
+      sent: "Отправлено ✓"
     },
     en: {
       title: "Anna & David — Wedding invitation",
       love: "Love is…", dreams: "…shared dreams",
       letter: "Something wonderful happened: our endless love became the reason to bring all our family and friends together.<br><br>We warmly invite you to celebrate the most important day of our lives, our wedding.",
       fri: "Friday", sat: "Saturday", sun: "Sunday", month: "June",
-      intro: "We look forward to seeing you on June 19, 2027. The day begins at the church and continues with a warm evening at the restaurant.",
-      ceremony: "Wedding ceremony", church: "St. Anna Church", churchAddr: "Abovyan St, Yerevan",
+      intro: "We look forward to seeing you on June 19, 2027. The day begins at Saghmosavank and continues with a warm evening at the restaurant.",
+      ceremony: "Wedding ceremony", church: "Saghmosavank Monastery", churchAddr: "Saghmosavan village, Aragatsotn",
       party: "Wedding reception", rest: "Florence Restaurant", restAddr: "64/2 Barbyus St, Yerevan", map: "Map",
       wishesT: "A few little wishes",
-      w1: "Please don't worry about gifts: an envelope will help make our shared dreams come true.",
-      w2: "Instead of bouquets, we'd love one white rose from each of you, so together they become one big, beautiful bouquet.",
-      w3: "We'd be happy to see natural tones in your outfits: cream, beige and olive green.",
-      w4: "Our little guests will have their own corner with entertainers, so parents can enjoy the celebration too.",
-      contactT: "Contacts", contact: "For any questions, please contact our wedding planner:", org: "Mariam",
+      w1: "Instead of a bouquet, please bring a single white rose. By the end of the evening, they will become our shared bouquet.",
+      w2: "Dress code: natural tones such as cream, beige and olive green. Please avoid white, it is reserved for the bride.",
+      w3: "Our little guests will have their own playroom with entertainers, so parents can relax and enjoy the evening too.",
       rsvpT: "Please confirm your attendance", rsvpUntil: "by June 1",
       q1: "Will you be able to come?", yes: "Yes, with pleasure", no: "Sadly, I can't make it",
       q2: "Whose guest are you?", bride: "Bride's", groom: "Groom's",
       name: "Full name", guests: "Guests", msg: "A wish for us (optional)", send: "Send",
       sending: "Sending…", err: "Please enter your full name", fail: "Something went wrong. Please try again.",
-      thanks: "Thank you, we've received your reply!", names: "Anna & David", made: "Made with"
+      thanks: "Thank you, we've received your reply!", names: "Anna & David", made: "Made with",
+      sent: "Sent ✓"
     }
   };
 
@@ -415,7 +437,11 @@
         .then(done)
         .catch(function () { err.textContent = T[lang].fail; btn.disabled = false; btn.textContent = T[lang].send; });
     });
-    function done() { form.hidden = true; ok.hidden = false; }
+    function done() {
+      btn.disabled = true; btn.textContent = T[lang].sent; btn.classList.add("is-sent");
+      form.querySelectorAll("input, textarea").forEach(function (el) { el.disabled = true; });
+      ok.hidden = false;
+    }
   })();
 </script>
 </body>
