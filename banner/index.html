@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Once — բաններ, գունային համեմատություն</title>
+  <!-- ՓՈՐՁՆԱԿԱՆ էջ․ Google-ում չի երևում -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;500&family=Noto+Sans+Armenian:wdth,wght@62.5..100,300..500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Serif Armenian", Georgia, serif; background: #f4f1ec; color: #222; }
+    .caps { font-family: "Noto Sans Armenian", sans-serif; font-stretch: 75%; text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; }
+
+    .intro { max-width: 760px; margin: 0 auto; padding: 48px 20px 28px; text-align: center; }
+    .intro h1 { font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem); margin: 10px 0 8px; }
+    .intro p { color: #666; line-height: 1.6; }
+
+    /* ===== Մեկ բաններ ===== */
+    .banner { display: grid; grid-template-columns: 1fr 1.15fr; min-height: 82vh; margin: 0 auto 6px; }
+    .banner__panel {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 56px 40px; gap: 18px;
+      background: var(--bg); color: var(--ink);
+    }
+    .banner__logo { width: min(300px, 70%); height: auto; transform: rotate(-4deg); }
+    .banner__title { font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.35; }
+    .banner__text { color: var(--muted); max-width: 34ch; line-height: 1.6; }
+    .banner__btn {
+      display: inline-block; margin-top: 8px; padding: 14px 30px; border-radius: 999px; text-decoration: none;
+      background: var(--btn); color: var(--btn-text);
+    }
+    .banner__photo { background: url("couple.jpg") center 60% / cover no-repeat; min-height: 420px; position: relative; }
+    .tag { position: absolute; left: 16px; top: 16px; padding: 6px 12px; background: rgba(255,255,255,.88); color: #222; }
+    .swatches { display: flex; gap: 6px; justify-content: center; }
+    .swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+
+    /* Ամբողջ նկարով բաններ (տեքստը նկարի վրա) */
+    .banner--full { display: block; position: relative; min-height: 88vh; background: url("couple.jpg") center 60% / cover no-repeat; }
+    .banner--full::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,28,16,.6) 0%, rgba(20,28,16,.25) 45%, rgba(20,28,16,0) 70%); }
+    .banner--full .banner__panel { position: absolute; inset: 0 0 auto 0; background: transparent; padding-top: 48px; gap: 12px; }
+    .banner--full .banner__logo { width: min(240px, 55%); }
+
+    /* ===== Գունային տարբերակներ ===== */
+    .v-matcha    { --bg: #f9f6f1; --ink: #181b17; --muted: #5d6055; --btn: #d07e42; --btn-text: #181b17; }
+    .v-pistachio { --bg: #eff0dc; --ink: #181b17; --muted: #5d6055; --btn: #b9c255; --btn-text: #181b17; }
+    .v-lime      { --bg: #d9e0a4; --ink: #264660; --muted: #3f5a6c; --btn: #264660; --btn-text: #d9e0a4; }
+    .v-moss      { --bg: #2f3a26; --ink: #f9f6f1; --muted: #cfd3c3; --btn: #f9f6f1; --btn-text: #2f3a26; }
+    .v-full      { --ink: #f9f6f1; --muted: #e8eadf; --btn: #f9f6f1; --btn-text: #1f2a18; }
+
+    .note { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; text-align: center; color: #777; font-size: .9rem; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .banner { grid-template-columns: 1fr; min-height: 0; }
+      .banner__photo { order: -1; min-height: 62vh; }
+      .banner__panel { padding: 40px 22px 48px; }
+      .banner--full { min-height: 92vh; background-position: 40% 70%; }
+      .banner--full .banner__panel { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="intro">
+    <p class="caps">Փորձնական էջ</p>
+    <h1>Նույն նկարը՝ 5 գունային տարբերակով</h1>
+    <p>Թերթիր ներքև և նայիր, որ գույնն է նկարի հետ ավելի հաճելի և ավելի հետաքրքիր։</p>
+  </header>
+
+  <!-- 1. Մատչա + ցիտրուս -->
+  <section class="banner v-matcha">
+    <div class="banner__panel">
+      <p class="caps">1 · Մատչա և ցիտրուս</p>
+      <img class="banner__logo" src="../assets/img/once-script-citrus.png" alt="Once" width="753" height="482">
+      <h2 class="banner__title">Պահեր, որ լինում են մեկ անգամ</h2>
+      <p class="banner__text">Առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան տոնի համար։</p>
+      <a class="banner__btn caps" href="#">Ընտրել ձևանմուշ →</a>
+      <div class="swatches"><i style="background:#f9f6f1"></i><i style="background:#b7ad76"></i><i style="background:#d07e42"></i><i style="background:#181b17"></i></div>
+    </div>
+    <div class="banner__photo" role="img" aria-label="Հարսն ու փեսան կանաչ դաշտում"></div>
+  </section>
+
+  <!-- 2. Պիստակ -->
+  <section class="banner v-pistachio">
+    <div class="banner__photo" role="img" aria-label="Հարսն ու փեսան կանաչ դաշտում"></div>
+    <div class="banner__panel">
+      <p class="caps">2 · Պիստակ</p>
+      <img class="banner__logo" src="../assets/img/once-script-forest.png" alt="Once" width="753" height="482">
+      <h2 class="banner__title">Պահեր, որ լինում են մեկ անգամ</h2>
+      <p class="banner__text">Առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան տոնի համար։</p>
+      <a class="banner__btn caps" href="#">Ընտրել ձևանմուշ →</a>
+      <div class="swatches"><i style="background:#f9f6f1"></i><i style="background:#b9c255"></i><i style="background:#181b17"></i></div>
+    </div>
+  </section>
+
+  <!-- 3. Լայմ + մուգ կապույտ -->
+  <section class="banner v-lime">
+    <div class="banner__panel">
+      <p class="caps">3 · Լայմ և մուգ կապույտ</p>
+      <img class="banner__logo" src="../assets/img/once-script-navy.png" alt="Once" width="753" height="482">
+      <h2 class="banner__title">Պահեր, որ լինում են մեկ անգամ</h2>
+      <p class="banner__text">Առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան տոնի համար։</p>
+      <a class="banner__btn caps" href="#">Ընտրել ձևանմուշ →</a>
+      <div class="swatches"><i style="background:#d9e0a4"></i><i style="background:#264660"></i></div>
+    </div>
+    <div class="banner__photo" role="img" aria-label="Հարսն ու փեսան կանաչ դաշտում"></div>
+  </section>
+
+  <!-- 4. Նկարից վերցված մուգ մամուռ -->
+  <section class="banner v-moss">
+    <div class="banner__photo" role="img" aria-label="Հարսն ու փեսան կանաչ դաշտում"></div>
+    <div class="banner__panel">
+      <p class="caps">4 · Մուգ մամուռ (նկարից)</p>
+      <img class="banner__logo" src="../assets/img/once-script-pearl.png" alt="Once" width="753" height="482">
+      <h2 class="banner__title">Պահեր, որ լինում են մեկ անգամ</h2>
+      <p class="banner__text">Առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան տոնի համար։</p>
+      <a class="banner__btn caps" href="#">Ընտրել ձևանմուշ →</a>
+      <div class="swatches"><i style="background:#2f3a26"></i><i style="background:#f9f6f1"></i><i style="background:#181b17"></i></div>
+    </div>
+  </section>
+
+  <!-- 5. Ամբողջ նկար, տեքստը նկարի վրա -->
+  <section class="banner banner--full v-full" role="img" aria-label="Հարսն ու փեսան կանաչ դաշտում">
+    <div class="banner__panel">
+      <p class="caps">5 · Ամբողջ նկար, սպիտակ տեքստ</p>
+      <img class="banner__logo" src="../assets/img/once-script-pearl.png" alt="Once" width="753" height="482">
+      <h2 class="banner__title">Պահեր, որ լինում են մեկ անգամ</h2>
+      <a class="banner__btn caps" href="#">Ընտրել ձևանմուշ →</a>
+    </div>
+  </section>
+
+  <p class="note">Նկարը միայն օրինակի համար է։ Իրական կայքում պետք է օգտագործել քո կամ թույլտվությամբ լուսանկարներ։</p>
+
+</body>
+</html>
