@@ -117,6 +117,7 @@
     .radio { display: flex; gap: 10px; align-items: center; cursor: pointer; }
     .radio input { accent-color: var(--accent); width: 17px; height: 17px; }
     .field { width: 100%; font: 300 14px/1.4 var(--mono); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b9b6aa; padding: 10px 2px; border-radius: 0; }
+    .field--grow { resize: none; overflow: hidden; min-height: 42px; }
     .field:focus { outline: none; border-bottom-color: var(--accent); }
     .field.is-invalid { border-bottom-color: #a33; }
     .rsvp__row { display: grid; grid-template-columns: 1fr 110px; gap: 14px; }
@@ -300,7 +301,7 @@
         <input class="field" type="text" name="name" id="rsvp-name" autocomplete="name" required data-i18n-ph="name" placeholder="Անուն, ազգանուն">
         <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" data-i18n-ph="guests" placeholder="Քանի՞ հոգի">
       </div>
-      <textarea class="field" name="message" rows="3" data-i18n-ph="msg" placeholder="Մաղթանք (ըստ ցանկության)"></textarea>
+      <textarea class="field field--grow" name="message" rows="1" data-i18n-ph="msg" placeholder="Մաղթանք (ըստ ցանկության)"></textarea>
       <input type="hidden" name="lang" id="rsvp-lang" value="hy">
       <p class="rsvp__error" id="rsvp-error" role="alert"></p>
       <button class="btn" type="submit" id="rsvp-submit" data-i18n="send">Ուղարկել</button>
@@ -344,7 +345,7 @@
       ceremony: "Պսակադրություն", church: "Սաղմոսավանք", churchAddr: "գ. Սաղմոսավան, Արագածոտնի մարզ",
       party: "Հարսանյաց երեկո", rest: "«Ֆլորենցիա» ռեստորան", restAddr: "Երևան, Բարբյուսի փ. 64/2", map: "Քարտեզ",
       wishesT: "Մեր փոքրիկ խնդրանքները",
-      w1: "Դրես-կոդ՝ բնական, մեղմ երանգներ․ կաթնագույն, բեժ և ձիթապտղի կանաչ։ Խնդրում ենք խուսափել սպիտակից․ դա հարսի գույնն է։",
+      w1: "Հագուստի ոճ՝ բնական, մեղմ երանգներ․ կաթնագույն, բեժ և ձիթապտղի կանաչ։",
       w2: "Փոքրիկ հյուրերի համար կլինի առանձին խաղասենյակ և անիմատորներ, որպեսզի ծնողները նույնպես հանգիստ վայելեն երեկոն։",
       rsvpT: "Խնդրում ենք հաստատել Ձեր ներկայությունը", rsvpUntil: "մինչև հունիսի 1-ը",
       q1: "Կկարողանա՞ք մասնակցել", yes: "Այո, սիրով կգամ", no: "Ցավոք, չեմ կարողանա",
@@ -363,7 +364,7 @@
       ceremony: "Венчание", church: "Монастырь Сагмосаванк", churchAddr: "с. Сагмосаван, Арагацотнская обл.",
       party: "Свадебный вечер", rest: "Ресторан «Флоренция»", restAddr: "Ереван, ул. Барбюса 64/2", map: "Карта",
       wishesT: "Наши маленькие просьбы",
-      w1: "Дресс-код: мягкие природные оттенки — молочный, бежевый и оливковый. Пожалуйста, не выбирайте белый: это цвет невесты.",
+      w1: "Стиль одежды: мягкие природные оттенки — молочный, бежевый и оливковый.",
       w2: "Для маленьких гостей будет отдельная игровая комната с аниматорами, чтобы родители тоже могли спокойно насладиться вечером.",
       rsvpT: "Пожалуйста, подтвердите ваше присутствие", rsvpUntil: "до 1 июня",
       q1: "Сможете ли вы прийти?", yes: "Да, с радостью приду", no: "К сожалению, не смогу",
@@ -382,7 +383,7 @@
       ceremony: "Wedding ceremony", church: "Saghmosavank Monastery", churchAddr: "Saghmosavan village, Aragatsotn",
       party: "Wedding reception", rest: "Florence Restaurant", restAddr: "64/2 Barbyus St, Yerevan", map: "Map",
       wishesT: "A few little wishes",
-      w1: "Dress code: soft natural tones such as cream, beige and olive green. Please avoid white, it is reserved for the bride.",
+      w1: "Attire: soft natural tones such as cream, beige and olive green.",
       w2: "Our little guests will have their own playroom with entertainers, so parents can relax and enjoy the evening too.",
       rsvpT: "Please confirm your attendance", rsvpUntil: "by June 1",
       q1: "Will you be able to come?", yes: "Yes, with pleasure", no: "Sadly, I can't make it",
@@ -448,6 +449,9 @@
     form.querySelectorAll('input[name="attending"]').forEach(function (r) {
       r.addEventListener("change", function () { var no = form.attending.value === "no"; guests.disabled = no; if (no) guests.value = ""; });
     });
+    // Մաղթանքի դաշտը մեծանում է գրելիս
+    var msg = form.querySelector(".field--grow");
+    msg.addEventListener("input", function () { msg.style.height = "auto"; msg.style.height = msg.scrollHeight + "px"; });
     name.addEventListener("input", function () { name.classList.remove("is-invalid"); err.textContent = ""; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
