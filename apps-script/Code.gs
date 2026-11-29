@@ -4,7 +4,10 @@
    ========================================================= */
 
 const SHEET_NAME = "Պատասխաններ";
-const HEADERS = ["Ամսաթիվ", "Անուն", "Կգա՞", "Կողմ", "Հյուրերի քանակ", "Մաղթանք"];
+const HEADERS = ["Ամսաթիվ", "Անուն", "Կգա՞", "Կողմ", "Հյուրերի քանակ", "Մաղթանք", "Լեզու"];
+
+// Նոր ձևանմուշները (W02+) ուղարկում են yes/no, bride/groom․ Sheet-ում գրում ենք հայերեն
+const WORDS = { yes: "Այո", no: "Ոչ", bride: "Հարսի", groom: "Փեսայի" };
 
 // Կայքի ձևը տվյալներն ուղարկում է այստեղ
 function doPost(e) {
@@ -18,10 +21,11 @@ function doPost(e) {
     sheet.appendRow([
       new Date(),
       clean_(p.name, 100),
-      clean_(p.attending, 10),
-      clean_(p.side, 20),
+      WORDS[p.attending] || clean_(p.attending, 10),
+      WORDS[p.side] || clean_(p.side, 20),
       Math.min(Math.max(parseInt(p.guests, 10) || 0, 0), 20) || "",
       clean_(p.message, 1000),
+      clean_(p.lang, 5),
     ]);
 
     return ContentService.createTextOutput("ok");
