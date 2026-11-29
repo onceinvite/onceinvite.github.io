@@ -139,6 +139,17 @@
     .made { display: block; text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 26px; text-decoration: none; }
     .made span:last-child { font-family: var(--script); color: var(--accent); font-size: 1.2rem; }
 
+    /* ---------- Բացման էկրան (միացնում է երաժշտությունը) ---------- */
+    .intro { position: fixed; inset: 0; z-index: 100; background: var(--paper); display: grid; place-items: center; text-align: center; padding: 24px; transition: opacity 1s ease, visibility 1s; }
+    .intro.is-hidden { opacity: 0; visibility: hidden; }
+    .intro__small { font-family: "Noto Serif Armenian", serif; font-weight: 300; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; color: var(--muted); }
+    .intro__names { font-family: var(--script); color: var(--accent); font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1.1; margin: 14px 0 6px; }
+    .intro__date { font-family: var(--serif); letter-spacing: .3em; margin-bottom: 34px; }
+    .intro__seal { width: 92px; height: 92px; border-radius: 50%; border: 0; background: var(--accent); color: var(--paper); font-family: var(--script); font-size: 2rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18), inset 0 0 0 4px rgba(241,238,230,.25); transition: transform .3s; }
+    .intro__seal:hover { transform: scale(1.06); }
+    .intro__hint { margin-top: 16px; font-size: 12px; color: var(--muted); }
+    body.intro-open { overflow: hidden; }
+
     /* ---------- Երաժշտության կոճակ ---------- */
     .music-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(241,238,230,.6); background: var(--accent); color: var(--paper); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
     .music-btn svg { width: 20px; height: 20px; fill: currentColor; }
@@ -195,7 +206,17 @@
     @media (max-width: 480px) { body { background: var(--paper); } body::before { display: none; } .card { box-shadow: none; } }
   </style>
 </head>
-<body>
+<body class="intro-open">
+<!-- Բացման էկրան՝ կնիքին սեղմելիս բացվում է հրավերը և միանում է երաժշտությունը -->
+<div class="intro" id="intro">
+  <div>
+    <p class="intro__small">Սիրով հրավիրում ենք Ձեզ</p>
+    <p class="intro__names">Anna &amp; David</p>
+    <p class="intro__date">19 · 06 · 2027</p>
+    <button class="intro__seal" id="intro-btn" type="button" aria-label="Բացել հրավերը">A&amp;D</button>
+    <p class="intro__hint">Սեղմեք՝ հրավերը բացելու համար</p>
+  </div>
+</div>
 <div class="card">
 
   <!-- 1. Սերը՝ դա… -->
@@ -413,6 +434,12 @@
     audio.addEventListener("play", function () { btn.classList.add("is-playing"); btn.setAttribute("aria-label", "Անջատել երաժշտությունը"); });
     audio.addEventListener("pause", function () { btn.classList.remove("is-playing"); btn.setAttribute("aria-label", "Միացնել երաժշտությունը"); });
     btn.addEventListener("click", function () { started = true; if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
+    // Բացման կնիքը՝ բացում է հրավերը և միացնում երաժշտությունը
+    var intro = document.getElementById("intro");
+    document.getElementById("intro-btn").addEventListener("click", function () {
+      started = true; audio.play().catch(function () {});
+      intro.classList.add("is-hidden"); document.body.classList.remove("intro-open");
+    });
     // Փորձում ենք միացնել ինքնուրույն (եթե բրաուզերը թույլ տա)
     audio.play().then(function () { started = true; }).catch(function () {});
     // Հակառակ դեպքում՝ էջի առաջին հպումից
