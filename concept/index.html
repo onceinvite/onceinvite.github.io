@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Once — առցանց հրավիրատոմսեր</title>
+  <!-- ՓՈՐՁՆԱԿԱՆ ԴԻԶԱՅՆ․ Google-ում չի երևում -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@62.5..100,300..500&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       Once — «Concept» տարբերակ
+       Սպիտակ վերնամաս, սև դասական լոգո և բաժիններ,
+       ամբողջ էկրանով ինքնաթերթվող նկար-բաններ։
+       ========================================================= */
+    :root {
+      --black: #111111;
+      --white: #ffffff;
+      --soft: #f6f4f1;
+      --grey: #6d6a66;
+      --header-h: 76px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: "Noto Serif Armenian", Georgia, serif; color: var(--black); background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .caps { font-family: "Noto Sans Armenian", sans-serif; font-stretch: 75%; text-transform: uppercase; letter-spacing: .14em; font-weight: 400; }
+
+    /* ---------- Վերևի սև ժապավեն ---------- */
+    .announce { background: var(--black); color: var(--white); text-align: center; font-size: .72rem; padding: 7px 12px; line-height: 1.5; }
+
+    /* ---------- Վերնամաս ---------- */
+    .header { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid #eceae6; }
+    .header__inner { height: var(--header-h); max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+    .logo { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 2.1rem; letter-spacing: .16em; line-height: 1; }
+    .nav { display: flex; gap: 26px; font-size: .82rem; }
+    .nav a { position: relative; padding: 6px 0; }
+    .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s; }
+    .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+    .menu-btn { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; }
+    .menu-btn span { display: block; width: 22px; height: 1px; background: var(--black); margin: 6px auto; }
+
+    /* ---------- Ինքնաթերթվող բաններ ---------- */
+    .slider { position: relative; height: calc(100vh - var(--header-h) - 30px); min-height: 520px; max-height: 920px; overflow: hidden; background: #ddd; }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 1.4s; }
+    .slide.is-active { opacity: 1; visibility: visible; }
+    .slide__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
+    .slide.is-active .slide__img { transform: scale(1); }
+    .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.12) 40%, rgba(0,0,0,.62) 100%); }
+
+    .slide__text { position: absolute; left: 0; right: 0; bottom: 12%; z-index: 2; text-align: center; color: var(--white); padding: 0 20px; }
+    .slide__eyebrow { font-size: .78rem; margin-bottom: 14px; opacity: 0; transform: translateY(10px); transition: all .9s .5s; }
+    .slide__title { font-weight: 200; font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.15; letter-spacing: .01em; margin-bottom: 26px; opacity: 0; transform: translateY(14px); transition: all 1s .7s; }
+    .slide__btn { display: inline-block; background: var(--white); color: var(--black); padding: 13px 30px; font-size: .78rem; opacity: 0; transform: translateY(10px); transition: opacity .9s .95s, transform .9s .95s, background .3s, color .3s; }
+    .slide__btn:hover, .slide__btn:focus-visible { background: var(--black); color: var(--white); }
+    .slide.is-active .slide__eyebrow, .slide.is-active .slide__title, .slide.is-active .slide__btn { opacity: 1; transform: none; }
+
+    /* Թերթելու գծիկներ */
+    .dots { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 3; display: flex; gap: 10px; }
+    .dots button { width: 46px; height: 14px; border: 0; background: none; cursor: pointer; position: relative; }
+    .dots button::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: rgba(255,255,255,.4); }
+    .dots button::after { content: ""; position: absolute; left: 0; top: 6px; height: 2px; width: 0; background: var(--white); }
+    .dots button.is-active::after { animation: fill var(--slide-time, 6s) linear forwards; }
+    @keyframes fill { to { width: 100%; } }
+
+
+    /* Մեծ էկրանին տեքստը ձախ ներքևում, որ ծաղիկների/խաչի վրա չընկնի */
+    @media (min-width: 861px) {
+      .slide::after { background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+      .slide__text { left: 5%; right: auto; bottom: 14%; text-align: left; max-width: 400px; padding: 0; }
+      .slide__title { font-size: clamp(2rem, 3.4vw, 3rem); }
+    }
+
+    /* ---------- Կատեգորիաներ ---------- */
+    .cats { max-width: 1320px; margin: 0 auto; padding: 72px 28px 80px; }
+    .cats__head { text-align: center; margin-bottom: 36px; }
+    .cats__head h2 { font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-top: 10px; }
+    .cats__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cat { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+    .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+    .cat:hover img { transform: scale(1.04); }
+    .cat__label { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: var(--white); font-size: .85rem; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+
+    .footer { border-top: 1px solid #eceae6; padding: 36px 20px 44px; text-align: center; color: var(--grey); font-size: .85rem; }
+    .footer .logo { display: inline-block; color: var(--black); font-size: 1.5rem; margin-bottom: 10px; }
+
+    /* ---------- Հեռախոս ---------- */
+    @media (max-width: 860px) {
+      :root { --header-h: 62px; }
+      .header__inner { justify-content: space-between; padding: 0 16px; gap: 0; }
+      .logo { font-size: 1.7rem; }
+      .menu-btn { display: block; order: -1; }
+      .header__inner::after { content: ""; width: 40px; } /* որ լոգոն կենտրոնում մնա */
+      .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid #eceae6; display: none; }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 15px 20px; border-top: 1px solid #f0eeea; }
+      .nav a::after { display: none; }
+      .slider { height: calc(100svh - var(--header-h) - 44px); min-height: 480px; }
+      .slide__text { bottom: 14%; }
+      .slide:first-child .slide__img { object-position: 50% 15% !important; } /* ծաղիկները վեր, տեքստից հեռու */
+      .cats { padding: 52px 16px 60px; }
+      .cats__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cats__grid .cat:last-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide__img, .slide__eyebrow, .slide__title, .slide__btn { transition: none; }
+      .dots button.is-active::after { animation: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="announce caps">Առցանց հրավիրատոմսեր · պատրաստ 1–2 օրում</p>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="menu-btn" aria-label="Մենյու" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="#" class="logo" aria-label="Once — գլխավոր էջ">ONCE</a>
+      <nav class="nav caps" aria-label="Բաժիններ">
+        <a href="#">Հարսանիք</a>
+        <a href="#">Մկրտություն</a>
+        <a href="#">Ծննդյան տոն</a>
+        <a href="#">Ինչպես է աշխատում</a>
+        <a href="#">Հարցեր</a>
+        <a href="#">Պատվիրել</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ ԻՆՔՆԱԹԵՐԹՎՈՂ ԲԱՆՆԵՐ ============
+       Նոր նկար ավելացնելու համար պատճենեք մեկ <article class="slide"> և փոխեք նկարն ու տեքստը։ -->
+  <section class="slider" aria-roledescription="carousel" aria-label="Once հրավիրատոմսեր">
+    <article class="slide is-active" aria-label="1 / 2">
+      <img class="slide__img" src="wedding.jpg" alt="Հարսը ծաղկեփնջով" style="object-position: 55% 45%">
+      <div class="slide__text">
+        <p class="slide__eyebrow caps">Հարսանեկան հրավիրատոմսեր</p>
+        <h1 class="slide__title">Պահեր,<br>որ լինում են<br>մեկ անգամ</h1>
+        <a class="slide__btn caps" href="#">Ընտրել հրավիրատոմս</a>
+      </div>
+    </article>
+    <article class="slide" aria-label="2 / 2">
+      <img class="slide__img" src="baptism.jpg" alt="Փոքրիկի ձեռքը խաչով" style="object-position: 45% 50%">
+      <div class="slide__text">
+        <p class="slide__eyebrow caps">Մկրտության հրավիրատոմսեր</p>
+        <h2 class="slide__title">Փոքրիկ ձեռքեր,<br>մեծ օրհնություն</h2>
+        <a class="slide__btn caps" href="#">Ընտրել հրավիրատոմս</a>
+      </div>
+    </article>
+    <div class="dots" role="tablist"></div>
+  </section>
+
+  <!-- ============ ԿԱՏԵԳՈՐԻԱՆԵՐ ============ -->
+  <section class="cats">
+    <div class="cats__head">
+      <p class="caps" style="font-size:.75rem;color:var(--grey)">Կատալոգ</p>
+      <h2>Ընտրեք Ձեր առիթը</h2>
+    </div>
+    <div class="cats__grid">
+      <a class="cat" href="#"><img src="wedding.jpg" alt="" loading="lazy"><span class="cat__label caps">Հարսանիք</span></a>
+      <a class="cat" href="#"><img src="baptism.jpg" alt="" loading="lazy"><span class="cat__label caps">Մկրտություն</span></a>
+      <a class="cat" href="#"><img src="../templates/wedding/w01/hero.jpg" alt="" loading="lazy"><span class="cat__label caps">Ծննդյան տոն</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="#" class="logo">ONCE</a>
+    <p>Պահեր, որ լինում են մեկ անգամ · © 2026</p>
+  </footer>
+
+  <script>
+    // ---------- Բանների ավտոմատ թերթում ----------
+    (function () {
+      var SLIDE_TIME = 6000; // 6 վայրկյան
+      var slider = document.querySelector('.slider');
+      var slides = slider.querySelectorAll('.slide');
+      var dotsBox = slider.querySelector('.dots');
+      var current = 0, timer = null;
+      slider.style.setProperty('--slide-time', SLIDE_TIME + 'ms');
+
+      slides.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.setAttribute('aria-label', 'Նկար ' + (i + 1));
+        b.addEventListener('click', function () { go(i); restart(); });
+        dotsBox.appendChild(b);
+      });
+      var dots = dotsBox.querySelectorAll('button');
+
+      function go(i) {
+        slides[current].classList.remove('is-active');
+        dots[current].classList.remove('is-active');
+        current = (i + slides.length) % slides.length;
+        slides[current].classList.add('is-active');
+        void dots[current].offsetWidth; // գծիկի անիմացիան նորից սկսի
+        dots[current].classList.add('is-active');
+      }
+      function restart() { clearInterval(timer); timer = setInterval(function () { go(current + 1); }, SLIDE_TIME); }
+
+      dots[0].classList.add('is-active');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+
+      // Հեռախոսով մատով սահեցնել
+      var startX = null;
+      slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      slider.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) { go(current + (dx < 0 ? 1 : -1)); restart(); }
+        startX = null;
+      });
+    })();
+
+    // ---------- Հեռախոսի մենյու ----------
+    (function () {
+      var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+    })();
+  </script>
+</body>
+</html>
