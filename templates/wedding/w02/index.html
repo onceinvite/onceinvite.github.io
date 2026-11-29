@@ -139,6 +139,15 @@
     .made { display: block; text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 26px; text-decoration: none; }
     .made span:last-child { font-family: var(--script); color: var(--accent); font-size: 1.2rem; }
 
+    /* ---------- Երաժշտության կոճակ ---------- */
+    .music-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(241,238,230,.6); background: var(--accent); color: var(--paper); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .music-btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .music-btn__pause { display: none; }
+    .music-btn.is-playing .music-btn__play { display: none; }
+    .music-btn.is-playing .music-btn__pause { display: block; }
+    .music-btn.is-playing::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--accent); animation: pulse 2s ease-out infinite; }
+    @keyframes pulse { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+
     /* Հայտնվելու անիմացիա */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
@@ -306,6 +315,14 @@
   </footer>
 </div>
 
+<!-- Երաժշտություն (music.mp3)։ Բրաուզերները ինքնուրույն միացնել չեն թողնում,
+     դրա համար երգը սկսվում է հյուրի առաջին հպումից կամ կոճակից։ -->
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="music-btn" type="button" aria-label="Միացնել երաժշտությունը" hidden>
+  <svg class="music-btn__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="music-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+</button>
+
 <script>
   // Google Sheets-ի հասցեն (Apps Script)։ Դատարկ է՝ փորձնական ռեժիմ։
   var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycby21LkaMcoq_4xPlfwkLodteKk2We_R1lt9tKLSsTZPi7tMAgLTxaoxX4-AICIMxsnswA/exec"; // ԹԵՍՏ
@@ -385,6 +402,27 @@
   }
   // Հաճախորդի համար միայն հայերեն։ Թարգմանությունները պահված են վերևում՝ հետագայի համար։
   setLang("hy");
+
+  // ---------- Երաժշտություն ----------
+  (function () {
+    var audio = document.getElementById("bg-music"), btn = document.getElementById("music-btn"), started = false;
+    audio.volume = 0.7;
+    function show() { btn.hidden = false; }
+    audio.addEventListener("loadedmetadata", show, { once: true });
+    if (audio.readyState >= 1) show();
+    audio.addEventListener("play", function () { btn.classList.add("is-playing"); btn.setAttribute("aria-label", "Անջատել երաժշտությունը"); });
+    audio.addEventListener("pause", function () { btn.classList.remove("is-playing"); btn.setAttribute("aria-label", "Միացնել երաժշտությունը"); });
+    btn.addEventListener("click", function () { started = true; if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
+    // Փորձում ենք միացնել ինքնուրույն (եթե բրաուզերը թույլ տա)
+    audio.play().then(function () { started = true; }).catch(function () {});
+    // Հակառակ դեպքում՝ էջի առաջին հպումից
+    function firstTap(e) {
+      if (started || btn.contains(e.target)) return;
+      started = true; audio.play().catch(function () { started = false; });
+    }
+    document.addEventListener("click", firstTap);
+    document.addEventListener("touchend", firstTap, { passive: true });
+  })();
 
   // ---------- Հայտնվելու անիմացիա ----------
   (function () {
