@@ -112,7 +112,7 @@
     .climb .on text { fill: var(--accent); }
 
     .steps { list-style: none; padding: 10px 28px 0; display: grid; gap: 46px; }
-    .step { display: grid; grid-template-columns: 52px 1fr; gap: 0 14px; opacity: .45; transition: opacity .6s; }
+    .step { display: grid; align-content: start; grid-template-columns: 52px 1fr; gap: 0 14px; opacity: .45; transition: opacity .6s; }
     .step.is-on { opacity: 1; }
     .step__num { display: flex; flex-direction: column; align-items: center; grid-row: span 4; font-family: var(--arm); font-weight: 200; font-size: 2.6rem; line-height: 1; color: var(--muted); transition: color .6s; text-align: center; }
     .step.is-on .step__num { color: var(--accent); }
