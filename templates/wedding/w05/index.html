@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Մարիամ և Արմեն — Հարսանյաց հրավեր</title>
+  <title>Մարիամ և Արմեն — հարսանյաց հրավիրատոմս</title>
   <!-- Ձևանմուշի օրինակ․ Google-ում չի երևում -->
   <meta name="robots" content="noindex">
-  <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 18 սեպտեմբերի, 2027">
+  <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 2027 թ. սեպտեմբերի 18-ին">
   <meta property="og:title" content="Մարիամ և Արմեն — 18.09.2027">
   <meta property="og:description" content="Սիրով հրավիրում ենք մեր հարսանիքին">
-  <meta property="og:image" content="https://onceinvite.github.io/templates/wedding/w05/hero.jpg">
-  <meta name="theme-color" content="#f4f0e6">
+  <meta property="og:image" content="https://onceinvite.github.io/templates/wedding/w05/cover.jpg">
+  <meta name="theme-color" content="#23261c">
   <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
-  <link rel="preload" as="image" href="hero.jpg">
+  <link rel="preload" as="image" href="cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wght@300;400&display=swap" rel="stylesheet">
@@ -76,22 +76,26 @@
     .unveil.is-visible { clip-path: inset(0 0 0 0); }
     .unveil.is-visible img { transform: scale(1); }
 
-    /* ===== 1. Գլխավոր ===== */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; overflow: hidden; background: var(--mist); }
-    .hero__photo { position: absolute; inset: 0; }
-    .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; animation: kenburns 9s var(--ease) both; }
-    .hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(244,240,230,.55) 0%, rgba(244,240,230,.18) 38%, rgba(244,240,230,0) 55%); }
-    .hero__text { position: relative; z-index: 2; align-self: start; padding: calc(11vh + env(safe-area-inset-top)) 24px 0; color: var(--ink); text-align: center; }
-    .hero__kicker { color: var(--accent); }
-    .hero__kicker { font-family: var(--sans); font-size: 11px; letter-spacing: .36em; text-transform: uppercase; opacity: 0; animation: up 1.2s var(--ease) 1s forwards; }
-    .hero__names { margin: 14px 0 12px; font-family: var(--arm); font-weight: 200; font-size: clamp(2.3rem, 11vw, 4.4rem); line-height: 1.02; letter-spacing: .04em; }
-    .hero__names span { display: block; opacity: 0; animation: up 1.4s var(--ease) forwards; }
-    .hero__names span:nth-child(1) { animation-delay: 1.3s; }
-    .hero__names span:nth-child(2) { animation-delay: 1.6s; font-family: var(--script); font-size: 1.05em; line-height: .8; letter-spacing: 0; color: var(--accent); }
-    .hero__names span:nth-child(3) { animation-delay: 1.9s; }
-    .hero__date { font-family: var(--serif); font-size: 1.25rem; color: var(--olive); letter-spacing: .3em; opacity: 0; animation: up 1.2s var(--ease) 2.3s forwards; }
-    .hero__scroll { position: absolute; z-index: 2; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); width: 1px; height: 46px; background: rgba(255,255,255,.4); overflow: hidden; opacity: 0; animation: fade 1s ease 2.9s forwards; }
-    .hero__scroll::after { content: ""; position: absolute; left: 0; top: -46px; width: 1px; height: 46px; background: #fff; animation: drip 2.2s ease-in-out 3s infinite; }
+    /* ===== 1. Գլխավոր (կամար՝ «Պահեք այս օրը») ===== */
+    .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #23261c; color: #f6efe3; }
+    .hero__arch { position: absolute; left: 12%; right: 5%; top: 34vh; bottom: 0; border-radius: 999px 999px 0 0; overflow: hidden; background: #3a3d2c; animation: archIn 1.8s var(--ease) .1s both; }
+    .hero__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 30%; animation: kenburns 10s var(--ease) both; }
+    .hero__arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,15,.25) 0%, rgba(20,22,15,0) 22%, rgba(20,22,15,0) 70%, rgba(20,22,15,.4) 100%); }
+    .hero__text { position: absolute; z-index: 2; left: 22px; top: calc(5vh + env(safe-area-inset-top)); margin: 0; font-weight: inherit; }
+    .hero__big { display: block; font-family: var(--sans); font-weight: 300; font-stretch: 80%; text-transform: uppercase; font-size: clamp(3.1rem, 15vw, 7.4rem); line-height: 1; letter-spacing: .2em; opacity: 0; animation: slideIn 1.4s var(--ease) forwards; text-shadow: 0 2px 24px rgba(0,0,0,.18); }
+    .hero__big:nth-child(1) { animation-delay: 1.1s; }
+    .hero__big:nth-child(3) { animation-delay: 1.6s; }
+    .hero__mid { display: block; margin: 4px 0 6px 6px; font-family: var(--arm); font-weight: 300; font-style: italic; font-size: clamp(2rem, 9vw, 4.2rem); line-height: 1; color: #efcfae; opacity: 0; animation: slideIn 1.4s var(--ease) 1.35s forwards; }
+    .hero__date { position: relative; display: inline-block; margin-top: 26px; padding: 12px 26px; font-family: var(--serif); font-size: clamp(1.4rem, 6vw, 2.2rem); letter-spacing: .08em; opacity: 0; animation: fade 1.2s ease 2.2s forwards; }
+    .hero__date svg { position: absolute; inset: -8px -14px; width: calc(100% + 28px); height: calc(100% + 16px); overflow: visible; }
+    .hero__date path { fill: none; stroke: #f6efe3; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--ease) 2.5s forwards; }
+    .hero__names { position: absolute; z-index: 2; right: calc(5% + 14px); top: calc(34vh + 150px); writing-mode: vertical-rl; font-family: var(--arm); font-weight: 200; font-size: 15px; letter-spacing: .32em; opacity: 0; animation: fade 1.4s ease 2.8s forwards; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+    .hero__names b { font-family: var(--script); font-weight: 400; font-size: 1.5em; letter-spacing: 0; color: #efcfae; margin: 8px 0; }
+    .hero__scroll { position: absolute; z-index: 2; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); width: 1px; height: 46px; background: rgba(255,255,255,.3); overflow: hidden; opacity: 0; animation: fade 1s ease 3.2s forwards; }
+    .hero__scroll::after { content: ""; position: absolute; left: 0; top: -46px; width: 1px; height: 46px; background: #fff; animation: drip 2.2s ease-in-out 3.3s infinite; }
+    @keyframes archIn { from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
     @keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
     @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
@@ -133,18 +137,44 @@
     .quote { margin: 70px auto 0; max-width: 520px; font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.4; color: var(--olive); }
     .quote small { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
 
-    /* ===== 5. Ծրագիր ===== */
-    .tl { position: relative; max-width: 520px; margin: 50px auto 0; }
-    .tl__line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); transform: translateX(-50%); }
-    .tl__fill { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--accent); }
-    .tl__item { position: relative; text-align: center; padding: 0 0 54px; }
-    .tl__item:last-child { padding-bottom: 0; }
-    .tl__box { position: relative; display: inline-block; padding: 14px 22px; background: var(--paper); }
-    .tl__dot { width: 9px; height: 9px; margin: 0 auto 12px; border: 1px solid var(--accent); transform: rotate(45deg); background: var(--paper); transition: background .5s; }
-    .tl__item.is-on .tl__dot { background: var(--accent); }
-    .tl__time { font-family: var(--serif); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--olive); }
-    .tl__title { margin: 10px 0 4px; font-family: var(--sans); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; }
-    .tl__desc { color: var(--muted); font-size: 14px; max-width: 300px; margin: 0 auto; }
+    /* ===== 5. Ծրագիր (ոլորուն գիծ և ինքնագծվող նշաններ) ===== */
+    .prog { max-width: 720px; margin: 44px auto 0; }
+    .ev { display: grid; grid-template-columns: 44% 1fr; align-items: center; gap: 14px; }
+    .ev--r { grid-template-columns: 1fr 44%; }
+    .ev--r .ev__art { order: 2; }
+    .ev--r .ev__txt { text-align: right; }
+    .ev__txt { text-align: left; }
+    .ev__art svg { display: block; width: 100%; max-width: 210px; margin: 0 auto; overflow: visible; color: var(--olive); }
+    .ev__time { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(2.4rem, 10vw, 3.4rem); line-height: 1; color: var(--accent); }
+    .ev__title { margin: 8px 0 4px; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
+    .ev__desc { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .link { display: block; width: 62%; height: 70px; margin: 6px auto; overflow: visible; }
+    .link path { fill: none; stroke: var(--stone); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
+    .link.is-visible path { stroke-dashoffset: 0; }
+    /* նշանների գծերը */
+    .ev svg .d { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) var(--o, 0s); }
+    .ev svg .a { stroke: var(--accent); }
+    .ev.is-visible svg .d { stroke-dashoffset: 0; }
+    .ev svg .pop { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .8s cubic-bezier(.3,1.6,.5,1) var(--o, 0s); }
+    .ev.is-visible svg .pop { transform: scale(1); }
+    .ev svg .paper { fill: var(--paper); }
+    .ev svg .fill-a { fill: var(--accent); stroke: none; }
+    /* հավաք՝ ծրարը բացվում է, բացիկը բարձրանում */
+    .ev .flap { transform-box: view-box; transform-origin: 60px 52px; transition: transform 1s var(--ease) 1.2s; }
+    .ev.is-visible .flap { transform: scaleY(-1); }
+    .ev .card { transform: translateY(26px); transition: transform 1.2s var(--ease) 1.9s; }
+    .ev.is-visible .card { transform: none; }
+    /* մատանիներ՝ մոտենում և միանում են */
+    .ev .ring1 { transform: translateX(-20px); transition: transform 1.4s var(--ease) 1.1s; }
+    .ev .ring2 { transform: translateX(20px); transition: transform 1.4s var(--ease) 1.1s; }
+    .ev.is-visible .ring1, .ev.is-visible .ring2 { transform: none; }
+    /* սրահ՝ լույսերը վառվում են */
+    .ev .lamp { opacity: 0; transition: opacity .6s ease var(--o); }
+    .ev.is-visible .lamp { opacity: 1; animation: twinkle 2.6s ease-in-out calc(var(--o) + .6s) infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    /* տորթ՝ հարկերը իջնում և դասավորվում են */
+    .ev .tier { opacity: 0; transform: translateY(-34px); transition: opacity .7s ease var(--o), transform 1s cubic-bezier(.3,1.35,.5,1) var(--o); }
+    .ev.is-visible .tier { opacity: 1; transform: none; }
 
     /* ===== 6. Վայրեր ===== */
     .places-sec { background: var(--olive); color: var(--paper); }
@@ -195,8 +225,8 @@
     /* ===== 9. Ավարտ ===== */
     .final { position: relative; min-height: 92vh; display: grid; overflow: hidden; }
     .final__photo { position: absolute; inset: 0; }
-    .final__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-    .final__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(32,34,26,0) 45%, rgba(32,34,26,.6) 100%); }
+    .final__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+    .final__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(32,34,26,0) 40%, rgba(32,34,26,.72) 100%); }
     .final__text { position: relative; z-index: 2; align-self: end; padding: 0 24px 70px; text-align: center; color: #fff; }
     .final__script { font-family: var(--arm); font-weight: 200; font-size: 2.3rem; line-height: 1.15; letter-spacing: .03em; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
     .final__names { margin-top: 12px; font-family: var(--sans); font-size: 12px; letter-spacing: .36em; text-transform: uppercase; }
@@ -218,16 +248,12 @@
     @media (min-width: 860px) {
       body { font-size: 16px; }
       .sec { padding: 130px 40px; }
-      .hero { grid-template-columns: 1fr 1fr; background: var(--paper); }
-      .hero__photo { position: relative; inset: auto; grid-column: 2; grid-row: 1; margin: 28px 28px 28px 0; border-radius: 999px 999px 10px 10px; overflow: hidden; }
-      .hero__photo::after { display: none; }
-      .hero__text { grid-column: 1; grid-row: 1; align-self: center; color: var(--ink); text-shadow: none; padding: 40px; }
-      .hero__kicker { color: var(--accent); }
-      .hero__names { font-size: clamp(3.4rem, 5.6vw, 5rem); }
-      .hero__names span:nth-child(2) { color: var(--accent); }
-      .hero__date { color: var(--olive); }
-      .hero__scroll { left: 25%; background: var(--line); }
-      .hero__scroll::after { background: var(--olive); }
+      .hero__arch { left: auto; right: 9vw; width: min(40vw, 620px); top: 36px; }
+      .hero__text { left: 9vw; top: 50%; transform: translateY(-50%); }
+      .hero__arch::after { background: linear-gradient(180deg, rgba(20,22,15,0) 70%, rgba(20,22,15,.35) 100%); }
+      .hero__big { font-size: clamp(4.6rem, 8.4vw, 8.6rem); }
+      .hero__mid { font-size: clamp(3rem, 5vw, 5rem); }
+      .hero__names { right: calc(9vw - 46px); top: 180px; text-shadow: none; font-size: 16px; color: #f6efe3; }
       .gallery { grid-template-columns: repeat(4, 1fr); gap: 18px; }
       .gallery__wrap:nth-child(3) figure { margin-top: 0; }
       .gallery__wrap:nth-child(2) figure, .gallery__wrap:nth-child(4) figure { margin-top: 70px; }
@@ -237,7 +263,7 @@
       .final { min-height: 100vh; grid-template-columns: 1fr 1fr; background: var(--paper); }
       .final__photo { position: relative; inset: auto; grid-column: 1; grid-row: 1; margin: 28px 0 0 28px; border-radius: 999px 999px 10px 10px; overflow: hidden; }
       .final__photo::after { display: none; }
-      .final__photo img { object-position: 50% 30%; }
+      .final__photo img { object-position: 58% 40%; }
       .final__text { grid-column: 2; grid-row: 1; align-self: center; padding: 40px; color: var(--ink); }
       .final__script { font-size: 3.2rem; text-shadow: none; }
       .final__names { color: var(--accent); }
@@ -264,12 +290,14 @@
 <main>
   <!-- 1. Գլխավոր -->
   <header class="hero">
-    <div class="hero__photo"><img src="hero.jpg" alt="Մարիամն ու Արմենը ձեռք ձեռքի քայլում են սարալանջով" width="736" height="920"></div>
-    <div class="hero__text">
-      <p class="hero__kicker">Մենք ամուսնանում ենք</p>
-      <h1 class="hero__names"><span>Մարիամ</span><span>&amp;</span><span>Արմեն</span></h1>
-      <p class="hero__date">18 · 09 · 2027</p>
-    </div>
+    <div class="hero__arch"><img src="cover.jpg" alt="Մարիամն ու Արմենը գրկախառնված ծիծաղում են դաշտում" width="1024" height="1536" fetchpriority="high"></div>
+    <h1 class="hero__text">
+      <span class="hero__big">Պահեք</span>
+      <span class="hero__mid">այս</span>
+      <span class="hero__big">օրը</span>
+      <span class="hero__date">18.09.2027<svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M150 8C98-2 22 6 8 30c-12 22 40 36 98 34 52-2 92-14 88-36C190 10 140 4 96 6"/></svg></span>
+    </h1>
+    <p class="hero__names">Մարիամ <b>&amp;</b> Արմեն</p>
     <span class="hero__scroll" aria-hidden="true"></span>
   </header>
 
@@ -277,8 +305,8 @@
   <section class="sec invite center">
     <div class="narrow">
       <span class="kicker reveal">Սիրելի՛ հարազատներ և ընկերներ</span>
-      <h2 class="title reveal" style="--d:.1s">Մեր կյանքի ամենա<em>կարևոր</em> օրը</h2>
-      <p class="text reveal" style="--d:.2s">Սիրով հրավիրում ենք Ձեզ կիսելու մեզ հետ մեր հարսանիքի ուրախությունը։ Ձեր ներկայությունն այդ օրը մեզ համար ամենաթանկ նվերն է։</p>
+      <h2 class="title reveal" style="--d:.1s">Մեր կյանքի <em>ամենակարևոր</em> օրը</h2>
+      <p class="text reveal" style="--d:.2s">Սիրով հրավիրում ենք Ձեզ՝ մեզ հետ կիսելու մեր հարսանիքի ուրախությունը։ Ձեր ներկայությունն այդ օրը մեզ համար ամենաթանկ նվերը կլինի։</p>
       <p class="sign reveal" style="--d:.3s">Մարիամ և Արմեն</p>
     </div>
   </section>
@@ -286,8 +314,8 @@
   <!-- 3. Ամսաթիվ -->
   <section class="sec date-sec center">
     <div class="narrow">
-      <span class="kicker reveal">Save the date</span>
-      <h2 class="title reveal" style="--d:.1s">Պահեք <em>այս</em> օրը</h2>
+      <span class="kicker reveal">Ամսաթիվը</span>
+      <h2 class="title reveal" style="--d:.1s">Հաշվում ենք <em>օրերը</em></h2>
       <div class="bigdate reveal" style="--d:.2s">
         <b>18</b><i></i><small>Սեպտեմբեր<br>2027<br>Շաբաթ</small>
       </div>
@@ -295,7 +323,7 @@
         <p class="cal__month">Սեպտեմբեր</p>
         <div class="cal__grid" id="cal" aria-hidden="true"></div>
       </div>
-      <div class="count reveal" style="--d:.2s" aria-label="Մինչև հարսանիքը մնացել է">
+      <div class="count reveal" style="--d:.2s" aria-label="Մինչև հարսանիքը մնաց">
         <div><b id="cd-d">0</b><small>օր</small></div>
         <div><b id="cd-h">0</b><small>ժամ</small></div>
         <div><b id="cd-m">0</b><small>րոպե</small></div>
@@ -313,9 +341,9 @@
         <div class="gallery__wrap" data-speed="-0.04"><figure class="unveil"><img src="ring.jpg" alt="Նա ցույց է տալիս նշանադրության մատանին" width="736" height="1104" loading="lazy"></figure></div>
         <div class="gallery__wrap" data-speed="0.05"><figure class="unveil" style="--d:.15s"><img src="fog.jpg" alt="Գրկախառնություն մառախուղի մեջ" width="736" height="889" loading="lazy"></figure></div>
         <div class="gallery__wrap" data-speed="-0.03"><figure class="unveil" style="--d:.3s"><img src="embrace.jpg" alt="Ամուր գրկախառնություն քամու մեջ" width="736" height="906" loading="lazy"></figure></div>
-        <div class="gallery__wrap" data-speed="0.06"><figure class="unveil" style="--d:.45s"><img src="laugh.jpg" alt="Ծիծաղող զույգը դաշտում" width="736" height="1104" loading="lazy"></figure></div>
+        <div class="gallery__wrap" data-speed="0.06"><figure class="unveil" style="--d:.45s"><img src="hero.jpg" alt="Ձեռք ձեռքի վազում են սարալանջով" width="736" height="920" loading="lazy"></figure></div>
       </div>
-      <p class="quote reveal">«Սերը համբերատար է, քաղցր է…»<small>Ա Կորնթացիս 13։4</small></p>
+      <p class="quote reveal">«Սերը համբերատար է, քաղցր է…»<small>Ա Կորնթացիներին 13։4</small></p>
     </div>
   </section>
 
@@ -325,12 +353,58 @@
       <span class="kicker reveal">Օրվա ծրագիրը</span>
       <h2 class="title reveal" style="--d:.1s">Ինչպես <em>կանցնի</em> օրը</h2>
       <svg class="sprig reveal" aria-hidden="true"><use href="#sprig"/></svg>
-      <div class="tl" id="tl">
-        <div class="tl__line" aria-hidden="true"><span class="tl__fill" id="tl-fill"></span></div>
-        <div class="tl__item reveal"><div class="tl__box"><div class="tl__dot"></div><p class="tl__time">11:30</p><h3 class="tl__title">Հավաք</h3><p class="tl__desc">Հանդիպում ենք Օձունի եկեղեցու բակում՝ լավ տրամադրությամբ և ժպիտներով</p></div></div>
-        <div class="tl__item reveal"><div class="tl__box"><div class="tl__dot"></div><p class="tl__time">12:00</p><h3 class="tl__title">Պսակադրություն</h3><p class="tl__desc">Օձունի Սուրբ Աստվածածին եկեղեցում․ դարձեք մեր ամենահուզիչ պահի վկան</p></div></div>
-        <div class="tl__item reveal"><div class="tl__box"><div class="tl__dot"></div><p class="tl__time">18:00</p><h3 class="tl__title">Հարսանյաց խնջույք</h3><p class="tl__desc">«Նոր Դվին» ռեստորանում՝ համեղ սեղան, պար և երաժշտություն</p></div></div>
-        <div class="tl__item reveal"><div class="tl__box"><div class="tl__dot"></div><p class="tl__time">23:00</p><h3 class="tl__title">Տորթ և ավարտ</h3><p class="tl__desc">Քաղցր ավարտ մի օրվա, որը կհիշենք ամբողջ կյանքում</p></div></div>
+      <div class="prog">
+        <!-- Հավաք -->
+        <div class="ev ev--l reveal">
+          <div class="ev__art"><svg viewBox="0 0 120 110" aria-hidden="true">
+            <g class="card"><path class="d paper" pathLength="1" style="--o:.1s" d="M34 86V40h52v46"/><path class="pop fill-a" style="--o:2.6s" d="M60 64c-7-5-10-9-8-13 2-3 6-3 8 0 2-3 6-3 8 0 2 4-1 8-8 13z"/></g>
+            <path class="d paper" pathLength="1" style="--o:.4s" d="M18 52h84v46H18z"/>
+            <path class="paper" style="stroke:none" d="M18.6 52.6 60 80l41.4-27.4V97.4H18.6z"/>
+            <path class="d" pathLength="1" style="--o:.8s" d="M18 98l30-22M102 98 72 76M18 52l42 28 42-28"/>
+            <path class="d a flap" pathLength="1" style="--o:.9s" d="M18 52l42 28 42-28"/>
+            <path class="d a" pathLength="1" style="--o:2.9s" d="M22 30l-6-6M98 30l6-6M60 20v-9"/>
+          </svg></div>
+          <div class="ev__txt"><p class="ev__time">11:30</p><h3 class="ev__title">Հավաք</h3><p class="ev__desc">Հանդիպում ենք Օձունի եկեղեցու բակում՝ բարի տրամադրությամբ ու ժպիտներով</p></div>
+        </div>
+        <svg class="link reveal" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M40 2C40 50 260 20 260 68"/></svg>
+        <!-- Պսակադրություն -->
+        <div class="ev ev--r reveal">
+          <div class="ev__art"><svg viewBox="0 0 120 110" aria-hidden="true">
+            <g class="ring1"><path class="d" pathLength="1" style="--o:.1s" d="M24 66a22 22 0 1 0 44 0a22 22 0 1 0 -44 0"/><path class="d" pathLength="1" style="--o:.4s" d="M28 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"/><path class="d a" pathLength="1" style="--o:.8s" d="M46 44l-6-8 6-7 6 7z"/></g>
+            <g class="ring2"><path class="d" pathLength="1" style="--o:.2s" d="M52 66a22 22 0 1 0 44 0a22 22 0 1 0 -44 0"/><path class="d" pathLength="1" style="--o:.5s" d="M56 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"/></g>
+            <path class="d a" pathLength="1" style="--o:2.4s" d="M60 22v-10M44 18l-4-7M76 18l4-7M30 28l-7-4M90 28l7-4"/>
+          </svg></div>
+          <div class="ev__txt"><p class="ev__time">12:00</p><h3 class="ev__title">Պսակադրություն</h3><p class="ev__desc">Օձունի Սուրբ Աստվածածին եկեղեցում։ Եղեք մեր ամենահուզիչ պահի վկան։</p></div>
+        </div>
+        <svg class="link reveal" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M260 2C260 50 40 20 40 68"/></svg>
+        <!-- Հարսանյաց խնջույք -->
+        <div class="ev ev--l reveal">
+          <div class="ev__art"><svg viewBox="0 0 120 110" aria-hidden="true">
+            <path class="d" pathLength="1" style="--o:.1s" d="M8 104h104"/>
+            <path class="d" pathLength="1" style="--o:.3s" d="M26 104v-6h68v6M32 98v-5h56v5"/>
+            <path class="d" pathLength="1" style="--o:.6s" d="M32 93V50M46 93V50M74 93V50M88 93V50"/>
+            <path class="d" pathLength="1" style="--o:.9s" d="M26 50h68M24 44h72v6M24 44v6"/>
+            <path class="d" pathLength="1" style="--o:1.2s" d="M20 44l40-24 40 24"/>
+            <path class="d" pathLength="1" style="--o:1.5s" d="M53 93V74a7 7 0 0 1 14 0v19"/>
+            <path class="d" pathLength="1" style="--o:1.6s" d="M36 68v-6a3 3 0 0 1 6 0v6zM78 68v-6a3 3 0 0 1 6 0v6z"/>
+            <path class="d a" pathLength="1" style="--o:1.9s" d="M60 34m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/>
+            <circle class="lamp fill-a" style="--o:2.2s" cx="39" cy="56" r="1.8"/><circle class="lamp fill-a" style="--o:2.4s" cx="60" cy="58" r="1.8"/><circle class="lamp fill-a" style="--o:2.6s" cx="81" cy="56" r="1.8"/>
+          </svg></div>
+          <div class="ev__txt"><p class="ev__time">18:00</p><h3 class="ev__title">Հարսանյաց խնջույք</h3><p class="ev__desc">«Նոր Դվին» ռեստորանում՝ առատ սեղանով, երաժշտությամբ և պարով</p></div>
+        </div>
+        <svg class="link reveal" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M40 2C40 50 260 20 260 68"/></svg>
+        <!-- Տորթ և ավարտ -->
+        <div class="ev ev--r reveal">
+          <div class="ev__art"><svg viewBox="0 0 120 110" aria-hidden="true">
+            <path class="d" pathLength="1" style="--o:.1s" d="M14 104h92"/>
+            <g class="tier" style="--o:.4s"><path class="d paper" pathLength="1" style="--o:.5s" d="M26 104V82h68v22"/><path class="d a" pathLength="1" style="--o:1s" d="M26 88q8.5 6 17 0t17 0 17 0 17 0"/></g>
+            <g class="tier" style="--o:1.1s"><path class="d paper" pathLength="1" style="--o:1.2s" d="M36 82V64h48v18"/><path class="d a" pathLength="1" style="--o:1.7s" d="M36 69q8 5 16 0t16 0 16 0"/></g>
+            <g class="tier" style="--o:1.8s"><path class="d paper" pathLength="1" style="--o:1.9s" d="M46 64V48h28v16"/><path class="d a" pathLength="1" style="--o:2.3s" d="M46 53q7 4 14 0t14 0"/></g>
+            <path class="pop fill-a" style="--o:2.8s" d="M60 42c-7-5-10-9-8-13 2-3 6-3 8 0 2-3 6-3 8 0 2 4-1 8-8 13z"/>
+            <path class="d a" pathLength="1" style="--o:3.1s" d="M38 36l-6-5M82 36l6-5M60 18v-8"/>
+          </svg></div>
+          <div class="ev__txt"><p class="ev__time">23:00</p><h3 class="ev__title">Տորթ և ավարտ</h3><p class="ev__desc">Քաղցր ավարտ մի օրվա, որը կհիշենք ողջ կյանքում</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -338,9 +412,9 @@
   <!-- 6. Վայրեր -->
   <section class="sec places-sec center">
     <div class="wrap">
-      <span class="kicker reveal">Որտեղ</span>
+      <span class="kicker reveal">Վայրերը</span>
       <h2 class="title reveal" style="--d:.1s">Սպասում ենք <em>Ձեզ</em></h2>
-      <p class="lead reveal" style="--d:.2s">Սեղմեք «Բացել քարտեզը»՝ ճանապարհը հեշտ գտնելու համար</p>
+      <p class="lead reveal" style="--d:.2s">Ճանապարհը հեշտությամբ գտնելու համար սեղմեք «Բացել քարտեզը»</p>
       <div class="places">
         <article class="place">
           <div class="place__photo unveil"><img src="church.jpg" alt="Օձունի Սուրբ Աստվածածին եկեղեցի" width="736" height="919" loading="lazy"></div>
@@ -365,24 +439,24 @@
   <!-- 7. Հագուստի ոճ -->
   <section class="sec center">
     <div class="narrow">
-      <span class="kicker reveal">Dress code</span>
+      <span class="kicker reveal">Մեր խնդրանքը</span>
       <h2 class="title reveal" style="--d:.1s">Հագուստի <em>ոճ</em></h2>
-      <p class="lead reveal" style="--d:.2s">Կուրախանանք, եթե Ձեր հագուստում լինեն բնության մեղմ երանգներ՝ սպիտակեղենից մինչև ձիթապտղագույն։</p>
+      <p class="lead reveal" style="--d:.2s">Կուրախանանք, եթե Ձեր հագուստում լինեն բնության մեղմ երանգներ՝ կաթնագույնից մինչև ձիթապտղագույն։</p>
       <ul class="swatches reveal" style="--d:.2s">
         <li><i style="background:#f1ebdf"></i>Կաթնագույն</li>
-        <li><i style="background:#d8c9b0;--d:.1s"></i>Ավազ</li>
-        <li><i style="background:#b4876a;--d:.2s"></i>Կավ</li>
+        <li><i style="background:#d8c9b0;--d:.1s"></i>Ավազագույն</li>
+        <li><i style="background:#b4876a;--d:.2s"></i>Կավագույն</li>
         <li><i style="background:#8c8d6d;--d:.3s"></i>Եղեսպակ</li>
         <li><i style="background:#5a5f44;--d:.4s"></i>Ձիթենի</li>
       </ul>
-      <p class="note reveal">Սպիտակը թողնենք հարսնացուին</p>
+      <p class="note reveal">Սպիտակ գույնը թողնենք հարսնացուին</p>
     </div>
   </section>
 
   <!-- 8. Հաստատում -->
   <section class="sec rsvp-sec center">
     <div class="narrow">
-      <span class="kicker reveal">RSVP</span>
+      <span class="kicker reveal">Ձեր պատասխանը</span>
       <h2 class="title reveal" style="--d:.1s">Կլինե՞ք <em>մեզ</em> հետ</h2>
       <p class="lead reveal" style="--d:.2s">Խնդրում ենք հաստատել Ձեր ներկայությունը մինչև օգոստոսի 20-ը</p>
       <form class="rsvp reveal" style="--d:.25s" id="rsvp-form" novalidate>
@@ -391,38 +465,38 @@
           <legend>Կկարողանա՞ք մասնակցել</legend>
           <div class="choice">
             <label><input type="radio" name="attending" value="yes" checked><span>Այո, սիրով կգամ</span></label>
-            <label><input type="radio" name="attending" value="no"><span>Ցավոք, ոչ</span></label>
+            <label><input type="radio" name="attending" value="no"><span>Ցավոք, չեմ կարող</span></label>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Ո՞ւմ կողմից եք</legend>
+          <legend>Ո՞ր կողմից եք</legend>
           <div class="choice">
-            <label><input type="radio" name="side" value="bride" checked><span>Հարսի</span></label>
-            <label><input type="radio" name="side" value="groom"><span>Փեսայի</span></label>
+            <label><input type="radio" name="side" value="bride" checked><span>Հարսի կողմից</span></label>
+            <label><input type="radio" name="side" value="groom"><span>Փեսայի կողմից</span></label>
           </div>
         </fieldset>
         <div class="rsvp__row">
-          <textarea class="field field--grow" name="message" rows="1" placeholder="Մաղթանք (ըստ ցանկության)"></textarea>
+          <textarea class="field field--grow" name="message" rows="1" placeholder="Ձեր մաղթանքը"></textarea>
           <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" placeholder="Քանի՞ հոգի">
         </div>
         <input type="hidden" name="lang" value="hy">
         <p class="rsvp__error" id="rsvp-error" role="alert"></p>
         <div class="rsvp__submit"><button class="btn btn--solid" type="submit" id="rsvp-submit">Ուղարկել</button></div>
       </form>
-      <p class="rsvp__ok" id="rsvp-ok" hidden>Շնորհակալություն, Ձեր պատասխանն ընդունված է ♡</p>
+      <p class="rsvp__ok" id="rsvp-ok" hidden>Շնորհակալություն։ Ձեր պատասխանը ստացանք ♡</p>
     </div>
   </section>
 
   <!-- 9. Ավարտ -->
   <footer>
     <div class="final">
-      <div class="final__photo unveil"><img src="laugh.jpg" alt="" width="736" height="1104" loading="lazy"></div>
+      <div class="final__photo unveil"><img src="sunset.jpg" alt="" width="1334" height="1179" loading="lazy"></div>
       <div class="final__text">
         <p class="final__script reveal">Սիրով սպասում ենք</p>
         <p class="final__names reveal" style="--d:.2s">Մարիամ &amp; Արմեն</p>
       </div>
     </div>
-    <a class="made" href="../../../" target="_blank" rel="noopener">Ստեղծված է <span>Once</span></a>
+    <a class="made" href="../../../" target="_blank" rel="noopener">Պատրաստել է <span>Once</span>-ը</a>
   </footer>
 </main>
 
@@ -443,7 +517,7 @@
   // ---------- Օրացույց (սեպտեմբեր 2027) ----------
   (function () {
     var cal = document.getElementById("cal"), html = "";
-    ["Երկ", "Երք", "Չրք", "Հնգ", "Ուրբ", "Շբթ", "Կիր"].forEach(function (w) { html += '<span class="wd">' + w + "</span>"; });
+    ["Երկ", "Երք", "Չրք", "Հնգ", "Ուր", "Շբթ", "Կիր"].forEach(function (w) { html += '<span class="wd">' + w + "</span>"; });
     var y = WEDDING.getFullYear(), mo = 8, day = 18;
     var first = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
     for (var i = 0; i < first; i++) html += "<span></span>";
@@ -499,17 +573,13 @@
     });
   })();
 
-  // ---------- Ոլորելիս՝ ծրագրի գիծը «գծվում է», նկարները թեթև շարժվում են ----------
+  // ---------- Ոլորելիս նկարները թեթև շարժվում են ----------
   (function () {
-    var tl = document.getElementById("tl"), fill = document.getElementById("tl-fill"), items = tl.querySelectorAll(".tl__item"),
-        par = document.querySelectorAll("[data-speed]"), ticking = false,
+    var par = document.querySelectorAll("[data-speed]"), ticking = false,
         still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function update() {
       ticking = false;
-      var vh = window.innerHeight, r = tl.getBoundingClientRect(), mid = vh * 0.62;
-      var p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-      fill.style.height = (p * r.height) + "px";
-      items.forEach(function (it) { it.classList.toggle("is-on", it.getBoundingClientRect().top + 20 < mid); });
+      var vh = window.innerHeight;
       if (!still) par.forEach(function (el) {
         var b = el.getBoundingClientRect(), c = Math.max(-vh, Math.min(vh, b.top + b.height / 2 - vh / 2));
         el.style.transform = "translateY(" + (c * parseFloat(el.dataset.speed)).toFixed(1) + "px)";
