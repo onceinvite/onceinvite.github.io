@@ -93,7 +93,7 @@
     .hero__v { position: absolute; z-index: 2; left: calc(31% - 28px); writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-family: var(--sans); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; opacity: 0; animation: fade 1.4s ease 1.6s forwards; }
     .hero__v--top { top: 4%; }
     .hero__v--top span { margin: 10px 0; color: var(--accent); }
-    .hero__v--bot { bottom: 4%; color: var(--accent); font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: .08em; text-transform: none; }
+    .hero__v--bot { bottom: 4%; color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: .08em; text-transform: none; }
     /* անունները՝ լուսանկարների միջև բաց շերտի վրա, որ միշտ ամբողջությամբ երևան */
     /* մեղմ մգացում լուսանկարների միացման մասում, որ ոսկեգույն անուններն ամբողջությամբ կարդացվեն */
     .hero__ph--1::after, .hero__ph--2::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
@@ -101,8 +101,8 @@
     .hero__ph--2::after { background: linear-gradient(0deg, transparent 55%, rgba(0,0,0,.42)); }
     .hero__names { position: absolute; z-index: 3; left: 3%; right: 6%; top: max(31%, calc(4% + 285px)); margin: 0; display: flex; flex-direction: column; font-family: "Dzeragir", var(--arm); font-weight: 400; line-height: 1.1; pointer-events: none; }
     .hero__names span { display: block; font-size: clamp(4.4rem, 24vw, 7rem); padding: .1em .3em; color: #b8954f; -webkit-text-stroke: .35px #b8954f; text-shadow: 0 1px 2px rgba(0,0,0,.35); opacity: 0; animation: nameIn 1.8s var(--ease) forwards; }
-    .hero__names .n1 { align-self: flex-start; transform: rotate(-6deg); animation-delay: 1.2s; }
-    .hero__names .n2 { align-self: flex-end; margin-top: -.05em; transform: rotate(-6deg); animation-delay: 2.1s; }
+    .hero__names .n1 { align-self: flex-start; margin-left: 4%; transform: rotate(-6deg); animation-delay: 1.2s; }
+    .hero__names .n2 { align-self: flex-end; margin-top: -.42em; margin-right: 10%; transform: rotate(-6deg); animation-delay: 2.1s; }
     .gold { color: #a8843f; }
     .hero__scroll { position: absolute; z-index: 2; left: 15.5%; bottom: calc(22px + env(safe-area-inset-bottom)); width: 1px; height: 46px; background: var(--line); overflow: hidden; opacity: 0; animation: fade 1s ease 3.2s forwards; display: none; }
     .hero__scroll::after { content: ""; position: absolute; left: 0; top: -46px; width: 1px; height: 46px; background: var(--ink); animation: drip 2.2s ease-in-out 3.3s infinite; }
