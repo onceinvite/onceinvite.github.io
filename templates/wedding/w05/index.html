@@ -99,16 +99,14 @@
     .hero__ph--1::after, .hero__ph--2::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
     .hero__ph--1::after { background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.42)); }
     .hero__ph--2::after { background: linear-gradient(0deg, transparent 55%, rgba(0,0,0,.42)); }
-    .hero__names { position: absolute; z-index: 3; left: 3%; right: 6%; top: 31%; margin: 0; display: flex; flex-direction: column; font-family: "ArmAllegro", var(--arm); font-weight: 400; line-height: 1; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.4)); }
-    .hero__names span { display: block; font-size: clamp(4.2rem, 23vw, 6.6rem); padding: .1em .3em; clip-path: inset(-40% 100% -40% -20%); animation: write 2s cubic-bezier(.5,.1,.3,1) forwards; }
+    .hero__names { position: absolute; z-index: 3; left: 3%; right: 6%; top: 31%; margin: 0; display: flex; flex-direction: column; font-family: "ArmAllegro", var(--arm); font-weight: 400; line-height: 1.1; pointer-events: none; }
+    .hero__names span { display: block; font-size: clamp(4.2rem, 23vw, 6.6rem); padding: .1em .3em; color: #b8954f; -webkit-text-stroke: .35px #b8954f; text-shadow: 0 1px 2px rgba(0,0,0,.35); opacity: 0; animation: nameIn 1.8s var(--ease) forwards; }
     .hero__names .n1 { align-self: flex-start; transform: rotate(-6deg); animation-delay: 1.2s; }
     .hero__names .n2 { align-self: flex-end; margin-top: -.05em; transform: rotate(-6deg); animation-delay: 2.1s; }
-    .gold { background: linear-gradient(100deg, #8a6629 0%, #b48d45 25%, #caa45c 45%, #b48d45 65%, #8a6629 100%); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; padding: .12em .35em; margin: -.12em -.35em; -webkit-box-decoration-break: clone; }
-    .hero__names .gold { animation-name: write, shimmer; animation-duration: 2s, 7s; animation-timing-function: cubic-bezier(.5,.1,.3,1), linear; animation-iteration-count: 1, infinite; animation-fill-mode: forwards, none; }
-    .hero__names .n1.gold { animation-delay: 1.2s, 3.4s; }
-    .hero__names .n2.gold { animation-delay: 2.1s, 3.4s; }
+    .gold { color: #a8843f; }
     .hero__scroll { position: absolute; z-index: 2; left: 15.5%; bottom: calc(22px + env(safe-area-inset-bottom)); width: 1px; height: 46px; background: var(--line); overflow: hidden; opacity: 0; animation: fade 1s ease 3.2s forwards; display: none; }
     .hero__scroll::after { content: ""; position: absolute; left: 0; top: -46px; width: 1px; height: 46px; background: var(--ink); animation: drip 2.2s ease-in-out 3.3s infinite; }
+    @keyframes nameIn { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
     @keyframes write { to { clip-path: inset(-40% -20% -40% -20%); } }
     @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
     @keyframes wipeL { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
@@ -160,86 +158,29 @@
 
     /* ===== 5. Ծրագիր (ոլորուն գիծ և ինքնագծվող նշաններ) ===== */
     .prog { max-width: 720px; margin: 44px auto 0; }
-    .ev { display: grid; grid-template-columns: 44% 1fr; align-items: center; gap: 14px; }
-    .ev--r { grid-template-columns: 1fr 44%; }
+    .ev { display: grid; grid-template-columns: 36% 1fr; align-items: center; gap: 14px; }
+    .ev--r { grid-template-columns: 1fr 36%; }
     .ev--r .ev__art { order: 2; }
     .ev--r .ev__txt { text-align: right; }
     .ev__txt { text-align: left; }
-    .ev__art svg { display: block; width: 100%; max-width: 210px; margin: 0 auto; overflow: visible; color: var(--olive); }
-    .ev__time { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(2.4rem, 10vw, 3.4rem); line-height: 1; color: var(--accent); }
-    .ev__title { margin: 8px 0 4px; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
+    .ev__time { font-family: var(--serif); font-weight: 300; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1; color: var(--accent); letter-spacing: .02em; }
+    .ev__title { margin: 8px 0 6px; font-family: var(--arm); font-size: clamp(1.3rem, 5.6vw, 1.7rem); font-weight: 300; line-height: 1.25; color: var(--ink); }
     .ev__desc { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
     .prog { position: relative; }
-    .prog .ev { position: relative; z-index: 1; margin-bottom: 64px; }
+    .prog .ev { position: relative; z-index: 1; margin-bottom: 40px; }
     .prog .ev:last-child { margin-bottom: 0; }
     .prog__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .prog__line path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; opacity: .75; }
+    .prog__line path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; opacity: .85; }
+    .prog__line .arrow { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s ease; }
+    .prog__line .arrow.on { opacity: .85; }
     .ev__addr { margin-top: 6px; font-size: 12.5px; color: var(--ink); opacity: .75; }
     .ev__map { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--gold-grad); background-size: 200% auto; color: #fff; font-family: var(--sans); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 14px rgba(154,120,56,.28); transition: background-position .6s ease, transform .3s var(--ease); }
     .ev__map:hover, .ev__map:focus-visible { background-position: 100% 50%; transform: translateY(-1px); }
     .ev__map svg { width: 14px; height: 14px; flex: none; }
     .ev__art { position: relative; }
-    .ev__art::before { content: ""; position: absolute; left: 50%; top: 50%; width: 78%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--paper); z-index: -1; }
-    /* նշանների գծերը */
-    .ev svg .d { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) var(--o, 0s); }
-    .ev svg .a { stroke: var(--accent); }
-    .ev.is-visible svg .d { stroke-dashoffset: 0; }
-    .ev svg .pop { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .8s cubic-bezier(.3,1.6,.5,1) var(--o, 0s); }
-    .ev.is-visible svg .pop { transform: scale(1); }
-    .ev svg .paper { fill: var(--paper); }
-    .ev svg .fill-a { fill: var(--accent); stroke: none; }
-    /* հավաք՝ ծրարը բացվում է, բացիկը բարձրանում */
-    .ev .flap { transform-box: view-box; transform-origin: 60px 52px; transition: transform 1s var(--ease) 1.2s; }
-    .ev.is-visible .flap { transform: scaleY(-1); }
-    .ev .card { transform: translateY(26px); transition: transform 1.2s var(--ease) 1.9s; }
-    .ev.is-visible .card { transform: none; }
-    /* մատանիներ՝ մոտենում և միանում են */
-    .ev .ring1 { transform: translateX(-12px); transition: transform 1.4s var(--ease) 1.1s; }
-    .ev .ring2 { transform: translateX(12px); transition: transform 1.4s var(--ease) 1.1s; }
-    .ev.is-visible .ring1, .ev.is-visible .ring2 { transform: none; }
-    /* սրահ՝ լույսերը վառվում են */
-    .ev .lamp { opacity: 0; transition: opacity .6s ease var(--o); }
-    .ev.is-visible .lamp { opacity: 1; animation: twinkle 2.6s ease-in-out calc(var(--o) + .6s) infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-
-    /* կոստյումն ու զգեստը կախիչի վրա թեթև օրորվում են */
-    .ev .hang { transform-box: view-box; transform-origin: 60px 10px; }
-    .ev.is-visible .hang { animation: sway 4.5s ease-in-out 2.4s infinite; }
-    @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
-
-    /* մեքենա՝ գալիս է ձախից, անիվները պտտվում են, տուփերը ցնցվում */
-    .ev .car { transform: translateX(-80px); }
-    .ev.is-visible .car { animation: drive 2.2s cubic-bezier(.2,.75,.25,1) .1s both; }
-    .ev .wheel { transform-box: fill-box; transform-origin: center; }
-    .ev.is-visible .wheel { animation: spin 2.2s cubic-bezier(.2,.75,.25,1) .1s both; }
-    .ev.is-visible .bob { animation: bob 1.4s ease-in-out 2.4s infinite; }
-    .ev .can { transform-box: fill-box; transform-origin: 50% 0; }
-    .ev.is-visible .can { animation: wiggle .45s ease-in-out 1.6s infinite alternate; }
-    @keyframes drive { from { transform: translateX(-80px); } to { transform: none; } }
-    @keyframes spin { from { transform: rotate(-900deg); } to { transform: none; } }
-    @keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(-1.2px); } }
-    @keyframes wiggle { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
-    /* եկեղեցու զանգը ճոճվում է */
-    .ev .bell { transform-box: fill-box; transform-origin: 50% 0; }
-    .ev.is-visible .bell { animation: swing 1.8s ease-in-out 2.2s infinite; }
-    .ev .dove { transform-box: fill-box; }
-    .ev svg .moon { fill: var(--stone); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.6); transition: opacity 1.2s ease var(--o), transform 1.4s var(--ease) var(--o); }
-    .ev.is-visible svg .moon { opacity: .55; transform: none; }
-    .ev svg .silh { fill: var(--olive); opacity: 0; transition: opacity 1.2s ease var(--o); }
-    .ev.is-visible svg .silh { opacity: 1; }
-    .ev svg .lt { stroke: var(--paper); }
-    .ev.is-visible .dove { animation: fly 4s ease-in-out 3s infinite; }
-    @keyframes fly { 0%, 100% { transform: none; } 50% { transform: translate(-4px, -3px); } }
-    @keyframes swing { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
-    /* շամպայնի պղպջակներ */
-    .ev .bub { opacity: 0; }
-    .ev.is-visible .bub { animation: rise 2.6s ease-in var(--o) infinite; }
-    @keyframes rise { 0% { opacity: 0; transform: none; } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px); } }
-    .ev__art svg { max-width: 230px; }
-    .ev svg .car .d, .ev svg .can .d { stroke-width: 1.8; }
-    /* տորթ՝ հարկերը իջնում և դասավորվում են */
-    .ev .tier { opacity: 0; transform: translateY(-34px); transition: opacity .7s ease var(--o), transform 1s cubic-bezier(.3,1.35,.5,1) var(--o); }
-    .ev.is-visible .tier { opacity: 1; transform: none; }
+    .ev__art { min-height: 150px; }
+    .ev__art::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgba(154,120,56,.35); transform: scale(0); transition: transform .8s cubic-bezier(.3,1.6,.5,1) .4s; }
+    .ev.is-visible .ev__art::after { transform: scale(1); }
 
     /* ===== 7. Հագուստի ոճ ===== */
     .swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
@@ -366,7 +307,7 @@
       <figure class="hero__ph hero__ph--2"><img src="fog.jpg" alt="Անին ու Արամը մառախուղի մեջ" width="736" height="889"></figure>
       <p class="hero__v hero__v--top">Պահեք այս օրը <span>|</span> 18.09.2027</p>
       <p class="hero__v hero__v--bot">Օձուն · Էջմիածին</p>
-      <h1 class="hero__names" aria-label="Անի և Արամ"><span class="n1 gold">Անի</span><span class="n2 gold">Արամ</span></h1>
+      <h1 class="hero__names" aria-label="Անի և Արամ"><span class="n1">Անի</span><span class="n2">Արամ</span></h1>
     </div>
   </header>
 
@@ -423,25 +364,25 @@
       <h2 class="title reveal" style="--d:.1s">Ինչպես <em>կանցնի</em> օրը</h2>
       <svg class="sprig reveal" aria-hidden="true"><use href="#sprig"/></svg>
       <div class="prog" id="prog">
-        <svg class="prog__line" id="prog-line" aria-hidden="true"><path id="prog-path"/></svg>
+        <svg class="prog__line" id="prog-line" aria-hidden="true"><path id="prog-path"/><path class="arrow" id="prog-arrow"/></svg>
         <div class="ev ev--l reveal">
-          <div class="ev__art"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="hang"><path class="d" pathLength="1" style="--o:0.1s" d="M57 12c0-5 7-5 7 0 0 3-3 3.5-3.5 6M61 18 38 28h46z"/><path class="d paper" pathLength="1" style="--o:0.4s" d="M48 26c-10 2-17 5-20 9-4 14-5 40-7 70h10c1-20 2-38 4-52"/><path class="d paper" pathLength="1" style="--o:0.5s" d="M72 26c10 2 17 5 20 9 4 14 5 40 7 70H89c-1-20-2-38-4-52"/><path class="d paper" pathLength="1" style="--o:0.7s" d="M35 53c-1 18 0 36 2 56 9 2 16 2 23-2 7 4 14 4 23 2 2-20 3-38 2-56"/><path class="d" pathLength="1" style="--o:0.9s" d="M51 25 60 50l9-25"/><path class="d" pathLength="1" style="--o:1.1s" d="M48 26 42 44l7 3 7 27M72 26l6 18-7 3-11 27"/><path class="d" pathLength="1" style="--o:1.4s" d="M60 74c-2 10-2 22 0 33"/><path class="d" pathLength="1" style="--o:1.6s" d="M40 86h12M68 86h12M70 54h12"/><path class="d" pathLength="1" style="--o:1.7s" d="M59 80a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M59 90a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0"/><path class="pop fill-a" style="--o:2s" d="M60 31 51 26v10zM60 31l9-5v10z"/><path class="pop fill-a" style="--o:2.2s" d="M71 54l2.5-4 2.5 3 2.5-3.5 2.5 4.5z"/><path class="d a" pathLength="1" style="--o:2.3s" d="M46 52m-1.6 0a1.6 1.6 0 1 1 3.2 0a3.2 3.2 0 1 1-6.4 0a4.8 4.8 0 1 1 9.6 0"/></g><path class="d a" pathLength="1" style="--o:2.6s" d="M18 34l-6-4M102 34l6-4M60 2V-4"/></svg></div>
+          <div class="ev__art" aria-hidden="true"></div>
           <div class="ev__txt"><p class="ev__time">11:30</p><h3 class="ev__title">Փեսայի տուն</h3><p class="ev__desc">Օրը սկսում ենք փեսայի տանը՝ հարազատների և ընկերների հետ</p></div>
         </div>
         <div class="ev ev--r reveal">
-          <div class="ev__art"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="moon" style="--o:0.2s" cx="61" cy="47" r="31"/><path class="d a" pathLength="1" style="--o:0.1s" d="M61 16a31 31 0 1 0 0.01 0"/><path class="silh" style="--o:1.6s" d="M61.5 28.5C63 30 66 31 66.5 33.5C67 37 66 40 64.5 43C66 46 64.5 50 62.5 54C62 56 62.5 58 63.5 60C68 72 74 88 92 104C96 108 100 111 104 113C80 115 44 115 16 113C28 104 40 92 48 76C52 68 55 63 56.5 59C56 55 55 50 55 46C54.5 41 53.5 37 54 34C54.5 31.5 56.5 30.5 58.5 30L58.8 28.5z"/><path class="silh" style="--o:1.4s" d="M56 22a4.3 5 0 1 0 8.6 0a4.3 5 0 1 0-8.6 0M53 18.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M59 26v3.5h3.5V27"/><path class="d" pathLength="1" style="--o:0.5s" d="M61.5 28.5C63 30 66 31 66.5 33.5C67 37 66 40 64.5 43C66 46 64.5 50 62.5 54C62 56 62.5 58 63.5 60C68 72 74 88 92 104C96 108 100 111 104 113C80 115 44 115 16 113C28 104 40 92 48 76C52 68 55 63 56.5 59C56 55 55 50 55 46C54.5 41 53.5 37 54 34C54.5 31.5 56.5 30.5 58.5 30L58.8 28.5z"/><path class="d" pathLength="1" style="--o:0.3s" d="M56 22a4.3 5 0 1 0 8.6 0a4.3 5 0 1 0-8.6 0M53 18.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M59 26v3.5h3.5V27"/><path class="d lt" pathLength="1" style="--o:2.2s" d="M55 35C52.5 42 53 49 58 53.5"/><path class="d lt" pathLength="1" style="--o:2.4s" d="M60 63C58 80 50 96 36 110M62 64C66 82 74 98 88 110M60.5 72C61 88 61.5 100 61 112"/><path class="d a" pathLength="1" style="--o:2.8s" d="M10 113h100"/><path class="pop fill-a" style="--o:2.9s" d="M100 20l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path class="pop fill-a" style="--o:3.1s" d="M20 34l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></svg></div>
+          <div class="ev__art" aria-hidden="true"></div>
           <div class="ev__txt"><p class="ev__time">12:30</p><h3 class="ev__title">Հարսի տուն</h3><p class="ev__desc">Միասին գնում ենք հարսնացուի հետևից</p></div>
         </div>
         <div class="ev ev--l reveal">
-          <div class="ev__art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="d" pathLength="1" style="--o:0.1s" d="M2 112h116"/><path class="d" pathLength="1" style="--o:0.3s" d="M3 112v-4h28v4M5 108v-3h24v3"/><path class="d paper" pathLength="1" style="--o:0.5s" d="M7 105V84a5 5 0 0 1 10 0v21M17 105V84a5 5 0 0 1 10 0v21"/><path class="d" pathLength="1" style="--o:0.8s" d="M5 79h24M7 79l10-6 10 6"/><path class="d a" pathLength="1" style="--o:1s" d="M10 103V88h4v15zM20 103V88h4v15zM12 92v-3M11 90h2M22 92v-3M21 90h2"/><path class="d paper" pathLength="1" style="--o:0.4s" d="M40 112V64h72v48"/><path class="d" pathLength="1" style="--o:0.7s" d="M36 65l6-7h68l6 7z"/><path class="d" pathLength="1" style="--o:0.9s" d="M50 80v-6a2 2 0 0 1 4 0v6zM98 80v-6a2 2 0 0 1 4 0v6z"/><path class="d paper" pathLength="1" style="--o:1.1s" d="M38 112V93h76v19"/><path class="d" pathLength="1" style="--o:1.3s" d="M35 94l5-6h72l5 6z"/><path class="d" pathLength="1" style="--o:1.5s" d="M44 112V102a4.5 4.5 0 0 1 9 0v10M58 112V102a4.5 4.5 0 0 1 9 0v10M85 112V102a4.5 4.5 0 0 1 9 0v10M99 112V102a4.5 4.5 0 0 1 9 0v10"/><path class="d a" pathLength="1" style="--o:1.7s" d="M72 112v-10a4 4 0 0 1 8 0v10"/><path class="d paper" pathLength="1" style="--o:1.8s" d="M67 58V39h18v19"/><path class="d" pathLength="1" style="--o:2s" d="M71.5 39v19M80.5 39v19M74 52v-6a2 2 0 0 1 4 0v6zM65 39h22"/><path class="d paper" pathLength="1" style="--o:2.2s" d="M64 39 76 17l12 22z"/><path class="d a" pathLength="1" style="--o:2.5s" d="M76 17V5M72 9h8"/><circle class="pop fill-a" style="--o:2.8s" cx="76" cy="9" r="1.2"/><g class="dove"><path class="d a" pathLength="1" style="--o:2.7s" d="M96 30q3-4 6 0q3-4 6 0M104 20q2-3 4 0q2-3 4 0"/></g><g class="ring1"><path class="d a" pathLength="1" style="--o:2.9s" d="M8 40a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/></g><g class="ring2"><path class="d a" pathLength="1" style="--o:3s" d="M15 40a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/></g></svg></div>
+          <div class="ev__art" aria-hidden="true"></div>
           <div class="ev__txt"><p class="ev__time">14:00</p><h3 class="ev__title">Պսակադրություն</h3><p class="ev__desc">Օձունի Սուրբ Աստվածածին եկեղեցում</p><p class="ev__addr">գ. Օձուն, Լոռու մարզ</p><a class="ev__map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=41.0508405%2C44.6165052&amp;query_place_id=ChIJTweiaZR2QUARWlM4ETnPci4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Բացել քարտեզը</a></div>
         </div>
         <div class="ev ev--r reveal">
-          <div class="ev__art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="d" pathLength="1" style="--o:0.1s" d="M14 112h92"/><g class="tier" style="--o:0.2s"><path class="d paper" pathLength="1" style="--o:0.30000000000000004s" d="M19 84h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:0.6000000000000001s" d="M32 96v13M25 110c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:0.8s" d="M22 87c6 3 14 3 20 0M27 90l2 4M37 90l-2 4"/></g><g class="tier" style="--o:0.35s"><path class="d paper" pathLength="1" style="--o:0.44999999999999996s" d="M47 84h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:0.75s" d="M60 96v13M53 110c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:0.95s" d="M50 87c6 3 14 3 20 0M55 90l2 4M65 90l-2 4"/></g><g class="tier" style="--o:0.5s"><path class="d paper" pathLength="1" style="--o:0.6s" d="M75 84h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:0.9s" d="M88 96v13M81 110c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:1.1s" d="M78 87c6 3 14 3 20 0M83 90l2 4M93 90l-2 4"/></g><g class="tier" style="--o:0.8s"><path class="d paper" pathLength="1" style="--o:0.9s" d="M33 58h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:1.2000000000000002s" d="M46 70v13M39 84c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:1.4s" d="M36 61c6 3 14 3 20 0M41 64l2 4M51 64l-2 4"/></g><g class="tier" style="--o:0.95s"><path class="d paper" pathLength="1" style="--o:1.05s" d="M61 58h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:1.35s" d="M74 70v13M67 84c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:1.5499999999999998s" d="M64 61c6 3 14 3 20 0M69 64l2 4M79 64l-2 4"/></g><g class="tier" style="--o:1.3s"><path class="d paper" pathLength="1" style="--o:1.4000000000000001s" d="M47 32h26c-1 8-6 12-13 12s-12-4-13-12z"/><path class="d" pathLength="1" style="--o:1.7000000000000002s" d="M60 44v13M53 58c4-2 10-2 14 0"/><path class="d a" pathLength="1" style="--o:1.9s" d="M50 35c6 3 14 3 20 0M55 38l2 4M65 38l-2 4"/></g><path class="d a" pathLength="1" style="--o:2.1s" d="M46 32c-6 6-2 14-6 22M74 32c6 6 2 14 6 22M32 58c-6 6-2 14-6 24M88 58c6 6 2 14 6 24"/><path class="d a" pathLength="1" style="--o:2.4s" d="M60 20V8M50 14l-4-6M70 14l4-6"/><circle class="bub fill-a" style="--o:2.6s" cx="56" cy="34" r="1.2"/><circle class="bub fill-a" style="--o:3.1s" cx="63" cy="35" r="1.2"/><circle class="bub fill-a" style="--o:2.9s" cx="43" cy="60" r="1.2"/><circle class="bub fill-a" style="--o:3.4s" cx="77" cy="61" r="1.2"/><circle class="bub fill-a" style="--o:3.2s" cx="30" cy="86" r="1.2"/><circle class="bub fill-a" style="--o:2.7s" cx="89" cy="87" r="1.2"/><circle class="bub fill-a" style="--o:3.6s" cx="60" cy="87" r="1.2"/></svg></div>
+          <div class="ev__art" aria-hidden="true"></div>
           <div class="ev__txt"><p class="ev__time">18:00</p><h3 class="ev__title">Հարսանյաց խնջույք</h3><p class="ev__desc">«Նոր Դվին» ռեստորանում</p><p class="ev__addr">Աշտարակի խճուղի 1, ք.&nbsp;Էջմիածին</p><a class="ev__map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=40.1782526%2C44.2915602&amp;query_place_id=ChIJOfvQtOqUakARfMNoKc05YWg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Բացել քարտեզը</a></div>
         </div>
         <div class="ev ev--l reveal">
-          <div class="ev__art"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="d" pathLength="1" style="--o:0.1s" d="M22 106h76M60 106v6M48 114h24"/><g class="tier" style="--o:.4s"><path class="d paper" pathLength="1" style="--o:0.5s" d="M28 106V82h64v24"/><path class="d a" pathLength="1" style="--o:0.9s" d="M28 89q5.3 5 10.7 0t10.6 0 10.7 0 10.7 0 10.6 0 10.7 0"/><path class="pop fill-a" style="--o:2.6s" d="M38.7 89c-4-3-7-1-6 1.5s4 1 6-1.5c2 2.5 5 4 6 1.5s-2-4.5-6-1.5z"/><path class="pop fill-a" style="--o:2.7s" d="M60 89c-4-3-7-1-6 1.5s4 1 6-1.5c2 2.5 5 4 6 1.5s-2-4.5-6-1.5z"/><path class="pop fill-a" style="--o:2.8s" d="M81.3 89c-4-3-7-1-6 1.5s4 1 6-1.5c2 2.5 5 4 6 1.5s-2-4.5-6-1.5z"/></g><g class="tier" style="--o:1.1s"><path class="d paper" pathLength="1" style="--o:1.2s" d="M37 82V63h46v19"/><path class="d a" pathLength="1" style="--o:1.6s" d="M37 69q5.75 4.5 11.5 0t11.5 0 11.5 0 11.5 0"/><path class="pop fill-a" style="--o:2.9s" d="M48.5 69c-4-3-7-1-6 1.5s4 1 6-1.5c2 2.5 5 4 6 1.5s-2-4.5-6-1.5z"/><path class="pop fill-a" style="--o:3s" d="M71.5 69c-4-3-7-1-6 1.5s4 1 6-1.5c2 2.5 5 4 6 1.5s-2-4.5-6-1.5z"/></g><g class="tier" style="--o:1.8s"><path class="d paper" pathLength="1" style="--o:1.9s" d="M46 63V48h28v15"/><path class="d a" pathLength="1" style="--o:2.2s" d="M46 53q7 4 14 0t14 0"/></g><path class="d a" pathLength="1" style="--o:2.6s" d="M54 42m-2 0a2 2 0 1 1 4 0a4 4 0 1 1-8 0a6 6 0 1 1 12 0"/><path class="d a" pathLength="1" style="--o:2.75s" d="M66 42m-2 0a2 2 0 1 1 4 0a4 4 0 1 1-8 0a6 6 0 1 1 12 0"/><path class="d a" pathLength="1" style="--o:2.9s" d="M60 36m-2 0a2 2 0 1 1 4 0a4 4 0 1 1-8 0a6 6 0 1 1 12 0"/><path class="d" pathLength="1" style="--o:3s" d="M47 44c-4-1-6 1-7 4 4 0 6-2 7-4zM73 44c4-1 6 1 7 4-4 0-6-2-7-4z"/><path class="d a" pathLength="1" style="--o:3.3s" d="M38 30l-5-4M82 30l5-4M60 22v-8"/></svg></div>
+          <div class="ev__art" aria-hidden="true"></div>
           <div class="ev__txt"><p class="ev__time">23:00</p><h3 class="ev__title">Տորթ և ավարտ</h3><p class="ev__desc">Քաղցր ավարտ մի օրվա, որը կհիշենք ողջ կյանքում</p></div>
         </div>
       </div>
@@ -594,32 +535,38 @@
     });
   })();
 
-  // ---------- Ծրագրի ոլորուն գիծը (գծվում է ոլորելիս) ----------
+  // ---------- Ծրագրի ոլորուն գիծը (գծվում է ոլորելիս, վերջում՝ սլաք) ----------
   (function () {
-    var prog = document.getElementById("prog"), svg = document.getElementById("prog-line"), path = document.getElementById("prog-path"), len = 0, ticking = false;
+    var prog = document.getElementById("prog"), svg = document.getElementById("prog-line"), path = document.getElementById("prog-path"),
+        arrow = document.getElementById("prog-arrow"), len = 0, ticking = false;
     function build() {
-      var W = prog.offsetWidth, H = prog.offsetHeight, evs = prog.querySelectorAll(".ev"), pts = [[W / 2, 0]];
+      var W = prog.offsetWidth, H = prog.offsetHeight, evs = prog.querySelectorAll(".ev"), pts = [[W / 2, -30]];
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       evs.forEach(function (e) {
-        var art = e.querySelector(".ev__art"), y = e.offsetTop + e.offsetHeight / 2;
-        var x = art.offsetLeft + (e.classList.contains("ev--l") ? art.offsetWidth * .5 : art.offsetWidth * .5);
-        pts.push([x, y]);
+        var art = e.querySelector(".ev__art");
+        pts.push([art.offsetLeft + art.offsetWidth / 2, e.offsetTop + art.offsetTop + art.offsetHeight / 2]);
       });
-      pts.push([W / 2, H]);
+      var last = pts[pts.length - 1], end = [W / 2, H + 40];
+      pts.push(end);
       var d = "M" + pts[0][0] + " " + pts[0][1];
       for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2;
-        d += " C" + a[0] + " " + my + " " + b[0] + " " + my + " " + b[0] + " " + b[1];
+        var a = pts[i - 1], b = pts[i], dy = b[1] - a[1], dx = b[0] - a[0];
+        // կորերը դուրս են գալիս կողքերից՝ ազատ, ձեռքով գծածի պես
+        var c1 = [a[0] - dx * .55, a[1] + dy * .55], c2 = [b[0] + dx * .55, b[1] - dy * .55];
+        d += " C" + c1[0].toFixed(1) + " " + c1[1].toFixed(1) + " " + c2[0].toFixed(1) + " " + c2[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1);
       }
       path.setAttribute("d", d);
       len = path.getTotalLength();
       path.style.strokeDasharray = len;
+      var t = path.getPointAtLength(len), t0 = path.getPointAtLength(len - 8), ang = Math.atan2(t.y - t0.y, t.x - t0.x), s = 10;
+      arrow.setAttribute("d", "M" + (t.x - s * Math.cos(ang - .5)).toFixed(1) + " " + (t.y - s * Math.sin(ang - .5)).toFixed(1) + " L" + t.x.toFixed(1) + " " + t.y.toFixed(1) + " L" + (t.x - s * Math.cos(ang + .5)).toFixed(1) + " " + (t.y - s * Math.sin(ang + .5)).toFixed(1));
       draw();
     }
     function draw() {
       ticking = false;
       var r = prog.getBoundingClientRect(), p = Math.min(1, Math.max(0, (window.innerHeight * .75 - r.top) / r.height));
       path.style.strokeDashoffset = len * (1 - p);
+      arrow.classList.toggle("on", p > .98);
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
     window.addEventListener("resize", build);
