@@ -93,14 +93,14 @@
     .hero__v { position: absolute; z-index: 2; left: calc(31% - 28px); writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-family: var(--sans); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; opacity: 0; animation: fade 1.4s ease 1.6s forwards; }
     .hero__v--top { top: 4%; }
     .hero__v--top span { margin: 10px 0; color: var(--accent); }
-    .hero__v--bot { bottom: 4%; color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: .08em; text-transform: none; }
+    .hero__v--bot { bottom: 4%; }
     /* անունները՝ լուսանկարների միջև բաց շերտի վրա, որ միշտ ամբողջությամբ երևան */
     /* մեղմ մգացում լուսանկարների միացման մասում, որ ոսկեգույն անուններն ամբողջությամբ կարդացվեն */
     .hero__ph--1::after, .hero__ph--2::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
     .hero__ph--1::after { background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.42)); }
     .hero__ph--2::after { background: linear-gradient(0deg, transparent 55%, rgba(0,0,0,.42)); }
-    .hero__names { position: absolute; z-index: 3; left: 3%; right: 6%; top: max(31%, calc(4% + 285px)); margin: 0; display: flex; flex-direction: column; font-family: "Dzeragir", var(--arm); font-weight: 400; line-height: 1.1; pointer-events: none; }
-    .hero__names span { display: block; font-size: clamp(4.4rem, 24vw, 7rem); padding: .1em .3em; color: #b8954f; -webkit-text-stroke: .35px #b8954f; text-shadow: 0 1px 2px rgba(0,0,0,.35); opacity: 0; animation: nameIn 1.8s var(--ease) forwards; }
+    .hero__names { position: absolute; z-index: 3; left: 3%; right: 6%; font-size: clamp(3.4rem, 17vw, 4.8rem); top: max(calc(4% + 250px), calc(52% - 1.85em)); margin: 0; display: flex; flex-direction: column; font-family: "Dzeragir", var(--arm); font-weight: 400; line-height: 1.1; pointer-events: none; }
+    .hero__names span { display: block; font-size: 1em; padding: .1em .3em; color: #b8954f; -webkit-text-stroke: .35px #b8954f; text-shadow: 0 1px 2px rgba(0,0,0,.35); opacity: 0; animation: nameIn 1.8s var(--ease) forwards; }
     .hero__names .n1 { align-self: flex-start; margin-left: 4%; transform: rotate(-6deg); animation-delay: 1.2s; }
     .hero__names .n2 { align-self: flex-end; margin-top: -.42em; margin-right: 10%; transform: rotate(-6deg); animation-delay: 2.1s; }
     .gold { color: #a8843f; }
@@ -127,7 +127,6 @@
     .amp { font-style: normal; }
     .sign { font-size: 3.4rem; }
     .final__names { font-size: 3.4rem !important; }
-    @media (max-height: 760px) and (max-width: 859px) { .hero__v--bot { display: none; } }
 
     /* ===== 3. Ամսաթիվ ===== */
     .date-sec { background: var(--paper-2); }
@@ -246,7 +245,7 @@
     @media (min-width: 860px) {
       body { font-size: 16px; }
       .hero__card { box-shadow: 0 0 0 1px var(--line); }
-      .hero__names span { font-size: clamp(5.4rem, 13svh, 9rem); }
+      .hero__names { font-size: clamp(5rem, 12svh, 8.4rem); }
       .sec { padding: 130px 40px; }
       .gallery { grid-template-columns: repeat(4, 1fr); gap: 18px; }
       .gallery__wrap:nth-child(3) figure { margin-top: 0; }
