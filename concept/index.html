@@ -98,6 +98,19 @@
     .cat:hover img { transform: scale(1.04); }
     .cat__label { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: var(--white); font-size: .85rem; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
 
+    /* ---------- Հրավիրատոմսերի կատալոգ ---------- */
+    .tpl { max-width: 1320px; margin: 0 auto; padding: 10px 28px 90px; scroll-margin-top: var(--header-h); }
+    .tpl__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 28px; }
+    .card__img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); }
+    .card__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); transition: transform 1.2s ease; }
+    .card:hover .card__img img { transform: scale(1.04); }
+    .card__badge { position: absolute; left: 14px; top: 14px; background: var(--white); color: var(--black); font-size: .68rem; padding: 6px 10px; }
+    .card__body { text-align: center; padding-top: 18px; }
+    .card__code { font-size: .72rem; color: var(--grey); }
+    .card__title { font-weight: 300; font-size: 1.35rem; margin: 6px 0 8px; }
+    .card__features { color: var(--grey); font-size: .85rem; line-height: 1.6; margin-bottom: 16px; }
+    .card__btn { display: inline-block; border: 1px solid var(--black); padding: 11px 26px; font-size: .74rem; transition: background .3s, color .3s; }
+    .card__btn:hover, .card__btn:focus-visible { background: var(--black); color: var(--white); }
     .footer { border-top: 1px solid #eceae6; padding: 36px 20px 44px; text-align: center; color: var(--grey); font-size: .85rem; }
     .footer .logo { display: inline-block; margin-bottom: 10px; }
     .footer .logo img { height: 46px; }
@@ -119,6 +132,7 @@
       .slide--top .slide__text { top: 9%; bottom: auto; }
       .slide--top::after { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 65%); }
       .cats { padding: 52px 16px 60px; }
+      .tpl { padding: 0 16px 64px; }
       .cats__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .cats__grid .cat:last-child { grid-column: span 2; aspect-ratio: 16 / 10; }
     }
@@ -137,7 +151,7 @@
       <button class="menu-btn" aria-label="Մենյու" aria-expanded="false"><span></span><span></span><span></span></button>
       <a href="#" class="logo" aria-label="Once — գլխավոր էջ"><img src="../assets/img/once-script-black.png" alt="Once" width="753" height="482"></a>
       <nav class="nav caps" aria-label="Բաժիններ">
-        <a href="#">Հարսանիք</a>
+        <a href="#wedding">Հարսանիք</a>
         <a href="#">Մկրտություն</a>
         <a href="#">Ծննդյան տոն</a>
         <a href="#">Ինչպես է աշխատում</a>
@@ -155,7 +169,7 @@
       <div class="slide__text">
         <p class="slide__eyebrow caps">Once — նշանակում է «մեկ անգամ»</p>
         <h1 class="slide__title">Կյանքում «այո»-ն<br>ասվում է<br>մեկ անգամ</h1>
-        <a class="slide__btn caps" href="#">Ընտրել հրավիրատոմս</a>
+        <a class="slide__btn caps" href="#wedding">Ընտրել հրավիրատոմս</a>
       </div>
     </article>
     <article class="slide slide--light" aria-label="2 / 3">
@@ -184,9 +198,32 @@
       <h2>Ընտրեք Ձեր առիթը</h2>
     </div>
     <div class="cats__grid">
-      <a class="cat" href="#"><img src="wedding.jpg" alt="" loading="lazy"><span class="cat__label caps">Հարսանիք</span></a>
+      <a class="cat" href="#wedding"><img src="wedding.jpg" alt="" loading="lazy"><span class="cat__label caps">Հարսանիք</span></a>
       <a class="cat" href="#"><img src="baptism.jpg" alt="" loading="lazy"><span class="cat__label caps">Մկրտություն</span></a>
       <a class="cat" href="#"><img src="birthday.jpg" alt="" loading="lazy"><span class="cat__label caps">Ծննդյան տոն</span></a>
+    </div>
+  </section>
+
+  <!-- ============ ՀԱՐՍԱՆՅԱՑ ՀՐԱՎԻՐԱՏՈՄՍԵՐ ============
+       Նոր ձևանմուշ ավելացնելու համար պատճենեք մեկ <article class="card"> և փոխեք հղումը, նկարն ու տեքստը։ -->
+  <section class="tpl" id="wedding">
+    <div class="cats__head">
+      <p class="caps" style="font-size:.75rem;color:var(--grey)">Հարսանիք</p>
+      <h2>Հարսանյաց հրավիրատոմսեր</h2>
+    </div>
+    <div class="tpl__grid">
+      <article class="card">
+        <a class="card__img" href="../templates/wedding/w05/" target="_blank" rel="noopener" aria-label="Դիտել W05 դեմոն">
+          <img src="../templates/wedding/w05/cover.jpg" alt="Զույգը գրկախառնված դաշտում" loading="lazy">
+          <span class="card__badge caps">Դեմո</span>
+        </a>
+        <div class="card__body">
+          <p class="card__code caps">W05 · Հարսանիք</p>
+          <h3 class="card__title">Սպիտակ և ոսկի</h3>
+          <p class="card__features">Ձեր լուսանկարները · Օրվա ծրագիր · Քարտեզ · Երաժշտություն · Հյուրերի պատասխաններ</p>
+          <a class="card__btn caps" href="../templates/wedding/w05/" target="_blank" rel="noopener">Դիտել դեմոն</a>
+        </div>
+      </article>
     </div>
   </section>
 
