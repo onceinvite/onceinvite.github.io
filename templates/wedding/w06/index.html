@@ -164,12 +164,10 @@
     /* ---------- 8. Ավարտ ---------- */
     .final { min-height: 90vh; min-height: 90svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 20px 40px; }
     .final__big { margin: 0; font-weight: 100; font-size: clamp(3rem, 15vw, 7rem); line-height: 1; letter-spacing: .02em; }
-    .final__names { margin: 26px 0 0; font-family: var(--deco); font-size: clamp(2rem, 10vw, 3.4rem); letter-spacing: .08em; line-height: 1.1; }
-    .final__names span { font-family: var(--serif); font-style: italic; font-size: .55em; color: var(--sand); margin: 0 .2em; }
-    .final__date { margin: 22px 0 0; color: var(--sand); }
-    .final__thanks { margin: 16px auto 0; max-width: 26em; font-family: var(--serif); font-style: italic; font-weight: 300; color: rgba(246,239,228,.8); }
-    .rings { width: 92px; margin-bottom: 26px; fill: none; stroke: var(--sand); stroke-width: 1.1; }
-    .rings path { fill: var(--sand); stroke: none; }
+    .final__names { margin: 30px 0 0; font-size: .82rem; letter-spacing: .5em; padding-left: .5em; }
+    .final__line { width: 1px; height: 48px; margin: 30px auto; background: linear-gradient(transparent, var(--sand), transparent); }
+    .final__thanks { margin: 0 auto; max-width: 24em; font-size: .95rem; font-weight: 200; letter-spacing: .04em; color: rgba(246,239,228,.85); }
+    .final__date { margin: 18px 0 0; color: var(--sand); }
     .made { display: inline-block; margin-top: 70px; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; opacity: .7; }
     .made span { color: var(--sand); }
 
@@ -394,11 +392,11 @@
 
   <!-- 8. Ավարտ -->
   <footer class="final">
-    <svg class="rings reveal" viewBox="0 0 120 70" aria-hidden="true"><circle cx="46" cy="38" r="24"/><circle cx="74" cy="38" r="24"/><path d="M60 6l3 5-3 4-3-4z"/></svg>
-    <p class="final__big reveal" style="--d:.1s">Սիրով<br>սպասում ենք</p>
-    <p class="final__names reveal" style="--d:.25s">Նարե <span>և</span> Տիգրան</p>
-    <p class="final__date caps reveal" style="--d:.4s">17 · 07 · 2027 &nbsp;·&nbsp; Սևան</p>
-    <p class="final__thanks reveal" style="--d:.5s">Շնորհակալ ենք, որ մեր պատմության մի մասն եք</p>
+    <p class="final__big reveal">Սիրով<br>սպասում ենք</p>
+    <p class="final__names caps reveal" style="--d:.2s">Նարե &nbsp;&amp;&nbsp; Տիգրան</p>
+    <div class="final__line reveal" style="--d:.3s"></div>
+    <p class="final__thanks reveal" style="--d:.4s">Շնորհակալ ենք, որ մեր օրը կիսելու եք մեզ հետ</p>
+    <p class="final__date caps reveal" style="--d:.5s">17 · 07 · 2027 &nbsp;·&nbsp; Սևան</p>
     <a class="made" href="../../../concept/" target="_blank" rel="noopener">Պատրաստել է <span>Once</span>-ը</a>
   </footer>
 </main>
