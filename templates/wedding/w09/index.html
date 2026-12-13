@@ -54,16 +54,15 @@
     .ph-mask.in { clip-path: inset(0 0 0 0); }
 
     /* ---------- 1. Ծրար՝ ոսկե կնիքով ---------- */
-    .env { position: fixed; inset: 0; z-index: 50; perspective: 1600px; background: #e4dccd; }
+    .env { position: fixed; inset: 0; z-index: 50; perspective: 1600px; background: #ddd4c4; }
     .env.is-open { background: transparent; transition: background .4s; }
     .env.is-gone { pointer-events: none; }
-    .flap { position: absolute; inset: 0; filter: drop-shadow(0 0 1px rgba(90,70,45,.25)) drop-shadow(0 6px 14px rgba(90,70,45,.18)); transition: transform 1.7s var(--ease), opacity .9s ease .8s; }
-    .flap i { position: absolute; inset: 0; background: var(--linen), var(--paper); }
-    .flap i::after { content: ""; position: absolute; inset: 0; background: var(--emb) center / 340px auto repeat; }
-    .flap--l i { clip-path: polygon(0 0, 54% 50%, 0 100%); }
-    .flap--r i { clip-path: polygon(100% 0, 46% 50%, 100% 100%); }
-    .flap--t i { clip-path: polygon(0 0, 100% 0, 50% 54%); background: var(--linen), #f2ece2; }
-    .flap--b i { clip-path: polygon(0 100%, 100% 100%, 50% 46%); background: var(--linen), #f1eadf; }
+    .flap { position: absolute; inset: 0; filter: drop-shadow(0 0 .6px rgba(255,255,255,.9)) drop-shadow(0 1px 1px rgba(90,70,45,.22)) drop-shadow(0 8px 16px rgba(90,70,45,.16)); transition: transform 1.7s var(--ease), opacity .9s ease .8s; }
+    .flap i { position: absolute; inset: 0; background: #ece5d8 url("paper.jpg?v=1") center / cover; }
+        .flap--l i { clip-path: polygon(0 0, 14% 0, 50% 50%, 14% 100%, 0 100%); }
+    .flap--r i { clip-path: polygon(100% 0, 86% 0, 50% 50%, 86% 100%, 100% 100%); background-position: 30% 60%; }
+    .flap--t i { clip-path: polygon(14% 0, 86% 0, 50% 50%); background-size: auto 135%; background-position: 70% 30%; }
+    .flap--b i { clip-path: polygon(14% 100%, 86% 100%, 50% 50%); background-size: auto 135%; background-position: 20% 80%; }
     .flap--t { transform-origin: 50% 0; }
     .flap--b { transform-origin: 50% 100%; }
     .flap--l { transform-origin: 0 50%; }
@@ -72,11 +71,11 @@
     .env.is-open .flap--b { transform: rotateX(-160deg); opacity: 0; transition-delay: .12s, .9s; }
     .env.is-open .flap--l { transform: rotateY(-150deg); opacity: 0; transition-delay: .3s, 1s; }
     .env.is-open .flap--r { transform: rotateY(150deg); opacity: 0; transition-delay: .3s, 1s; }
-    .seal { position: absolute; left: 50%; top: 50%; width: min(42vw, 190px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; padding: 0; background: none; cursor: pointer; z-index: 3; filter: drop-shadow(0 10px 14px rgba(80,55,20,.35)); animation: breathe 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
-    .seal svg { width: 100%; height: 100%; overflow: visible; }
-    @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.035); } }
+    .seal { position: absolute; left: 50%; top: 50%; width: min(46vw, 220px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; padding: 0; background: none; cursor: pointer; z-index: 3; animation: breathe 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+    .seal img { width: 100%; height: 100%; }
+    @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.02); } }
     .env.is-open .seal { animation: none; transform: translate(-50%, -50%) scale(.6); opacity: 0; transition: transform .7s var(--ease), opacity .6s ease; }
-    .env__hint { position: absolute; left: 0; right: 0; bottom: max(40px, env(safe-area-inset-bottom)); text-align: center; z-index: 3; margin: 0; font-size: 13px; letter-spacing: .16em; color: var(--soft); animation: hint 2.4s ease-in-out infinite; }
+    .env__hint { position: absolute; left: 0; right: 0; bottom: max(40px, env(safe-area-inset-bottom)); text-align: center; z-index: 3; margin: 0; font-size: 13px; letter-spacing: .16em; color: #5f554a; text-shadow: 0 1px 0 rgba(255,255,255,.7); animation: hint 2.4s ease-in-out infinite; }
     @keyframes hint { 50% { opacity: .35; } }
     .env.is-open .env__hint { opacity: 0; animation: none; transition: opacity .4s; }
 
@@ -101,7 +100,7 @@
     .pol .ph { aspect-ratio: 1; }
     .pol .ph img { width: 100%; height: 100%; object-fit: cover; }
     .pol__cap { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font-size: 11px; letter-spacing: .36em; color: var(--soft); }
-    .pol__seal { position: absolute; left: 50%; top: -44px; width: 96px; height: 96px; margin-left: -48px; z-index: 2; filter: drop-shadow(0 6px 8px rgba(80,55,20,.35)); transform: scale(1.5) rotate(-12deg); opacity: 0; transition: transform .7s cubic-bezier(.3,1.5,.5,1) 1.1s, opacity .4s ease 1.1s; }
+    .pol__seal { position: absolute; left: 50%; top: -50px; width: 104px; height: 104px; margin-left: -52px; z-index: 2; transform: scale(1.5) rotate(-12deg); opacity: 0; transition: transform .7s cubic-bezier(.3,1.5,.5,1) 1.1s, opacity .4s ease 1.1s; }
     .pol.in .pol__seal { transform: none; opacity: 1; }
 
     /* ---------- 4. Ամսաթիվ ---------- */
@@ -184,27 +183,6 @@
 </head>
 <body class="is-locked">
 
-<!-- Ոսկե կնիքը (օգտագործվում է ծրարի և պոլարոիդի վրա)։ Տառերը՝ զույգի անունների առաջին տառերը -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="wax" cx="38%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#f6e1a6"/><stop offset=".35" stop-color="#d7b268"/><stop offset=".75" stop-color="#a9823d"/><stop offset="1" stop-color="#7d5d27"/>
-    </radialGradient>
-    <linearGradient id="waxIn" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e7c780"/><stop offset=".5" stop-color="#cfa95f"/><stop offset="1" stop-color="#b48d47"/>
-    </linearGradient>
-    <symbol id="wax-seal" viewBox="0 0 200 200">
-      <path fill="url(#wax)" d="M100 8c14 0 18 10 30 13s24-3 32 7 2 21 8 32 18 15 18 30-12 18-15 30 6 23-3 33-21 4-31 10-14 19-29 19-19-12-31-15-24 4-32-6-1-21-7-32S8 114 8 100s12-18 15-30-6-24 3-33 21-3 31-9S86 8 100 8z"/>
-      <circle cx="100" cy="100" r="66" fill="url(#waxIn)"/>
-      <circle cx="100" cy="100" r="66" fill="none" stroke="#8f6c2f" stroke-opacity=".55" stroke-width="2"/>
-      <circle cx="100" cy="100" r="58" fill="none" stroke="#fff4d2" stroke-opacity=".55" stroke-width="1.2"/>
-      <circle cx="100" cy="100" r="57" fill="none" stroke="#8f6c2f" stroke-opacity=".45" stroke-width="1"/>
-      <text x="101" y="119" text-anchor="middle" font-family="Great Vibes, cursive" font-size="52" fill="#fff3cf" fill-opacity=".6">M<tspan font-size="30" dx="-1" dy="-7">&amp;</tspan><tspan dy="7" dx="-1">T</tspan></text>
-      <text x="100" y="117" text-anchor="middle" font-family="Great Vibes, cursive" font-size="52" fill="#8a672b" fill-opacity=".85">M<tspan font-size="30" dx="-1" dy="-7">&amp;</tspan><tspan dy="7" dx="-1">T</tspan></text>
-      <ellipse cx="72" cy="46" rx="26" ry="9" fill="#fff8e2" opacity=".35" transform="rotate(-28 72 46)"/>
-    </symbol>
-  </defs>
-</svg>
 
 <!-- 1. Ծրար. սեղմել կնիքին՝ բացելու համար -->
 <div class="env" id="env" role="dialog" aria-label="Հրավիրատոմս">
@@ -212,7 +190,7 @@
   <div class="flap flap--r"><i></i></div>
   <div class="flap flap--b"><i></i></div>
   <div class="flap flap--t"><i></i></div>
-  <button class="seal" id="seal" type="button" aria-label="Բացել հրավիրատոմսը"><svg viewBox="0 0 200 200"><use href="#wax-seal"/></svg></button>
+  <button class="seal" id="seal" type="button" aria-label="Բացել հրավիրատոմսը"><img src="seal.png?v=1" alt=""></button>
   <p class="env__hint">Սեղմեք կնիքին</p>
 </div>
 
@@ -232,7 +210,7 @@
   <section class="sec">
     <div class="col">
       <div class="pol" data-io>
-        <svg class="pol__seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#wax-seal"/></svg>
+        <img class="pol__seal" src="seal.png?v=1" alt="">
         <div class="ph" data-io><img src="hug.jpg?v=2" alt="Գրկախառնված ծովափին" style="object-position:50% 22%"></div>
         <p class="pol__cap latin">Save the date</p>
       </div>
@@ -348,28 +326,6 @@
   var FORM_ENDPOINT = "";
   // Հարսանիքի ամսաթիվը և ժամը (Երևանի ժամով)
   var WEDDING = new Date("2027-06-12T14:00:00+04:00");
-
-  // ---------- Ծրարի ռելիեֆային ծաղկանախշը (նկարվում է SVG-ով) ----------
-  (function () {
-    function leaf(x, y, r, s) { return '<path transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r + ') scale(' + s.toFixed(2) + ')" d="M0 0C8-14 26-16 38-10C26-2 12 4 0 0Z"/>'; }
-    var g = "";
-    [[40, 300, -60], [210, 340, -75], [120, 170, -50], [290, 160, -70]].forEach(function (s) {
-      var x = s[0], y = s[1], a = s[2] * Math.PI / 180;
-      g += '<path d="M' + x + ' ' + y + 'q' + (Math.cos(a) * 60 + 20).toFixed(1) + ' ' + (Math.sin(a) * 60).toFixed(1) + ' ' + (Math.cos(a) * 130).toFixed(1) + ' ' + (Math.sin(a) * 130).toFixed(1) + '"/>';
-      for (var i = 1; i < 6; i++) {
-        var px = x + Math.cos(a) * 22 * i, py = y + Math.sin(a) * 22 * i;
-        g += leaf(px, py, s[2] - 50, .75 - i * .06) + leaf(px, py, s[2] + 40, .65 - i * .06);
-      }
-    });
-    [[95, 70], [270, 260], [330, 40]].forEach(function (c) {
-      for (var k = 0; k < 7; k++) g += '<path transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + (k * 51) + ')" d="M0 -4C10 -30 30 -30 26 -8"/>';
-      for (var j = 0; j < 9; j++) g += '<path transform="translate(' + c[0] + ' ' + c[1] + ') rotate(' + (j * 40 + 20) + ')" d="M0 -18C16 -46 46 -46 40 -14"/>';
-      g += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="7"/>';
-    });
-    function layer(col, op, dx) { return '<g fill="none" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="1.1" transform="translate(' + dx + ' ' + dx + ')">' + g + '</g>'; }
-    var doc = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">' + layer("#ffffff", .8, -0.7) + layer("#a8957a", .3, 0.7) + '</svg>';
-    document.documentElement.style.setProperty("--emb", 'url("data:image/svg+xml,' + encodeURIComponent(doc) + '")');
-  })();
 
   // ---------- Երաժշտություն ----------
   var audio = document.getElementById("bg-music"), mbtn = document.getElementById("music-btn");
