@@ -427,22 +427,34 @@
         reveal = document.getElementById("road-reveal"), ha = document.getElementById("heart-a"),
         hb = document.getElementById("heart-b"), items = road.querySelectorAll(".prog li"), len = 0, ticking = false;
     function build() {
-      var W = road.clientWidth, pts = [];
+      var W = road.clientWidth, pts = [], n = items.length;
       items.forEach(function (li, i) {
-        var y = li.offsetTop + li.offsetHeight / 2;
-        pts.push([i % 2 ? W * 0.2 : W * 0.8, y]);
+        pts.push([i % 2 ? W * 0.2 : W * 0.8, li.offsetTop + li.offsetHeight / 2]);
       });
-      var start = [pts[0][0], 8], end = [pts[pts.length - 1][0], road.clientHeight - 8];
-      var all = [start].concat(pts, [end]), d = "M" + all[0][0] + " " + (all[0][1] + 10);
-      for (var i = 1; i < all.length; i++) {
-        var a = all[i - 1], b = all[i], dy = (b[1] - a[1]) * 0.55;
-        d += " C" + a[0] + " " + (a[1] + dy) + " " + b[0] + " " + (b[1] - dy) + " " + b[0] + " " + b[1];
+      var t0 = items[0].querySelector("time"), tl = items[n - 1].querySelector("h3");
+      // սկիզբ՝ 10:30-ի կողքից, վերջ՝ խնջույքի վերնագրի կողքին
+      var S = [W * 0.38, items[0].offsetTop + t0.offsetTop + t0.offsetHeight / 2];
+      var last = pts[n - 1], E = [W * 0.64, items[n - 1].offsetTop + tl.offsetTop + tl.offsetHeight / 2];
+      var rx = Math.min(W * 0.97, W - 6);
+      var d = "M" + S[0] + " " + S[1];
+      // կլոր շրջադարձ դեպի աջ և ներքև
+      var Q = [rx - 8, S[1] + 46];
+      d += " C" + (rx - 14) + " " + S[1] + " " + Q[0] + " " + (S[1] + 14) + " " + Q[0] + " " + Q[1];
+      var prev = Q;
+      for (var i = 1; i < n - 1; i++) {
+        var b = pts[i], dy = (b[1] - prev[1]) * 0.55;
+        d += " C" + prev[0] + " " + (prev[1] + dy) + " " + b[0] + " " + (b[1] - dy) + " " + b[0] + " " + b[1];
+        prev = b;
       }
+      // ներքև, հետո աջ, և կլոր ավարտ՝ ետ դեպի խնջույքը
+      var B = [rx - 8, E[1] - 34];
+      d += " C" + prev[0] + " " + (B[1] + 6) + " " + (B[0] - 50) + " " + (B[1] - 40) + " " + B[0] + " " + B[1];
+      d += " C" + (rx + 4) + " " + (B[1] + 18) + " " + (W * 0.86) + " " + E[1] + " " + E[0] + " " + E[1];
       line.setAttribute("d", d); reveal.setAttribute("d", d);
       len = reveal.getTotalLength();
-      reveal.style.strokeDasharray = len; 
-      ha.setAttribute("transform", "translate(" + (start[0] - 8) + " " + (start[1] - 4) + ") scale(1.45)");
-      hb.setAttribute("transform", "translate(" + (end[0] - 8) + " " + (end[1] - 10) + ") scale(1.45)");
+      reveal.style.strokeDasharray = len;
+      ha.setAttribute("transform", "translate(" + (S[0] - 20) + " " + (S[1] - 8) + ") scale(1.45)");
+      hb.setAttribute("transform", "translate(" + (E[0] - 20) + " " + (E[1] - 8) + ") scale(1.45)");
       update();
     }
     function update() {
