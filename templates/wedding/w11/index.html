@@ -158,9 +158,8 @@
     .two { margin: 4px auto 0; max-width: 400px; }
     .two__head { margin: 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(30px, 9vw, 42px); line-height: 1.1; color: var(--ink); }
     .two__big { margin: -.05em 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(54px, 16vw, 78px); line-height: 1; color: var(--gold); transform: rotate(-4deg); }
-    .names { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 14px 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(34px, 10vw, 46px); line-height: 1.1; color: var(--ink); }
-    .names i { width: 20px; height: 18px; display: block; }
-    .names svg { width: 100%; height: 100%; fill: var(--rose); animation: beat 2.6s ease-in-out infinite; transform-origin: 50% 60%; }
+    .names { margin: 10px 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(34px, 9.6vw, 60px); line-height: 1.15; color: var(--ink); white-space: nowrap; }
+    .names span { color: var(--gold); font-size: .7em; padding: 0 .08em; }
     @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 10% { transform: scale(1.18); } 20% { transform: scale(.96); } 30% { transform: scale(1.1); } }
 
     /* ---------- Հետհաշվարկ ---------- */
@@ -188,7 +187,8 @@
     .tl.in .day svg { animation: beat 2.6s ease-in-out 1.8s infinite; transform-origin: 50% 60%; }
     .tl-body { position: relative; margin-top: -6px; padding: 40px 0 70px; }
     .tl-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-    .tl-line path { fill: none; stroke: var(--rose); stroke-width: 1.3; stroke-linecap: round; }
+    .tl-line path { fill: none; stroke: var(--rose); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 5 7; }
+    .tl-line #tl-mpath { stroke: #fff; stroke-width: 8; stroke-dasharray: 1 1; }
     .tl-line .end { fill: var(--rose); stroke: none; opacity: 0; transition: opacity .6s; }
     .tl-line.done .end { opacity: 1; }
     .tl ol { list-style: none; margin: 0; padding: 0; position: relative; }
@@ -308,9 +308,8 @@
 <main id="main">
   <!-- 2. Հրավեր + կոլաժ -->
   <section class="sec invite" data-io>
-    <p class="ad sm rv">Սիրով հրավիրում ենք Ձեզ</p>
-    <p class="ad xl rv" style="--d:.12s">մեր հարսանիքին</p>
-    <p class="names rv" style="--d:.24s">Դավիթ <i aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21C9 17.6 1.5 13 1.5 7A5.3 5.3 0 0 1 12 4.3 5.3 5.3 0 0 1 22.5 7c0 6-7.5 10.6-10.5 14z"/></svg></i><span class="sr"> և </span> Մարիամ</p>
+    <p class="small rv">Սիրով հրավիրում ենք Ձեզ մեր հարսանիքին</p>
+    <p class="names rv" style="--d:.15s">Դավիթ <span>և</span> Մարիամ</p>
 
     <div class="collage" data-io>
       <figure class="print" style="margin:0">
@@ -346,7 +345,7 @@
 
   <!-- 2ա. Քարտեզ. Գյումրիից և Սևանից ճանապարհները միանում են Երևանում -->
   <section class="sec route-sec" data-io style="padding-top:30px">
-    <p class="hand rv">մեր ճանապարհները միանում են Երևանում</p>
+    <p class="hand rv">Ամեն ճանապարհ տանում էր դեպի քեզ</p>
     <div class="map-wrap" id="map-wrap">
       <svg class="amap" id="amap" viewBox="0 0 440 444" role="img" aria-label="Հայաստանի քարտեզ. Գյումրիից և Սևանից ճանապարհները միանում են Երևանում">
         <defs>
@@ -401,7 +400,7 @@
       <span>27</span><span class="far">28</span>
     </div>
     <div class="tl-body" id="tl-body">
-      <svg class="tl-line" id="tl-line" aria-hidden="true"><path id="tl-path" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="end" id="tl-end"/></svg>
+      <svg class="tl-line" id="tl-line" aria-hidden="true"><defs><mask id="tl-mask" maskUnits="userSpaceOnUse"><path id="tl-mpath" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs><path id="tl-path" mask="url(#tl-mask)"/><path class="end" id="tl-end"/></svg>
       <ol>
         <li class="rv">
           <time>11:00</time>
@@ -544,7 +543,7 @@
   // ---------- Ծրագրի ոլորուն գիծը (սրտից սկսվում է և գծվում scroll-ի հետ) ----------
   (function () {
     var body = document.getElementById("tl-body"), svg = document.getElementById("tl-line"),
-        path = document.getElementById("tl-path"), end = document.getElementById("tl-end");
+        path = document.getElementById("tl-path"), mpath = document.getElementById("tl-mpath"), end = document.getElementById("tl-end");
     if (!body) return;
     // Catmull-Rom → հարթ bezier կետերի միջով
     function smooth(pts) {
@@ -563,19 +562,16 @@
       lis.forEach(function (li, i) {
         var r = li.getBoundingClientRect(), y0 = r.top - top, y1 = r.bottom - top, left = i % 2 === 0;
         var x = left ? W * .84 : W * .16;
-        pts.push([x, y0 + 6], [x + (left ? 6 : -6), y1 - 10]);
+        pts.push([x, (y0 + y1) / 2]);
         var nx = lis[i + 1];
         if (nx) {
           var yn = nx.getBoundingClientRect().top - top, ym = (y1 + yn) / 2;
-          if (i === 1) { // փոքր օղակ, ինչպես նմուշում
-            var cx = W * .56, cy = ym + 2, R = Math.min(34, (yn - y1) * .55);
-            pts.push([cx + R * 1.3, cy - R * .6], [cx + R * 1.5, cy + R * .5], [cx + R * .4, cy + R * .9], [cx - R * .4, cy], [cx - R * 1.6, cy - R * .2]);
-          } else pts.push([W / 2, ym]);
+          pts.push([W / 2, ym]);
         }
       });
       var last = pts[pts.length - 1];
       pts.push([W / 2, H - 16]);
-      path.setAttribute("d", smooth(pts));
+      path.setAttribute("d", smooth(pts)); mpath.setAttribute("d", smooth(pts));
       var ex = W / 2, ey = H - 4;
       end.setAttribute("d", "M" + ex + " " + ey + "c-2.7-3.9-9.3-7.8-9.3-12.9a5.1 5.1 0 0 1 9.3-2.85a5.1 5.1 0 0 1 9.3 2.85c0 5.1-6.6 9-9.3 12.9z");
       draw();
@@ -583,7 +579,7 @@
     function draw() {
       var r = body.getBoundingClientRect(), vh = window.innerHeight;
       var p = Math.max(0, Math.min(1, (vh * .78 - r.top) / r.height));
-      path.style.strokeDashoffset = 1 - p;
+      mpath.style.strokeDashoffset = 1 - p;
       svg.classList.toggle("done", p > .985);
     }
     window.addEventListener("scroll", draw, { passive: true });
