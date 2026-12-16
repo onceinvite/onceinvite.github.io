@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Տառատեսակներ (բոլորը՝ SIL Open Font License, անվճար նաև առևտրային օգտագործման համար)
        Noto Serif Armenian (նեղ, բարակ գլխատառեր), Noto Sans Armenian (մանր տեքստ), Pinyon Script և Instrument Serif (անգլերեն վերնագրեր)
-       Վրձնագիր՝ © Լևոն Չկոլյան (fonter.am), քարտի ձեռագիր տողերի համար -->
-  <link rel="preload" href="fonts/vrdznagir.woff2" as="font" type="font/woff2" crossorigin>
+       Թումանյան ձեռագիր՝ © Ռուբեն Թարումյան (fonter.am), քարտի ձեռագիր տողերի համար -->
+  <link rel="preload" href="fonts/tumanian.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500&family=Noto+Serif+Armenian:wdth,wght@62.5..100,100..500&family=Pinyon+Script&family=Instrument+Serif&display=swap" rel="stylesheet">
   <style>
-    @font-face { font-family: "Vrdznagir"; src: url("fonts/vrdznagir.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Tumanian"; src: url("fonts/tumanian.woff2") format("woff2"); font-display: swap; }
     :root {
       --cream: #f2ead6;
       --paper: #fbf8f0;
@@ -62,31 +62,21 @@
     .cover > * { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease); transition-delay: var(--d, 0s); }
     body.ready .cover > * { opacity: 1; transform: none; filter: none; }
 
-    /* Շրջանակ (shadow box)՝ հնեցված ոսկեգույն մետաղ, լույսը վերևից */
+    /* Շրջանակ (shadow box)՝ հնեցված ոսկեգույն մետաղե շրջանակի նկար (frame.webp) */
     .box {
-      --fh: min(46vh, 430px); --fh: min(46svh, 430px); --bw: calc(var(--fh) * .052);
+      --fh: min(46vh, 430px); --fh: min(46svh, 430px); --bw: calc(var(--fh) * .054);
       position: relative; height: var(--fh); width: calc(var(--fh) * .47);
-      border: var(--bw) solid; border-color: #d6c59c #9a8965 #66583f #b09d78;
-      background: #e7e1d3; border-radius: 2px;
-      box-shadow: 0 22px 34px -14px rgba(50,40,25,.55), 0 6px 12px -4px rgba(50,40,25,.3), 0 0 0 1px rgba(60,48,30,.35);
+      box-shadow: 0 22px 34px -14px rgba(50,40,25,.55), 0 6px 12px -4px rgba(50,40,25,.3);
     }
-    .box::before { /* փայլեցում՝ նուրբ մետաղե հյուսվածք և փայլ */
-      content: ""; position: absolute; inset: calc(var(--bw) * -1); pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(120% 60% at 30% 0%, rgba(255,246,220,.45), rgba(255,246,220,0) 60%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.025) 1px 3px, rgba(255,255,255,0) 3px 6px),
-        linear-gradient(160deg, rgba(255,240,205,.25), rgba(40,30,15,.25));
-      mix-blend-mode: soft-light;
-    }
+    .box::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("frame.webp") center / 100% 100% no-repeat; }
     .box__in {
-      position: relative; z-index: 1; height: 100%; overflow: hidden;
-      border: 3px solid; border-color: #3e3426 #6d5f47 #e8dcbd #554935;
+      position: absolute; inset: var(--bw); z-index: 1; overflow: hidden;
       background: linear-gradient(180deg, #9d9483 0%, #cbc3b2 20%, #e1dbcd 55%, #ebe6db 100%);
       box-shadow: inset 0 26px 28px -10px rgba(30,22,10,.6), inset 14px 0 16px -10px rgba(30,22,10,.45), inset -14px 0 16px -10px rgba(30,22,10,.38), inset 0 -3px 6px rgba(255,250,235,.5);
     }
     .box::after { /* ապակու թեթև արտացոլում */
-      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-      background: linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,252,240,.13) 42%, rgba(255,255,255,0) 54%);
+      content: ""; position: absolute; inset: var(--bw); pointer-events: none; z-index: 3;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,252,240,.12) 42%, rgba(255,255,255,0) 54%);
     }
 
     /* Ֆոտոխցիկի ժապավեն */
@@ -142,8 +132,9 @@
     .card::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(70,66,59,.22); pointer-events: none; }
     .card .cap.date { font-size: clamp(32px, 8.8vw, 44px); }
     .card .small { font-size: 9.5px; margin-top: 4px; }
-    .lines { margin: 14px 0 10px 18%; padding: 0 2px; }
-    .lines p { margin: 0; border-bottom: 1px solid var(--line); font-family: "Vrdznagir", var(--serif); font-weight: 400; font-size: clamp(17px, 5vw, 21px); line-height: 1.75; padding-top: 4px; color: #4a453c; }
+    .lines { margin: 10px -6px 10px 16%; padding: 0; }
+    .lines p { margin: 0; height: 1.85em; border-bottom: 1px solid rgba(70,66,59,.2); font-size: clamp(22px, 6.4vw, 27px); white-space: nowrap; text-align: left; }
+    .lines span { display: inline-block; font-family: "Tumanian", var(--serif); line-height: 1; color: #3d3a35; opacity: .88; transform: translate(var(--x, 0), .62em) rotate(var(--r, 0deg)); transform-origin: 0 100%; }
     .lines .script { font-family: var(--script); font-style: normal; font-size: 26px; line-height: 1.5; color: var(--ink); }
     .stamp { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; opacity: .6; transform: rotate(14deg); }
     .collage > .strip { position: absolute; z-index: 3; left: 3%; bottom: 6px; width: 23%; transform: rotate(-14deg); }
@@ -289,11 +280,9 @@
         </svg>
         <p class="cap date">26 . 06 . 2027</p>
         <div class="lines">
-          <p>Սերը համբերատար է,</p>
-          <p>ամեն ինչ հավատում է,</p>
-          <p>ամեն ինչի հույս ունի,</p>
-          <p>ամեն ինչի համբերում է։</p>
-          <p>Սերը երբեք չի վերջանում։</p>
+          <p><span style="--r:-2.2deg; --x:-4px">Սերը համբերատար է,</span></p>
+          <p><span style="--r:-1.6deg; --x:18px">սերը երբեք չի վերջանում…</span></p>
+          <p></p>
         </div>
         <p class="small">Ա Կորնթացիներ 13</p>
       </div>
