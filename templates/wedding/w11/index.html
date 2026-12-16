@@ -16,11 +16,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Տառատեսակներ (բոլորը՝ SIL Open Font License, անվճար նաև առևտրային օգտագործման համար)
        Noto Serif Armenian (նեղ, բարակ գլխատառեր), Noto Sans Armenian (մանր տեքստ), Pinyon Script և Instrument Serif (անգլերեն վերնագրեր)
-       Թումանյան ձեռագիր՝ © Ռուբեն Թարումյան (fonter.am), քարտի ձեռագիր տողերի համար -->
-  <link rel="preload" href="fonts/tumanian.woff2" as="font" type="font/woff2" crossorigin>
+       ArmAllegro (fonter.am)՝ քարտի ձեռագիր տողեր, ArmDesign՝ © Էդիկ Ղաբուզյան (fonter.am)՝ «Մեր հարսանիքին» վերնագիր -->
+  <link rel="preload" href="fonts/armallegro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/armdesign.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500&family=Noto+Serif+Armenian:wdth,wght@62.5..100,100..500&family=Pinyon+Script&family=Instrument+Serif&display=swap" rel="stylesheet">
   <style>
-    @font-face { font-family: "Tumanian"; src: url("fonts/tumanian.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "ArmAllegro"; src: url("fonts/armallegro.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "ArmDesign"; src: url("fonts/armdesign.woff2") format("woff2"); font-display: swap; }
     :root {
       --cream: #f2ead6;
       --paper: #fbf8f0;
@@ -80,20 +82,19 @@
     }
 
     /* Ֆոտոխցիկի ժապավեն */
-    .strip { background: #fbfaf6; padding: 6% 6% 18%; display: grid; gap: 4px; box-shadow: 0 6px 10px -2px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.2); }
-    .strip span { display: block; aspect-ratio: 1 / .9; overflow: hidden; background: #ccc; }
+    .strip { display: flex; flex-direction: column; gap: 3px; padding: 5% 5% 11%; background: #fbfaf5 var(--grain); box-shadow: 0 5px 9px -3px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.18); }
+    .strip span { display: block; width: 100%; aspect-ratio: 1 / .9; overflow: hidden; background: #d9d6cf; flex: none; }
     .strip img { width: 100%; height: 100%; object-fit: cover; }
-    .box .strip { position: absolute; left: 23%; width: 54%; bottom: 6%; gap: 3px; z-index: 2; animation: print 10s cubic-bezier(.45,.05,.3,1) infinite; animation-play-state: paused; }
-    body.ready .box .strip { animation-play-state: running; }
-    .box .strip img { animation: develop 10s ease-out infinite; animation-play-state: inherit; }
-    .box .strip span:nth-child(2) img { animation-name: develop2; }
-    .box .strip span:nth-child(3) img { animation-name: develop3; }
-    .box .strip span:nth-child(4) img { animation-name: develop4; }
-    @keyframes print { 0% { transform: translateY(-118%); } 34% { transform: translateY(0); } 88% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0) ; opacity: 0; } }
-    @keyframes develop  { 0%, 12% { filter: brightness(2) contrast(.35); } 30%, 100% { filter: none; } }
-    @keyframes develop2 { 0%, 18% { filter: brightness(2) contrast(.35); } 36%, 100% { filter: none; } }
-    @keyframes develop3 { 0%, 24% { filter: brightness(2) contrast(.35); } 42%, 100% { filter: none; } }
-    @keyframes develop4 { 0%, 30% { filter: brightness(2) contrast(.35); } 48%, 100% { filter: none; } }
+    /* Ժապավենը դուրս է գալիս շրջանակի վերևի ճեղքից՝ ինչպես Instax-ից, հետո նկարները «երևան են գալիս» */
+    .box .strip { position: absolute; left: 23%; width: 54%; bottom: 6%; z-index: 2; transform: translateY(-135%); }
+    body.ready .box .strip { animation: eject 2.8s cubic-bezier(.3,.6,.35,1) .7s both; }
+    .box .strip img { filter: brightness(1.9) contrast(.3) sepia(.15); }
+    body.ready .box .strip img { animation: develop 2.6s ease-out both; animation-delay: calc(2.2s + var(--i, 0) * .25s); }
+    .box .strip span:nth-child(2) img { --i: 1; }
+    .box .strip span:nth-child(3) img { --i: 2; }
+    .box .strip span:nth-child(4) img { --i: 3; }
+    @keyframes eject { 0% { transform: translateY(-135%); } 10% { transform: translateY(-118%); } 17% { transform: translateY(-114%); } 100% { transform: translateY(0); } }
+    @keyframes develop { from { filter: brightness(1.9) contrast(.3) sepia(.15); } to { filter: none; } }
 
     .btn-line {
       display: inline-flex; align-items: center; gap: 10px; justify-content: center;
@@ -110,8 +111,9 @@
     .sec { padding: 64px 0; text-align: center; }
 
     .invite { padding-top: max(56px, calc(env(safe-area-inset-top) + 40px)); }
-    .invite .cap.sm { font-size: clamp(24px, 7.2vw, 32px); }
-    .invite .cap.xl { font-size: clamp(44px, 14vw, 68px); font-weight: 200; margin-top: 4px; }
+    .invite .ad { font-family: "ArmDesign", var(--serif); font-weight: 400; color: var(--ink); margin: 0; line-height: 1.1; }
+    .invite .ad.sm { font-size: clamp(19px, 5.6vw, 25px); letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+    .invite .ad.xl { font-size: clamp(36px, 10.6vw, 60px); margin-top: 6px; }
     .invite .small { margin-top: 14px; }
 
     /* Կոլաժ. նկար + քարտ + ժապավեն */
@@ -134,7 +136,7 @@
     .card .small { font-size: 9.5px; margin-top: 4px; }
     .lines { margin: 10px -6px 10px 16%; padding: 0; }
     .lines p { margin: 0; height: 1.85em; border-bottom: 1px solid rgba(70,66,59,.2); font-size: clamp(22px, 6.4vw, 27px); white-space: nowrap; text-align: left; }
-    .lines span { display: inline-block; font-family: "Tumanian", var(--serif); line-height: 1; color: #3d3a35; opacity: .88; transform: translate(var(--x, 0), .62em) rotate(var(--r, 0deg)); transform-origin: 0 100%; }
+    .lines span { display: inline-block; font-family: "ArmAllegro", var(--serif); line-height: 1; color: #3d3a35; opacity: .88; transform: translate(var(--x, 0), .62em) rotate(var(--r, 0deg)); transform-origin: 0 100%; }
     .lines .script { font-family: var(--script); font-style: normal; font-size: 26px; line-height: 1.5; color: var(--ink); }
     .stamp { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; opacity: .6; transform: rotate(14deg); }
     .collage > .strip { position: absolute; z-index: 3; left: 3%; bottom: 6px; width: 23%; transform: rotate(-14deg); }
@@ -227,6 +229,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .rv, .collage .print, .collage .card, .collage > .strip, .duo .print, .cover > * { opacity: 1 !important; filter: none !important; }
+      .box .strip { transform: none !important; } .box .strip img { filter: none !important; }
     }
   </style>
 </head>
@@ -259,9 +262,8 @@
 <main id="main">
   <!-- 2. Հրավեր + կոլաժ -->
   <section class="sec invite" data-io>
-    <p class="cap sm rv">Սիրով հրավիրում ենք Ձեզ</p>
-    <p class="cap xl rv" style="--d:.12s">Մեր հարսանիքին</p>
-    <p class="small rv" style="--d:.24s">26 հունիսի 2027 · Շաբաթ<br>«Հարսնաքար», Սևան</p>
+    <p class="ad sm rv">Սիրով հրավիրում ենք Ձեզ</p>
+    <p class="ad xl rv" style="--d:.12s">Մեր հարսանիքին</p>
 
     <div class="collage" data-io>
       <figure class="print" style="margin:0">
