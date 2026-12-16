@@ -6,25 +6,28 @@
   <title>Լիլիթ և Նարեկ — հարսանյաց հրավիրատոմս</title>
   <meta name="robots" content="noindex">
   <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 2027 թ. սեպտեմբերի 18-ին">
-  <meta property="og:title" content="Lilit &amp; Narek — 18.09.2027">
+  <meta property="og:title" content="Լիլիթ և Նարեկ — 18.09.2027">
   <meta property="og:description" content="Սիրով հրավիրում ենք մեր հարսանիքին">
   <meta property="og:image" content="https://onceinvite.github.io/templates/wedding/w10/dance.jpg">
-  <meta name="theme-color" content="#5c2023">
+  <meta name="theme-color" content="#b7bea2">
   <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 2 տառատեսակ՝ Marck Script (ձեռագիր լատինատառ վերնագրեր), Noto Sans Armenian (հայերեն տեքստ) -->
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Noto+Sans+Armenian:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Noto Sans Armenian՝ հիմնական տեքստ, «Թումանյանի ձեռագիր»՝ ձեռագիր վերնագրեր (fonts/ թղթապանակում) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/tumanian.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Tumanian's Handwriting © Ruben Tarumian (անվճար՝ անձնական և առևտրային օգտագործման համար) */
+    @font-face { font-family: "Tumanian"; src: url("fonts/tumanian.woff2") format("woff2"); font-display: swap; }
     :root {
       --paper: #f6efe3;
       --ink: #2f2a25;
       --soft: #7d7267;
-      --red: #b23a2e;      /* կարմիր ձեռագիր */
-      --wine: #5c2023;     /* համակարգչի ֆոն (շարֆի գույնը) */
+      --red: #5f6e44;      /* շեշտադրող գույն՝ նկարների ձիթապտղի կանաչ */
+      --wine: #b7bea2;     /* համակարգչի ֆոն՝ նուրբ մոխրականաչ */
       --sans: "Noto Sans Armenian", system-ui, sans-serif;
-      --script: "Marck Script", cursive;
+      --script: "Tumanian", "Noto Sans Armenian", cursive;
       --ease: cubic-bezier(.22,.8,.24,1);
       --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -110,7 +113,7 @@
     .prog time { display: block; font-family: var(--script); font-size: 34px; line-height: 1.2; color: var(--red); }
     .prog h3 { margin: 0; font-size: 16px; font-weight: 500; }
     .prog p { margin: 2px auto 0; font-size: 13px; color: var(--soft); max-width: 22em; }
-    .map { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 16px; border: 1px solid rgba(178,58,46,.55); border-radius: 999px; color: var(--red); text-decoration: none; font-size: 12px; letter-spacing: .06em; transition: background .3s, color .3s; }
+    .map { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 16px; border: 1px solid rgba(95,110,68,.55); border-radius: 999px; color: var(--red); text-decoration: none; font-size: 12px; letter-spacing: .06em; transition: background .3s, color .3s; }
     .map:hover, .map:focus-visible { background: var(--red); color: #fff; }
     .map svg { width: 13px; height: 13px; }
     /* ձեռքով գծված կապող գիծ */
@@ -136,7 +139,7 @@
     .choice { display: flex; gap: 10px; flex-wrap: wrap; }
     .choice label { cursor: pointer; }
     .choice input { position: absolute; opacity: 0; pointer-events: none; }
-    .choice span { display: inline-block; padding: 8px 20px; border: 1px solid rgba(178,58,46,.5); border-radius: 999px; font-size: 14px; transition: .3s; }
+    .choice span { display: inline-block; padding: 8px 20px; border: 1px solid rgba(95,110,68,.5); border-radius: 999px; font-size: 14px; transition: .3s; }
     .choice input:checked + span { background: var(--red); color: #fff; border-color: var(--red); }
     .choice input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
     .rsvp__row { display: grid; grid-template-columns: 1fr 110px; gap: 16px; align-items: end; }
@@ -155,7 +158,7 @@
     .made { display: block; padding: 22px 0 26px; text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--soft); text-decoration: none; }
 
     /* ---------- Երաժշտություն ---------- */
-    .music-btn { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(178,58,46,.45); background: rgba(246,239,227,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; color: var(--red); }
+    .music-btn { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(95,110,68,.45); background: rgba(246,239,227,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; color: var(--red); }
     .music-btn svg { width: 18px; height: 18px; fill: currentColor; }
     .music-btn__pause { display: none; }
     .music-btn.is-playing .music-btn__play { display: none; }
@@ -179,7 +182,7 @@
   <header class="hero">
     <div class="torn torn--b hero__photo">
       <img src="dance.jpg" alt="Լիլիթն ու Նարեկը պարում են դաշտում՝ ձիերի մոտ">
-      <p class="hero__std">Save the date</p>
+      <p class="hero__std">Պահեք այս օրը</p>
     </div>
     <div class="pols">
       <figure class="pol" data-io style="--rot:-4deg; margin:0">
@@ -191,7 +194,7 @@
         <div class="ph"><img src="kiss.jpg" alt="Նարեկը համբուրում է ձիուն" style="object-position:62% 60%"></div>
       </figure>
     </div>
-    <div class="names-wrap" data-io><h1 class="names">Lilit<span>+</span>Narek</h1></div>
+    <div class="names-wrap" data-io><h1 class="names">Լիլիթ<span>+</span>Նարեկ</h1></div>
     <p class="hero__date rv" data-io style="--d:1.6s">18 . 09 . 2027</p>
     <p class="hero__tag rv" data-io style="--d:1.9s">Մեր օրը կիսում ենք նրանց հետ, ում ամենաշատն ենք սիրում</p>
     <div style="height:56px"></div>
@@ -199,7 +202,7 @@
 
   <!-- 2. Հրավերի խոսք -->
   <section class="sec" style="padding-top:16px">
-    <p class="script rv" data-io>Dear friends!</p>
+    <p class="script rv" data-io>Սիրելի՛ ընկերներ</p>
     <p class="text rv" data-io style="--d:.1s">Սիրով հրավիրում ենք Ձեզ մեր հարսանիքին։ Կցանկանայինք, որ մեր կյանքի այս կարևոր օրը անցկացնեիք մեզ հետ։</p>
     <p class="text rv" data-io style="--d:.2s">Ձեր ներկայությունը մեզ համար ամենաթանկ նվերն է։</p>
   </section>
@@ -209,7 +212,7 @@
 
   <!-- 4. Ամսաթիվ + հետհաշվարկ -->
   <section class="sec">
-    <p class="script rv" data-io>Save the date</p>
+    <p class="script rv" data-io>Մեր օրը</p>
     <p class="text rv" data-io style="--d:.1s;font-weight:400">Շաբաթ, 18 սեպտեմբերի, 2027</p>
     <div class="cd rv" data-io style="--d:.2s" aria-label="Մինչև հարսանիք մնացել է">
       <div><b id="cd-d">0</b><span>օր</span></div>
@@ -221,7 +224,7 @@
 
   <!-- 5. Ծրագիր (յուրաքանչյուր վայր՝ քարտեզի հղումով) -->
   <section class="sec" style="padding-top:8px">
-    <p class="script rv" data-io>Wedding day</p>
+    <p class="script rv" data-io>Օրվա ծրագիր</p>
     <ol class="prog">
       <li class="rv" data-io>
         <time>10:30</time>
@@ -274,20 +277,20 @@
 
   <!-- 7. Դրես-կոդ -->
   <section class="sec">
-    <p class="script rv" data-io>Dress code</p>
+    <p class="script rv" data-io>Դրես-կոդ</p>
     <p class="text rv" data-io style="--d:.1s">Մեզ համար հաճելի կլինի, եթե Ձեր հագուստում լինեն բնական, տաք երանգներ։</p>
     <p class="text rv" data-io style="--d:.2s">Տոնակատարության մի մասը անցնելու է բացօթյա, ուստի խորհուրդ ենք տալիս ընտրել հարմար կոշիկներ։</p>
     <ul class="sw" data-io>
       <li><i style="--c:#efe5d2"></i>Կաթնագույն</li>
       <li><i style="--c:#5f5c37;--d:.12s"></i>Ձիթապտղի</li>
-      <li><i style="--c:#6b2228;--d:.24s"></i>Բալագույն</li>
+      <li><i style="--c:#a7b08c;--d:.24s"></i>Մոխրականաչ</li>
       <li><i style="--c:#4b3327;--d:.36s"></i>Շոկոլադե</li>
     </ul>
   </section>
 
   <!-- 8. Հաստատում (պատասխանները գնում են Google Sheets) -->
   <section class="sec" style="padding-top:20px">
-    <p class="script rv" data-io>Will you join us?</p>
+    <p class="script rv" data-io>Կլինե՞ք մեզ հետ</p>
     <p class="text rv" data-io>Խնդրում ենք հաստատել Ձեր ներկայությունը մինչև օգոստոսի 18-ը</p>
     <div class="note rv" data-io>
       <span class="tape" style="--r:-3deg"></span>
@@ -324,7 +327,7 @@
     <div class="torn torn--t final">
       <img src="kiss.jpg" alt="Լիլիթն ու Նարեկը" loading="lazy">
       <div class="final__in">
-        <p class="script rv" data-io>With love,<br>Lilit &amp; Narek</p>
+        <p class="script rv" data-io>Սիրով՝<br>Լիլիթ և Նարեկ</p>
         <p class="final__date rv" data-io style="--d:.3s">18 . 09 . 2027</p>
       </div>
     </div>
