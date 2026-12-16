@@ -53,7 +53,7 @@
     .cover.is-open .cover__in { opacity: 0; transform: translateY(-30px); }
     .cover__mini { width: 74px; margin: 0 auto 18px; animation: bob 4s ease-in-out infinite; }
     .cover__eyebrow { font-size: .72rem; color: var(--tan); margin: 0; }
-    .cover__name { font-size: clamp(4rem, 19vw, 6.4rem); line-height: 1.25; color: var(--tan); margin: 4px 0 6px; }
+    .cover__name { font-size: clamp(4rem, 19vw, 6.4rem); line-height: 1.3; color: var(--tan); margin: 4px 0 0; padding-bottom: .22em; }
     .cover__sub { font-family: var(--serif); font-weight: 300; font-size: 1.02rem; margin: 0 0 30px; }
     .btn { display: inline-flex; align-items: center; gap: 10px; font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--tan); border: 0; border-radius: 999px; padding: 16px 26px; cursor: pointer; box-shadow: 0 8px 22px rgba(138,100,75,.22); transition: transform .2s ease, background .2s ease; text-decoration: none; }
     .btn:hover { background: var(--tan-d); transform: translateY(-2px); }
@@ -64,7 +64,7 @@
     .cover.is-open .cc-b { transform: translateY(120%); }
 
     /* ---------- 1. Գլխավոր (օդապարիկ) ---------- */
-    .hero { position: relative; min-height: 100svh; padding: 34px 20px 170px; text-align: center; background: linear-gradient(180deg, #d6e2ed 0%, var(--sky) 40%, var(--sky-2) 100%); overflow: hidden; }
+    .hero { position: relative; min-height: 100svh; padding: calc(64px + env(safe-area-inset-top)) 20px 170px; text-align: center; background: linear-gradient(180deg, #d6e2ed 0%, var(--sky) 40%, var(--sky-2) 100%); overflow: hidden; }
     .hero__arc { display: block; width: min(300px, 78vw); margin: 0 auto -6px; overflow: visible; }
     .hero__arc text { font: 500 15px var(--sans); letter-spacing: .2em; fill: var(--tan); }
     .hero__title { font-size: clamp(2.3rem, 9.4vw, 4.1rem); color: var(--tan); margin: 0 auto; max-width: 13em; }
@@ -105,20 +105,18 @@
     .text { font-family: var(--serif); font-weight: 300; font-size: 1rem; margin: 0 auto; max-width: 24em; }
 
     /* ---------- 2. Լուսանկարներ ---------- */
-    .photos { position: relative; max-width: 520px; height: clamp(470px, 124vw, 660px); margin: 36px auto 0; }
+    .photos { position: relative; max-width: 520px; height: clamp(440px, 116vw, 560px); margin: 36px auto 0; }
     .ph { position: absolute; background: #fff; padding: 9px 9px 34px; border-radius: 4px; box-shadow: 0 14px 30px rgba(50,70,100,.2); }
     .ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
     .ph figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--script); font-size: 1.25rem; color: var(--tan); }
-    .ph--1 { left: 2%; top: 0; width: 60%; aspect-ratio: 0.74; --r: -4deg; }
-    .ph--2 { right: 1%; top: 47%; width: 50%; aspect-ratio: 0.86; --r: 5deg; }
+    .ph--1 { left: calc(50% - min(34%, 165px)); top: 0; width: min(68%, 330px); aspect-ratio: 0.74; --r: -3deg; }
     .ph { transform: rotate(var(--r)); }
     .tape { position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: rgba(201,216,230,.78); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-    .ph--2 .tape { transform: rotate(6deg); }
-    .sticker { opacity: 0; position: absolute; z-index: 3; width: clamp(120px, 34vw, 170px); left: 1%; bottom: 0; transform-origin: 50% 90%; }
+    .sticker { opacity: 0; position: absolute; z-index: 3; width: clamp(120px, 34vw, 170px); left: 0; bottom: 0; transform-origin: 50% 90%; }
     .sticker.in { animation: pop .9s cubic-bezier(.3,1.6,.5,1) both, wiggle 4s ease-in-out 1.2s infinite; }
     @keyframes pop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(-6deg); opacity: 1; } }
     @keyframes wiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(3deg); } }
-    .mini-cloud { position: absolute; width: 110px; right: 6%; top: 2%; opacity: .95; z-index: 2; }
+    .mini-cloud { position: absolute; width: 96px; right: -3%; top: 56%; opacity: .95; z-index: 2; }
 
     /* ---------- 3. Հետհաշվարկ ---------- */
     .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px auto 0; max-width: 360px; }
@@ -184,7 +182,6 @@
     .music-btn.is-playing .music-btn__pause { display: block; }
 
     @media (min-width: 760px) {
-      .hero { padding-top: 46px; }
       .stripes { padding: 100px 24px; background-size: 300px auto; }
       .card { padding: 44px 40px; }
     }
@@ -265,9 +262,8 @@
     </div>
 
     <div class="photos">
-      <!-- Լուսանկարները փոխելու համար փոխարինեք photo1.jpg և photo2.jpg ֆայլերը -->
+      <!-- Լուսանկարը փոխելու համար փոխարինեք photo1.jpg ֆայլը -->
       <figure class="ph ph--1 rv" data-io style="margin:0"><span class="tape"></span><img src="photo1.jpg" alt="Հենրին «1» օդապարիկով և արջուկով" loading="lazy"><figcaption>Առաջին տարի</figcaption></figure>
-      <figure class="ph ph--2 rv" data-io style="margin:0;--d:.25s"><span class="tape"></span><img src="photo2.jpg" alt="Հենրին իր արջուկի հետ" loading="lazy" style="object-position:50% 40%"><figcaption>Իմ ընկերը</figcaption></figure>
       <img class="mini-cloud rv" data-io src="cloud2.webp" alt="" aria-hidden="true" style="--d:.4s">
       <img class="sticker" data-pop src="bear.webp" alt="" aria-hidden="true" loading="lazy">
     </div>
