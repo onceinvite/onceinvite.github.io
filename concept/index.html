@@ -100,12 +100,31 @@
 
     /* ---------- Հրավիրատոմսերի կատալոգ ---------- */
     .tpl { max-width: 1320px; margin: 0 auto; padding: 10px 28px 90px; scroll-margin-top: var(--header-h); }
-    .tpl__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 28px; }
-    .card__img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); }
-    .card__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); transition: transform 1.2s ease; }
-    .card:hover .card__img img { transform: scale(1.04); }
-    .card__badge { position: absolute; left: 14px; top: 14px; background: var(--white); color: var(--black); font-size: .68rem; padding: 6px 10px; }
-    .card__body { text-align: center; padding-top: 18px; }
+    .tpl__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 56px 36px; }
+    .card { display: flex; flex-direction: column; align-items: center; }
+
+    /* iPhone-ի նման շրջանակ (միայն CSS, առանց լոգոների) */
+    .phone { --r: clamp(26px, 15%, 46px); position: relative; display: block; width: 100%; max-width: 270px; padding: 3.6%; border-radius: var(--r); background: linear-gradient(145deg, #3a3a3c, #0e0e0f 40%, #2a2a2c); box-shadow: inset 0 0 0 1.5px #55555a, inset 0 0 0 3px #111, 0 22px 40px -18px rgba(0,0,0,.45), 0 6px 14px rgba(0,0,0,.12); transition: transform .5s ease, box-shadow .5s ease; }
+    .phone::before, .phone::after { content: ""; position: absolute; width: 3px; background: #2a2a2c; border-radius: 2px; }
+    .phone::before { left: -2px; top: 20%; height: 12%; box-shadow: 0 -36px 0 #2a2a2c; }
+    .phone::after { right: -2px; top: 26%; height: 16%; }
+    .phone__screen { display: block; aspect-ratio: 390 / 844; overflow: hidden; border-radius: calc(var(--r) * .78); background: var(--soft); }
+    .phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s ease; }
+    .phone__island { position: absolute; top: 5.6%; left: 50%; width: 30%; height: 3.4%; transform: translateX(-50%); background: #000; border-radius: 99px; }
+    .phone__island::after { content: ""; position: absolute; right: 12%; top: 50%; width: 18%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #2b3550, #05060a 70%); }
+    .phone__new { position: absolute; top: -12px; right: -12px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--black); color: var(--white); font-size: .72rem; letter-spacing: .1em; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
+    .card:hover .phone { transform: translateY(-6px); box-shadow: inset 0 0 0 1.5px #55555a, inset 0 0 0 3px #111, 0 32px 50px -20px rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.14); }
+    .card:hover .phone__screen img { transform: scale(1.03); }
+    @media (max-width: 600px) {
+      .tpl { padding-left: 16px; padding-right: 16px; }
+      .tpl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
+      .phone__new { width: 42px; height: 42px; font-size: .6rem; top: -9px; right: -8px; }
+      .card__title { font-size: 1.1rem; }
+      .card__features { display: none; }
+      .card__btn { padding: 10px 16px; font-size: .66rem; }
+    }
+    .card__body { text-align: center; padding-top: 18px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .card__btn { margin-top: auto; }
     .card__code { font-size: .72rem; color: var(--grey); }
     .card__title { font-weight: 300; font-size: 1.35rem; margin: 6px 0 8px; }
     .card__features { color: var(--grey); font-size: .85rem; line-height: 1.6; margin-bottom: 16px; }
@@ -213,9 +232,9 @@
     </div>
     <div class="tpl__grid">
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w02/" target="_blank" rel="noopener" aria-label="Դիտել W02 դեմոն">
-          <img src="../templates/wedding/w02/photo1.jpg" alt="Աննա և Դավիթ" loading="lazy" style="filter:none">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w02/" target="_blank" rel="noopener" aria-label="Դիտել W02 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w02.jpg" alt="Աննա և Դավիթ" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W02 · Հարսանիք</p>
@@ -225,9 +244,9 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w05/" target="_blank" rel="noopener" aria-label="Դիտել W05 դեմոն">
-          <img src="../templates/wedding/w05/cover.jpg" alt="Զույգը գրկախառնված դաշտում" loading="lazy">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w05/" target="_blank" rel="noopener" aria-label="Դիտել W05 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w05.jpg" alt="Զույգը գրկախառնված դաշտում" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W05 · Հարսանիք</p>
@@ -237,9 +256,9 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w06/" target="_blank" rel="noopener" aria-label="Դիտել W06 դեմոն">
-          <img src="../templates/wedding/w06/sunset.jpg" alt="Զույգը վազում է ծովափով մայրամուտին" loading="lazy" style="filter:none;object-position:50% 80%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w06/" target="_blank" rel="noopener" aria-label="Դիտել W06 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w06.jpg" alt="Զույգը վազում է ծովափով մայրամուտին" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W06 · Հարսանիք</p>
@@ -249,9 +268,9 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w07/" target="_blank" rel="noopener" aria-label="Դիտել W07 դեմոն">
-          <img src="../templates/wedding/w07/laugh.jpg" alt="Զույգը ծիծաղում է գրկախառնված" loading="lazy" style="object-position:50% 70%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w07/" target="_blank" rel="noopener" aria-label="Դիտել W07 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w07.jpg" alt="Զույգը ծիծաղում է գրկախառնված" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W07 · Հարսանիք</p>
@@ -261,9 +280,9 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w08/" target="_blank" rel="noopener" aria-label="Դիտել W08 դեմոն">
-          <img src="../templates/wedding/w08/kiss.jpg?v=2" alt="Զույգը գրկախառնված աշնանային այգում" loading="lazy" style="filter:none;object-position:50% 25%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w08/" target="_blank" rel="noopener" aria-label="Դիտել W08 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w08.jpg" alt="Զույգը գրկախառնված աշնանային այգում" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W08 · Հարսանիք</p>
@@ -273,9 +292,9 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w09/" target="_blank" rel="noopener" aria-label="Դիտել W09 դեմոն">
-          <img src="../templates/wedding/w09/portrait.jpg?v=2" alt="Զույգը ծովափին" loading="lazy" style="filter:none;object-position:50% 25%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w09/" target="_blank" rel="noopener" aria-label="Դիտել W09 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w09.jpg" alt="Զույգը ծովափին" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W09 · Հարսանիք</p>
@@ -285,9 +304,10 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w10/" target="_blank" rel="noopener" aria-label="Դիտել W10 դեմոն">
-          <img src="../templates/wedding/w10/horse.jpg" alt="Զույգը ձիու հետ դաշտում" loading="lazy" style="filter:none;object-position:50% 45%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w10/" target="_blank" rel="noopener" aria-label="Դիտել W10 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w10.jpg" alt="Զույգը ձիու հետ դաշտում" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
+          <span class="phone__new caps">Նոր</span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W10 · Հարսանիք</p>
@@ -297,9 +317,10 @@
         </div>
       </article>
       <article class="card">
-        <a class="card__img" href="../templates/wedding/w11/" target="_blank" rel="noopener" aria-label="Դիտել W11 դեմոն">
-          <img src="../templates/wedding/w11/hug.jpg" alt="Զույգը ծովափին, սև-սպիտակ" loading="lazy" style="object-position:50% 25%">
-          <span class="card__badge caps">Դեմո</span>
+        <a class="phone" href="../templates/wedding/w11/" target="_blank" rel="noopener" aria-label="Դիտել W11 դեմոն">
+          <span class="phone__screen"><img src="../assets/img/phones/w11.jpg" alt="Զույգը ծովափին, սև-սպիտակ" width="585" height="1266" loading="lazy"></span>
+          <span class="phone__island" aria-hidden="true"></span>
+          <span class="phone__new caps">Նոր</span>
         </a>
         <div class="card__body">
           <p class="card__code caps">W11 · Հարսանիք</p>
