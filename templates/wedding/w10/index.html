@@ -19,6 +19,8 @@
   <link rel="preload" href="fonts/shk-dzeragir.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* SHK Dzeragir © 2016 Syuzi Hakobyan (fonter.am՝ ոչ առևտրային օգտագործման համար) */
+    /* Kotayk — Janik Simonyan, անվճար՝ նաև առևտրային օգտագործման համար (fonter.am) */
+    @font-face { font-family: "Kotayk"; src: url("fonts/kotayk.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "SHK Dzeragir"; src: url("fonts/shk-dzeragir.woff2") format("woff2"); font-display: swap; }
     :root {
       --paper: #f6efe3;
@@ -47,33 +49,26 @@
     .text { margin: 0 auto 12px; max-width: 26em; }
     .small { font-size: 13px; color: var(--soft); }
 
-    /* ---------- 1. Առաջին էկրան (երկու նկար, տեքստը նկարների վրա) ---------- */
-    .cover { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; height: 100svh; min-height: 620px; max-height: 1000px; background: var(--paper); color: #fff; text-align: center; }
-    .cover__ph { position: relative; overflow: hidden; }
-    .cover__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 7s cubic-bezier(.2,.6,.2,1); }
-    .ready .cover__ph img { transform: scale(1); }
-    .cover__ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-    .cover__ph--a::after { background: linear-gradient(180deg, rgba(20,18,12,.3), transparent 28%, transparent 48%, rgba(20,18,12,.5)); }
-    .cover__ph--b::after { background: linear-gradient(180deg, rgba(20,18,12,.15), transparent 30%, transparent 55%, rgba(20,18,12,.6)); }
-    .cover__top, .cover__mid, .cover__names, .cover__info, .cover__run { position: absolute; z-index: 2; left: 0; right: 0; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.3); }
-    .cover__top { top: 14px; display: flex; justify-content: center; flex-wrap: nowrap; list-style: none; padding: 0 10px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; }
-    .cover__top li + li::before { content: "/"; margin: 0 1.3em 0 1em; opacity: .7; }
-    .cover__mid { bottom: 14px; padding: 0 16px; }
-    .cover__big { margin: 0; font-weight: 500; font-size: clamp(38px, 12vw, 62px); letter-spacing: .3em; padding-left: .3em; line-height: 1; text-transform: uppercase; }
-    .cover__sub { margin: 8px auto 0; max-width: 26em; font-size: 11.5px; letter-spacing: .06em; line-height: 1.5; opacity: .92; }
-    .cover__names { text-shadow: 0 2px 16px rgba(0,0,0,.45); top: 50%; transform: translateY(-62%) rotate(-6deg); font-family: "Herr Von Muellerhoff", cursive; font-weight: 400; font-size: clamp(76px, 22vw, 116px); line-height: .62; display: flex; flex-direction: column; align-items: center; }
-    .cover__names span:first-child { margin-left: -1.3em; }
-    .cover__names span:last-child { margin-left: 1.1em; }
-    .cover__names span { clip-path: inset(-50% 100% -50% -20%); transition: clip-path 2.4s cubic-bezier(.55,.1,.3,1) .8s; }
-    .cover__names span + span { transition-delay: 1.9s; }
-    .ready .cover__names span { clip-path: inset(-50% -20% -50% -20%); }
-    .cover__info { bottom: 34px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; padding: 0 10px; }
-    .cover__info dt { font-size: 9.5px; letter-spacing: .26em; text-transform: uppercase; opacity: .85; }
-    .cover__info dd { margin: 2px 0 0; font-size: 14px; font-weight: 400; letter-spacing: .1em; }
-    .cover__run { bottom: 10px; font-size: 8.5px; letter-spacing: .3em; text-transform: uppercase; opacity: .75; white-space: nowrap; overflow: hidden; }
-    .cover__top, .cover__mid, .cover__info, .cover__run { opacity: 0; transition: opacity 1.6s ease .5s; }
-    .cover__info { transition-delay: 2.6s; }
-    .ready .cover__top, .ready .cover__mid, .ready .cover__info, .ready .cover__run { opacity: 1; }
+    /* ---------- 1. Առաջին էկրան՝ մեկ նկար, անուններ և ամսաթիվ (դեմքերը բաց են) ---------- */
+    .cover { position: relative; height: 100svh; min-height: 600px; max-height: 1000px; overflow: hidden; color: #fff; text-align: center; }
+    .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 7s cubic-bezier(.2,.6,.2,1); }
+    .ready .cover img { transform: scale(1); }
+    .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,12,.12), transparent 22%, transparent 45%, rgba(20,18,12,.7)); }
+    .cover__txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: max(30px, 5svh); padding: 0 16px; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+    .cover__std { margin: 0 0 14px; font-size: 11px; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; opacity: 0; transition: opacity 1.6s ease .5s; }
+    .cover__names { margin: 0; font-family: "Kotayk", var(--sans); font-weight: 400; font-size: clamp(46px, 14vw, 72px); line-height: 1; letter-spacing: .14em; padding-left: .14em; }
+    .cover__names span { text-transform: uppercase; display: block; opacity: 0; transform: translateY(16px); transition: opacity 1.6s ease .9s, transform 1.6s var(--ease) .9s; }
+    .cover__names span:last-child { transition-delay: 1.5s; }
+    .cover__names i { display: block; font-family: "Kotayk", var(--sans); font-style: normal; font-size: .46em; letter-spacing: .3em; padding-left: .3em; line-height: 1; margin: .45em 0 .35em; opacity: 0; transition: opacity 1.4s ease 1.25s; }
+    .cover__date { margin: 18px 0 0; font-size: 15px; font-weight: 400; letter-spacing: .3em; padding-left: .3em; opacity: 0; transition: opacity 1.6s ease 2.1s; }
+    .ready .cover__std, .ready .cover__names i, .ready .cover__date { opacity: 1; }
+    .ready .cover__names span { opacity: 1; transform: none; }
+    @media (min-width: 700px) { .cover { height: calc(100svh - 96px); } }
+
+    /* ---------- «Հավերժ»՝ նկարի վրա ---------- */
+    .band__txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 56px; padding: 0 18px; text-align: center; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.55), 0 0 40px rgba(0,0,0,.25); }
+    .band__big { text-transform: uppercase; margin: 0; font-family: "Kotayk", var(--sans); font-size: clamp(44px, 14vw, 76px); letter-spacing: .14em; padding-left: .14em; line-height: 1; }
+    .band__sub { margin: 10px auto 0; max-width: 24em; font-size: 12.5px; letter-spacing: .05em; line-height: 1.55; }
 
     /* ---------- Պատռված եզրով նկար ---------- */
     .torn { position: relative; filter: drop-shadow(0 3px 4px rgba(60,40,25,.22)); }
@@ -184,9 +179,9 @@
     .final img { object-position: 50% 70%; }
     .final__in { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 120px 20px 36px; text-align: center; color: #fff; background: linear-gradient(180deg, transparent, rgba(25,20,12,.55)); }
     .final__in .script { color: #fff; font-size: clamp(34px, 9vw, 44px); margin: 0 0 10px; line-height: 1.05; text-shadow: 0 2px 14px rgba(0,0,0,.25); }
-    .final__names { font-family: "Herr Von Muellerhoff", cursive; color: #fff; font-size: clamp(80px, 22vw, 116px); line-height: .8; margin: 6px auto 0; width: min(100%, 380px); text-align: left; transform: rotate(-7deg); text-shadow: 0 2px 14px rgba(0,0,0,.3); }
-    .final__names span { display: block; }
-    .final__names span + span { text-align: right; }
+    .final__names { font-family: "Kotayk", var(--sans); color: #fff; font-size: clamp(40px, 12vw, 60px); line-height: 1; letter-spacing: .14em; padding-left: .14em; margin: 4px 0 0; text-shadow: 0 2px 14px rgba(0,0,0,.3); }
+    .final__names span { display: block; text-transform: uppercase; }
+    .final__names i { display: block; font-family: "Kotayk", var(--sans); font-style: normal; font-size: .46em; letter-spacing: .3em; padding-left: .3em; line-height: 1; margin: .45em 0 .35em; }
     .final__date { margin: 12px 0 0; font-size: 14px; letter-spacing: .2em; }
     .made { display: block; padding: 22px 0 26px; text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--soft); text-decoration: none; }
 
@@ -197,7 +192,6 @@
     .music-btn.is-playing .music-btn__play { display: none; }
     .music-btn.is-playing .music-btn__pause { display: block; }
 
-    @media (min-width: 700px) { .cover { height: calc(100svh - 96px); } }
     /* հեռախոսում երաժշտության կոճակը վերևում է, որ չծածկի ամսաթիվը */
     @media (max-width: 699px) { .music-btn { top: max(40px, env(safe-area-inset-top)); bottom: auto; right: 10px; width: 40px; height: 40px; } }
     @media (max-width: 380px) {
@@ -217,23 +211,11 @@
   <!-- 1. Գլխավոր՝ նկար, երկու պոլարոիդ, անուններ -->
   <!-- 1. Առաջին էկրան՝ երկու նկար, անուններ, օր, ամսաթիվ, վայր (ամեն ինչ երևում է միանգամից) -->
   <header class="cover">
-    <div class="cover__ph cover__ph--a">
-      <img src="dance.jpg" alt="Լիլիթն ու Նարեկը պարում են դաշտում՝ ձիերի մոտ" style="object-position:50% 58%">
-      <ul class="cover__top" aria-hidden="true"><li>Երկինք</li><li>Դաշտ</li><li>Արև</li><li>Սեր</li></ul>
-      <div class="cover__mid">
-        <p class="cover__big">Հավերժ</p>
-        <p class="cover__sub">Սերը ամենագեղեցիկ ճանապարհն է, որ անցնում ենք միասին</p>
-      </div>
-    </div>
-    <div class="cover__ph cover__ph--b">
-      <img src="horse.jpg" alt="Լիլիթն ու Նարեկը ձիու հետ" style="object-position:50% 47%">
-      <h1 class="cover__names" aria-label="Լիլիթ և Նարեկ"><span>Lilit</span><span>Narek</span></h1>
-      <dl class="cover__info">
-        <div><dt>Օրը</dt><dd>Շաբաթ</dd></div>
-        <div><dt>Ամսաթիվը</dt><dd>18 . 09 . 2027</dd></div>
-        <div><dt>Ժամը</dt><dd>14:00</dd></div>
-      </dl>
-      <p class="cover__run" aria-hidden="true">Պահեք այս օրը · Պահեք այս օրը · Պահեք այս օրը</p>
+    <img src="horse.jpg" alt="Լիլիթն ու Նարեկը ձիու հետ դաշտում" style="object-position:64% 40%">
+    <div class="cover__txt">
+      <p class="cover__std">Պահեք այս օրը</p>
+      <h1 class="cover__names" aria-label="Լիլիթ և Նարեկ"><span>Լիլիթ</span><i>ԵՎ</i><span>Նարեկ</span></h1>
+      <p class="cover__date">18 . 09 . 2027</p>
     </div>
   </header>
 
@@ -261,7 +243,9 @@
   </section>
 
   <!-- 3. Նկարի շերտ (վերևից պատռված) -->
-  <div class="torn torn--tb band"><img src="dance.jpg" alt="Լիլիթն ու Նարեկը պարում են" loading="lazy" style="object-position:50% 70%"></div>
+  <div class="torn torn--tb band"><img src="dance.jpg" alt="Լիլիթն ու Նարեկը պարում են դաշտում" loading="lazy" style="object-position:50% 55%">
+    <div class="band__txt rv" data-io><p class="band__big">Հավերժ</p><p class="band__sub">Սերը ամենագեղեցիկ ճանապարհն է, որ անցնում ենք միասին</p></div>
+  </div>
 
   <!-- 4. Ամսաթիվ + հետհաշվարկ -->
   <section class="sec">
@@ -381,7 +365,7 @@
       <img src="kiss.jpg" alt="Լիլիթն ու Նարեկը" loading="lazy">
       <div class="final__in">
         <p class="script rv" data-io>Սիրով՝</p>
-        <p class="final__names rv" data-io style="--d:.2s" aria-label="Լիլիթ և Նարեկ"><span>Lilit</span><span>Narek</span></p>
+        <p class="final__names rv" data-io style="--d:.2s" aria-label="Լիլիթ և Նարեկ"><span>Լիլիթ</span><i>ԵՎ</i><span>Նարեկ</span></p>
         <p class="final__date rv" data-io style="--d:.3s">18 . 09 . 2027</p>
       </div>
     </div>
