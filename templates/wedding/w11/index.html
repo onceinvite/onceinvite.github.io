@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Դավիթ և Մարիամ — հարսանյաց հրավիրատոմս</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Սիրով հրավիրում ենք մեր հարսանիքին՝ 2027 թ. հունիսի 26-ին">
+  <meta property="og:title" content="Դավիթ և Մարիամ — 26.06.2027">
+  <meta property="og:description" content="Սիրով հրավիրում ենք մեր հարսանիքին">
+  <meta property="og:image" content="https://onceinvite.github.io/templates/wedding/w11/hug.jpg">
+  <meta name="theme-color" content="#f2ead6">
+  <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Տառատեսակներ (բոլորը՝ SIL Open Font License, անվճար նաև առևտրային օգտագործման համար)
+       Noto Serif Armenian (նեղ, բարակ գլխատառեր), Noto Sans Armenian (մանր տեքստ), Pinyon Script և Instrument Serif (անգլերեն վերնագրեր)
+       Թումանյան ձեռագիր՝ © Ռուբեն Թարումյան (fonter.am), քարտի ձեռագիր տողերի համար -->
+  <link rel="preload" href="fonts/tumanian.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500&family=Noto+Serif+Armenian:wdth,wght@62.5..100,100..500&family=Pinyon+Script&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: "Tumanian"; src: url("fonts/tumanian.woff2") format("woff2"); font-display: swap; }
+    :root {
+      --cream: #f2ead6;
+      --paper: #fbf8f0;
+      --ink: #46423b;
+      --soft: #7a7468;
+      --line: rgba(70,66,59,.28);
+      --field: #e7dec8;
+      --serif: "Noto Serif Armenian", "Times New Roman", serif;
+      --sans: "Noto Sans Armenian", system-ui, sans-serif;
+      --script: "Pinyon Script", cursive;
+      --ease: cubic-bezier(.22,.8,.24,1);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--cream) var(--grain); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+    body.locked { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* Նեղ, բարակ գլխատառեր (հղումի «WE ARE GETTING» ոճը) */
+    .cap { font-family: var(--serif); font-weight: 300; font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; margin: 0; color: var(--ink); }
+    .en { font-family: "Instrument Serif", var(--serif); font-weight: 400; font-stretch: normal; font-variation-settings: normal; letter-spacing: -.005em; }
+    .script { font-family: var(--script); font-weight: 400; line-height: 1; margin: 0; color: var(--ink); }
+    .small { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0; line-height: 1.6; }
+
+    /* ---------- 1. Առաջին էկրան ---------- */
+    .cover {
+      position: fixed; inset: 0; z-index: 50; background: var(--cream) var(--grain);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom)); text-align: center;
+      transition: opacity 1.1s var(--ease), filter 1.1s var(--ease), transform 1.1s var(--ease);
+    }
+    .cover.is-open { opacity: 0; filter: blur(14px); transform: scale(1.04); pointer-events: none; }
+    .cover.is-gone { display: none; }
+    .cover__title .cap, .cover__date .cap { font-size: clamp(38px, 11.4vw, 56px); line-height: .92; }
+    .cover .script { font-size: clamp(46px, 14vw, 70px); margin-top: -.2em; color: #5d584e; }
+    .cover__date .cap.date { font-size: clamp(30px, 9vw, 44px); margin-top: .1em; }
+    .cover > * { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease); transition-delay: var(--d, 0s); }
+    body.ready .cover > * { opacity: 1; transform: none; filter: none; }
+
+    /* Շրջանակ (shadow box)՝ հնեցված ոսկեգույն մետաղե շրջանակի նկար (frame.webp) */
+    .box {
+      --fh: min(46vh, 430px); --fh: min(46svh, 430px); --bw: calc(var(--fh) * .054);
+      position: relative; height: var(--fh); width: calc(var(--fh) * .47);
+      box-shadow: 0 22px 34px -14px rgba(50,40,25,.55), 0 6px 12px -4px rgba(50,40,25,.3);
+    }
+    .box::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("frame.webp") center / 100% 100% no-repeat; }
+    .box__in {
+      position: absolute; inset: var(--bw); z-index: 1; overflow: hidden;
+      background: linear-gradient(180deg, #9d9483 0%, #cbc3b2 20%, #e1dbcd 55%, #ebe6db 100%);
+      box-shadow: inset 0 26px 28px -10px rgba(30,22,10,.6), inset 14px 0 16px -10px rgba(30,22,10,.45), inset -14px 0 16px -10px rgba(30,22,10,.38), inset 0 -3px 6px rgba(255,250,235,.5);
+    }
+    .box::after { /* ապակու թեթև արտացոլում */
+      content: ""; position: absolute; inset: var(--bw); pointer-events: none; z-index: 3;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,252,240,.12) 42%, rgba(255,255,255,0) 54%);
+    }
+
+    /* Ֆոտոխցիկի ժապավեն */
+    .strip { background: #fbfaf6; padding: 6% 6% 18%; display: grid; gap: 4px; box-shadow: 0 6px 10px -2px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.2); }
+    .strip span { display: block; aspect-ratio: 1 / .9; overflow: hidden; background: #ccc; }
+    .strip img { width: 100%; height: 100%; object-fit: cover; }
+    .box .strip { position: absolute; left: 23%; width: 54%; bottom: 6%; gap: 3px; z-index: 2; animation: print 10s cubic-bezier(.45,.05,.3,1) infinite; animation-play-state: paused; }
+    body.ready .box .strip { animation-play-state: running; }
+    .box .strip img { animation: develop 10s ease-out infinite; animation-play-state: inherit; }
+    .box .strip span:nth-child(2) img { animation-name: develop2; }
+    .box .strip span:nth-child(3) img { animation-name: develop3; }
+    .box .strip span:nth-child(4) img { animation-name: develop4; }
+    @keyframes print { 0% { transform: translateY(-118%); } 34% { transform: translateY(0); } 88% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0) ; opacity: 0; } }
+    @keyframes develop  { 0%, 12% { filter: brightness(2) contrast(.35); } 30%, 100% { filter: none; } }
+    @keyframes develop2 { 0%, 18% { filter: brightness(2) contrast(.35); } 36%, 100% { filter: none; } }
+    @keyframes develop3 { 0%, 24% { filter: brightness(2) contrast(.35); } 42%, 100% { filter: none; } }
+    @keyframes develop4 { 0%, 30% { filter: brightness(2) contrast(.35); } 48%, 100% { filter: none; } }
+
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+      min-width: min(300px, 82vw); padding: 13px 22px; border: 1px solid rgba(70,66,59,.55); background: transparent; color: var(--ink);
+      font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 400; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; text-decoration: none;
+      transition: background .35s, color .35s;
+    }
+    .btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: var(--cream); }
+    .btn-line .arr { transition: transform .35s var(--ease); }
+    .btn-line:hover .arr { transform: translateX(4px); }
+
+    /* ---------- Հիմնական էջ ---------- */
+    main { max-width: 520px; margin: 0 auto; padding: 0 22px; }
+    .sec { padding: 64px 0; text-align: center; }
+
+    .invite { padding-top: max(56px, calc(env(safe-area-inset-top) + 40px)); }
+    .invite .cap.sm { font-size: clamp(24px, 7.2vw, 32px); }
+    .invite .cap.xl { font-size: clamp(44px, 14vw, 68px); font-weight: 200; margin-top: 4px; }
+    .invite .small { margin-top: 14px; }
+
+    /* Կոլաժ. նկար + քարտ + ժապավեն */
+    .collage { position: relative; margin: 34px auto 0; max-width: 440px; padding-bottom: 96px; }
+    .print { position: relative; background: #fbfaf6; padding: 8px 8px 8px; box-shadow: 0 12px 26px -12px rgba(40,34,25,.55), 0 2px 5px rgba(40,34,25,.15); }
+    .collage .print { width: 94%; margin-left: 2%; transform: rotate(-3.5deg); z-index: 1; }
+    .print .ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #888; }
+    .print .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .std { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; text-align: center; color: #fff; pointer-events: none; }
+    .std .cap { color: #fff; font-size: clamp(40px, 12.5vw, 60px); font-weight: 400; line-height: .9; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+    .std .script { color: #fff; font-size: clamp(60px, 19vw, 92px); margin-top: -.4em; text-shadow: 0 0 1px #fff, 0 2px 14px rgba(0,0,0,.45); -webkit-text-stroke: .6px #fff; }
+    .print .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.5) 100%); }
+
+    .card {
+      position: relative; z-index: 2; width: 92%; margin: -22px 0 0 6%; background: var(--paper) var(--grain); padding: 26px 22px 30px;
+      border: 1px solid rgba(70,66,59,.55); box-shadow: 0 14px 28px -16px rgba(40,34,25,.5); transform: rotate(.6deg);
+    }
+    .card::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(70,66,59,.22); pointer-events: none; }
+    .card .cap.date { font-size: clamp(32px, 8.8vw, 44px); }
+    .card .small { font-size: 9.5px; margin-top: 4px; }
+    .lines { margin: 10px -6px 10px 16%; padding: 0; }
+    .lines p { margin: 0; height: 1.85em; border-bottom: 1px solid rgba(70,66,59,.2); font-size: clamp(22px, 6.4vw, 27px); white-space: nowrap; text-align: left; }
+    .lines span { display: inline-block; font-family: "Tumanian", var(--serif); line-height: 1; color: #3d3a35; opacity: .88; transform: translate(var(--x, 0), .62em) rotate(var(--r, 0deg)); transform-origin: 0 100%; }
+    .lines .script { font-family: var(--script); font-style: normal; font-size: 26px; line-height: 1.5; color: var(--ink); }
+    .stamp { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; opacity: .6; transform: rotate(14deg); }
+    .collage > .strip { position: absolute; z-index: 3; left: 3%; bottom: 6px; width: 23%; transform: rotate(-14deg); }
+
+    /* ---------- Հետհաշվարկ ---------- */
+    .count .small { margin-bottom: 14px; }
+    .cd { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
+    .cd div { min-width: 58px; }
+    .cd b { display: block; font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 300; font-size: clamp(40px, 12vw, 56px); line-height: 1; color: var(--ink); }
+    .cd small { display: block; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-top: 6px; }
+    .cd i { font-style: normal; font-family: var(--serif); font-size: clamp(30px, 9vw, 42px); line-height: 1.1; color: var(--soft); }
+
+    /* ---------- Ծրագիր ---------- */
+    .head .cap.sm { font-size: clamp(22px, 6.6vw, 28px); }
+    .head .cap.xl { font-size: clamp(42px, 13vw, 62px); font-weight: 200; margin-top: 2px; }
+    .prog { list-style: none; margin: 30px 0 0; padding: 0; text-align: left; border-top: 1px solid var(--line); }
+    .prog li { display: grid; grid-template-columns: 78px 1fr; gap: 4px 16px; padding: 20px 2px; border-bottom: 1px solid var(--line); }
+    .prog time { font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 300; font-size: 34px; line-height: 1; color: var(--ink); grid-row: span 3; }
+    .prog h3 { margin: 0; font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 400; font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; }
+    .prog p { margin: 2px 0 0; color: var(--soft); font-size: 13px; line-height: 1.55; }
+    .map { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; border: 1px solid rgba(70,66,59,.45); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; font-weight: 400; transition: background .3s, color .3s; }
+    .map:hover, .map:focus-visible { background: var(--ink); color: var(--cream); }
+
+    /* Երկու նկար */
+    .duo { position: relative; height: 0; padding-bottom: 96%; margin: 10px 0 0; }
+    .duo .print { position: absolute; width: 57%; }
+    .duo .print .ph { aspect-ratio: 4 / 5; }
+    .duo .p1 { left: 0; top: 0; transform: rotate(-5deg); }
+    .duo .p2 { right: 0; top: 22%; transform: rotate(4deg); }
+    .duo .ph::after { display: none; }
+
+    /* ---------- Հաստատում ---------- */
+    .rsvp { text-align: left; margin-top: 28px; }
+    .rsvp label.lbl, .rsvp legend { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 400; margin: 0 0 8px; padding: 0; }
+    .rsvp fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+    .field { width: 100%; border: 0; border-radius: 0; background: var(--field); padding: 13px 14px; font: inherit; font-size: 15px; color: var(--ink); margin: 0 0 22px; outline: 0; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .25s; -webkit-appearance: none; appearance: none; }
+    .field:focus { box-shadow: inset 0 0 0 1px rgba(70,66,59,.6); }
+    .field.is-invalid { box-shadow: inset 0 0 0 1px #a0402f; }
+    textarea.field { resize: vertical; min-height: 92px; }
+    .opt { display: flex; align-items: center; gap: 12px; background: var(--field); padding: 12px 14px; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt i { flex: none; width: 15px; height: 15px; border: 1px solid rgba(70,66,59,.7); display: grid; place-items: center; background: var(--paper); }
+    .opt i::after { content: ""; width: 7px; height: 7px; background: var(--ink); transform: scale(0); transition: transform .2s var(--ease); }
+    .opt input:checked + i::after { transform: scale(1); }
+    .opt input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-dark { display: block; width: 100%; border: 0; border-radius: 0; background: #1f1d1a; color: #f4eee0; padding: 15px; font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: opacity .3s; }
+    .btn-dark:disabled { opacity: .6; cursor: default; }
+    .rsvp__error { color: #a0402f; font-size: 13px; min-height: 1em; margin: -10px 0 12px; }
+    .rsvp__ok { text-align: center; margin: 18px 0 0; font-family: var(--serif); font-style: italic; }
+    .field:disabled { opacity: .6; }
+
+    /* ---------- Ավարտ ---------- */
+    footer { text-align: center; padding: 30px 0 90px; }
+    .final { width: 78%; margin: 0 auto; transform: rotate(-2.5deg); }
+    .final .ph { aspect-ratio: 4 / 5; }
+    .final .ph::after { display: none; }
+    footer .script { font-size: clamp(42px, 13vw, 60px); margin-top: 34px; }
+    footer .cap { font-size: 26px; margin-top: 8px; }
+    .made { display: inline-block; margin-top: 40px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+    /* Երաժշտության կոճակ */
+    .music-btn { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(70,66,59,.4); background: rgba(251,248,240,.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .6s; }
+    body.opened .music-btn { opacity: 1; pointer-events: auto; }
+    .music-btn svg { width: 17px; height: 17px; fill: currentColor; }
+    .music-btn__pause { display: none; }
+    .music-btn.is-playing .music-btn__play { display: none; }
+    .music-btn.is-playing .music-btn__pause { display: block; }
+
+    /* ---------- Հայտնվելու անիմացիաներ (նուրբ, մշուշից) ---------- */
+    .rv { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease); transition-delay: var(--d, 0s); }
+    .in .rv, .rv.in { opacity: 1; transform: none; filter: none; }
+    .collage .print { opacity: 0; transform: translateY(-30px) rotate(-9deg); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); }
+    .collage.in .print { opacity: 1; transform: rotate(-3.5deg); }
+    .collage .card { opacity: 0; transform: translateY(30px) rotate(3deg); transition: opacity 1.1s var(--ease) .25s, transform 1.3s var(--ease) .25s; }
+    .collage.in .card { opacity: 1; transform: rotate(.6deg); }
+    .collage > .strip { opacity: 0; transform: translate(-40%, 10%) rotate(-34deg); transition: opacity 1s var(--ease) .6s, transform 1.4s var(--ease) .6s; }
+    .collage.in > .strip { opacity: 1; transform: rotate(-14deg); }
+    .duo .p1, .duo .p2 { opacity: 0; transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); }
+    .duo .p1 { transform: translateX(-24px) rotate(-11deg); }
+    .duo .p2 { transform: translateX(24px) rotate(10deg); transition-delay: .2s; }
+    .duo.in .p1 { opacity: 1; transform: rotate(-5deg); }
+    .duo.in .p2 { opacity: 1; transform: rotate(4deg); }
+
+    @media (min-width: 700px) {
+      body { font-size: 15px; }
+      .sec { padding: 80px 0; }
+      .collage > .strip { left: -6%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rv, .collage .print, .collage .card, .collage > .strip, .duo .print, .cover > * { opacity: 1 !important; filter: none !important; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+<!-- 1. Առաջին էկրան. վերնագիր, ֆոտոխցիկի ժապավեն մետաղյա շրջանակում, ամսաթիվ, կոճակ -->
+<section class="cover" id="cover" aria-label="Հրավիրատոմսի շապիկ">
+  <div class="cover__title" style="--d:.1s">
+    <h1 class="cap en">We are getting</h1>
+    <p class="script">Married</p>
+  </div>
+  <div class="box" style="--d:.35s" aria-hidden="true">
+    <div class="box__in">
+      <div class="strip">
+        <span><img src="s1.jpg" alt=""></span>
+        <span><img src="s4.jpg" alt=""></span>
+        <span><img src="s3.jpg" alt=""></span>
+        <span><img src="s5.jpg" alt=""></span>
+      </div>
+    </div>
+  </div>
+  <div class="cover__date" style="--d:.6s">
+    <p class="cap en">Save the</p>
+    <p class="script">Date</p>
+    <p class="cap en date">26th June 2027</p>
+  </div>
+  <button class="btn-line" id="open-btn" type="button" style="--d:.8s">Opening invitation <span class="arr" aria-hidden="true">→</span></button>
+</section>
+
+<main id="main">
+  <!-- 2. Հրավեր + կոլաժ -->
+  <section class="sec invite" data-io>
+    <p class="cap sm rv">Սիրով հրավիրում ենք Ձեզ</p>
+    <p class="cap xl rv" style="--d:.12s">Մեր հարսանիքին</p>
+    <p class="small rv" style="--d:.24s">26 հունիսի 2027 · Շաբաթ<br>«Հարսնաքար», Սևան</p>
+
+    <div class="collage" data-io>
+      <figure class="print" style="margin:0">
+        <div class="ph">
+          <img src="sea.jpg" alt="Դավիթն ու Մարիամը ծովափին" style="object-position:50% 42%">
+          <div class="std" aria-hidden="true"><p class="cap en">Save the</p><p class="script">Date</p></div>
+        </div>
+      </figure>
+      <div class="card">
+        <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+          <circle cx="50" cy="50" r="47" fill="none" stroke="#46423b" stroke-width="1.4"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="#46423b" stroke-width="1"/>
+          <text font-family="Noto Sans Armenian, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#46423b"><textPath href="#ring">ԴԱՎԻԹ · ՄԱՐԻԱՄ · ՍԵՎԱՆ · 2027 ·</textPath></text>
+          <text x="50" y="58" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="22" fill="#46423b">D&amp;M</text>
+        </svg>
+        <p class="cap date">26 . 06 . 2027</p>
+        <div class="lines">
+          <p><span style="--r:-2.2deg; --x:-4px">Սերը համբերատար է,</span></p>
+          <p><span style="--r:-1.6deg; --x:18px">սերը քաղցր է…</span></p>
+          <p></p>
+        </div>
+        <p class="small">Ա Կորնթացիներ 13</p>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <span><img src="s2.jpg" alt="" loading="lazy"></span>
+        <span><img src="s6.jpg" alt="" loading="lazy"></span>
+        <span><img src="s1.jpg" alt="" loading="lazy" style="object-position:50% 20%"></span>
+        <span><img src="s3.jpg" alt="" loading="lazy"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Հետհաշվարկ -->
+  <section class="sec count" data-io style="padding-top:20px">
+    <p class="small rv">Սպասում ենք Ձեզ մեր տոնին</p>
+    <div class="cd rv" style="--d:.15s" aria-live="off">
+      <div><b id="cd-d">0</b><small>օր</small></div><i>:</i>
+      <div><b id="cd-h">00</b><small>ժամ</small></div><i>:</i>
+      <div><b id="cd-m">00</b><small>րոպե</small></div><i>:</i>
+      <div><b id="cd-s">00</b><small>վայրկյան</small></div>
+    </div>
+  </section>
+
+  <!-- 4. Ծրագիր -->
+  <section class="sec head" data-io style="padding-top:20px">
+    <p class="cap sm rv">Մեր օրվա</p>
+    <p class="cap xl rv" style="--d:.12s">Ծրագիրը</p>
+    <ol class="prog">
+      <li class="rv">
+        <time>11:00</time>
+        <h3>Փեսայի տուն</h3>
+        <p>ք. Երևան, Կոմիտասի 30 (օրինակ)</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Komitas+Ave+30,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
+      </li>
+      <li class="rv">
+        <time>12:30</time>
+        <h3>Հարսի տուն</h3>
+        <p>ք. Երևան, Մաշտոցի 40 (օրինակ)</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mashtots+Ave+40,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
+      </li>
+      <li class="rv">
+        <time>15:00</time>
+        <h3>Պսակադրություն</h3>
+        <p>Սևանավանք, Սևանի թերակղզի</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sevanavank+Monastery" target="_blank" rel="noopener">Քարտեզ →</a>
+      </li>
+      <li class="rv">
+        <time>17:30</time>
+        <h3>ԶԱԳՍ-ի արարողություն</h3>
+        <p>«Հարսնաքար»-ի այգում՝ լճի ափին</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
+      </li>
+      <li class="rv">
+        <time>18:30</time>
+        <h3>Խնջույք</h3>
+        <p>«Հարսնաքար» հյուրանոցային համալիր, Ծամաքաբերդ, Սևան</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 5. Երկու նկար -->
+  <div class="duo" data-io>
+    <figure class="print p1" style="margin:0"><div class="ph"><img src="hug.jpg" alt="Դավիթն ու Մարիամը գրկախառնված" loading="lazy" style="object-position:50% 20%"></div></figure>
+    <figure class="print p2" style="margin:0"><div class="ph"><img src="rocks.jpg" alt="Դավիթն ու Մարիամը ժայռերի մոտ" loading="lazy" style="object-position:50% 40%"></div></figure>
+  </div>
+
+  <!-- 6. Հաստատում (պատասխանները գնում են Google Sheets) -->
+  <section class="sec head" data-io>
+    <p class="cap sm rv">Խնդրում ենք հաստատել</p>
+    <p class="cap xl rv" style="--d:.12s">Ձեր ներկայությունը</p>
+    <p class="small rv" style="--d:.24s; margin-top:12px">մինչև մայիսի 26-ը</p>
+    <form class="rsvp rv" id="rsvp-form" novalidate style="--d:.3s">
+      <label class="lbl" for="rsvp-name">Անուն, ազգանուն*</label>
+      <input class="field" type="text" name="name" id="rsvp-name" autocomplete="name" required>
+      <fieldset>
+        <legend>Կկարողանա՞ք մասնակցել*</legend>
+        <label class="opt"><input type="radio" name="attending" value="yes" checked><i></i>Այո, սիրով կգամ</label>
+        <label class="opt"><input type="radio" name="attending" value="no"><i></i>Ցավոք, չեմ կարող</label>
+      </fieldset>
+      <fieldset>
+        <legend>Ո՞ր կողմից եք</legend>
+        <div class="row2">
+          <label class="opt"><input type="radio" name="side" value="groom" checked><i></i>Փեսայի</label>
+          <label class="opt"><input type="radio" name="side" value="bride"><i></i>Հարսի</label>
+        </div>
+      </fieldset>
+      <label class="lbl" for="rsvp-guests">Քանի՞ հոգով կգաք</label>
+      <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" value="1">
+      <label class="lbl" for="rsvp-msg">Ձեր մաղթանքը</label>
+      <textarea class="field" name="message" id="rsvp-msg" rows="3"></textarea>
+      <input type="hidden" name="lang" value="hy">
+      <p class="rsvp__error" id="rsvp-error" role="alert"></p>
+      <button class="btn-dark" type="submit" id="rsvp-submit">Ուղարկել</button>
+      <p class="rsvp__ok" id="rsvp-ok" hidden>Շնորհակալություն։ Ձեր պատասխանը ստացանք ♡</p>
+    </form>
+  </section>
+
+  <!-- 7. Ավարտ -->
+  <footer data-io>
+    <figure class="print final rv" style="margin:0 auto"><div class="ph"><img src="portrait.jpg" alt="Դավիթն ու Մարիամը" loading="lazy" style="object-position:50% 30%"></div></figure>
+    <p class="script rv" style="--d:.2s">David &amp; Mariam</p>
+    <p class="cap rv" style="--d:.3s">26 . 06 . 2027</p>
+    <a class="made" href="../../../concept/" target="_blank" rel="noopener">Պատրաստել է Once-ը</a>
+  </footer>
+</main>
+
+<!-- Երաժշտություն (music.mp3)։ Երգը փոխելու համար փոխարինեք music.mp3 ֆայլը -->
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="music-btn" type="button" aria-label="Միացնել երաժշտությունը">
+  <svg class="music-btn__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="music-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+</button>
+
+<script>
+  // Google Sheets-ի հասցեն (Apps Script)։ Դատարկ է՝ փորձնական ռեժիմ։
+  var FORM_ENDPOINT = "";
+  // Հարսանիքի ամսաթիվը և ժամը (Երևանի ժամով)
+  var WEDDING = new Date("2027-06-26T15:00:00+04:00");
+
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add("ready"); }); });
+
+  var audio = document.getElementById("bg-music"), mbtn = document.getElementById("music-btn");
+
+  // ---------- Բացել հրավիրատոմսը. շապիկը մշուշվում ու անհետանում է, միանում է երաժշտությունը ----------
+  (function () {
+    var cover = document.getElementById("cover"), btn = document.getElementById("open-btn");
+    btn.addEventListener("click", function () {
+      audio.volume = 0.7; audio.play().catch(function () {});
+      window.scrollTo(0, 0);
+      cover.classList.add("is-open");
+      document.body.classList.remove("locked"); document.body.classList.add("opened");
+      setTimeout(function () { cover.classList.add("is-gone"); }, 1150);
+      startReveal();
+    });
+  })();
+
+  // ---------- Երաժշտության կոճակ ----------
+  audio.addEventListener("play", function () { mbtn.classList.add("is-playing"); mbtn.setAttribute("aria-label", "Անջատել երաժշտությունը"); });
+  audio.addEventListener("pause", function () { mbtn.classList.remove("is-playing"); mbtn.setAttribute("aria-label", "Միացնել երաժշտությունը"); });
+  mbtn.addEventListener("click", function () { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
+
+  // ---------- Հետհաշվարկ ----------
+  (function () {
+    var d = document.getElementById("cd-d"), h = document.getElementById("cd-h"), m = document.getElementById("cd-m"), s = document.getElementById("cd-s");
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var diff = Math.max(0, WEDDING - new Date());
+      d.textContent = Math.floor(diff / 864e5); h.textContent = two(Math.floor(diff / 36e5) % 24); m.textContent = two(Math.floor(diff / 6e4) % 60); s.textContent = two(Math.floor(diff / 1e3) % 60);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  // ---------- Նուրբ հայտնվելու անիմացիաներ (սկսվում են բացելուց հետո) ----------
+  function startReveal() {
+    var els = document.querySelectorAll("[data-io], .prog li");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  // ---------- Հաստատում (RSVP) ----------
+  (function () {
+    var form = document.getElementById("rsvp-form"), name = document.getElementById("rsvp-name"),
+        guests = document.getElementById("rsvp-guests"), err = document.getElementById("rsvp-error"),
+        btn = document.getElementById("rsvp-submit"), ok = document.getElementById("rsvp-ok");
+    form.querySelectorAll('input[name="attending"]').forEach(function (r) {
+      r.addEventListener("change", function () { var no = form.attending.value === "no"; guests.disabled = no; if (no) guests.value = ""; else if (!guests.value) guests.value = 1; });
+    });
+    name.addEventListener("input", function () { name.classList.remove("is-invalid"); err.textContent = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (name.value.trim().length < 2) { name.classList.add("is-invalid"); err.textContent = "Խնդրում ենք գրել Ձեր անունը և ազգանունը"; name.focus(); return; }
+      if (!FORM_ENDPOINT) { done(); return; } // փորձնական ռեժիմ
+      btn.disabled = true; btn.textContent = "Ուղարկվում է…";
+      fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+        .then(done)
+        .catch(function () { err.textContent = "Ինչ-որ բան սխալ գնաց։ Փորձեք կրկին։"; btn.disabled = false; btn.textContent = "Ուղարկել"; });
+    });
+    function done() {
+      btn.disabled = true; btn.textContent = "Ուղարկված է ✓";
+      form.querySelectorAll("input, textarea").forEach(function (el) { el.disabled = true; });
+      ok.hidden = false;
+    }
+  })();
+</script>
+</body>
+</html>
