@@ -88,16 +88,9 @@
     .strip img { width: 100%; height: 100%; object-fit: cover; }
     /* Ժապավենը դուրս է գալիս շրջանակի վերևի ճեղքից՝ սահուն, հավասար շարժումով (ինչպես բնօրինակ վիդեոյում), և կրկնվում է */
     .box .strip { position: absolute; left: 23%; width: 54%; top: 7%; z-index: 2; transform: translateY(-104%); }
-    body.ready .box .strip { animation: eject 9s linear .6s infinite; }
-    /* Երկար ժապավենը (7 նկար) հավասար արագությամբ սահում է ներքև. նկարները հերթով անցնում են պատուհանով, ինչպես բնօրինակում */
-    @keyframes eject {
-      0% { transform: translateY(-104%); opacity: 1; animation-timing-function: cubic-bezier(.32,.12,.45,1); }
-      44% { transform: translateY(0); opacity: 1; }
-      92% { transform: translateY(0); opacity: 1; }
-      96% { transform: translateY(0); opacity: 0; }
-      97% { transform: translateY(-104%); opacity: 0; }
-      100% { transform: translateY(-104%); opacity: 1; }
-    }
+    /* 4 նկարով ժապավենը մեկ անգամ դանդաղ, սահուն դուրս է գալիս և մնում իր տեղում (գույնը չի փոխվում, չի կրկնվում) */
+    body.ready .box .strip { animation: eject 4.2s cubic-bezier(.35,.1,.25,1) .7s both; }
+    @keyframes eject { from { transform: translateY(-104%); } to { transform: translateY(0); } }
 
     .btn-line {
       display: inline-flex; align-items: center; gap: 10px; justify-content: center;
@@ -165,15 +158,10 @@
     .two { margin: 4px auto 0; max-width: 400px; }
     .two__head { margin: 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(30px, 9vw, 42px); line-height: 1.1; color: var(--ink); }
     .two__big { margin: -.05em 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(54px, 16vw, 78px); line-height: 1; color: var(--gold); transform: rotate(-4deg); }
-    .two__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 36px 0 0; }
-    .two__row div { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .two__row b { font-family: "ArmAllegro", var(--serif); font-weight: 400; font-size: clamp(28px, 8.4vw, 38px); line-height: 1; color: var(--ink); }
-    .two__row small { font-size: 10px; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-    .two__row i { width: 26px; height: 24px; display: block; }
-    .two__row i svg { width: 100%; height: 100%; fill: var(--rose); animation: beat 2.4s ease-in-out infinite; transform-origin: 50% 60%; }
+    .names { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 14px 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(34px, 10vw, 46px); line-height: 1.1; color: var(--ink); }
+    .names i { width: 20px; height: 18px; display: block; }
+    .names svg { width: 100%; height: 100%; fill: var(--rose); animation: beat 2.6s ease-in-out infinite; transform-origin: 50% 60%; }
     @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 10% { transform: scale(1.18); } 20% { transform: scale(.96); } 30% { transform: scale(1.1); } }
-    .two__foot { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 26px 0 0; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); font-weight: 400; }
-    .two__foot span { flex: 0 0 38px; height: 1px; background: rgba(168,139,98,.55); }
 
     /* ---------- Հետհաշվարկ ---------- */
     .count .small { margin-bottom: 14px; }
@@ -185,14 +173,32 @@
 
     /* ---------- Ծրագիր ---------- */
     .head .cap.sm { font-size: clamp(22px, 6.6vw, 28px); }
-    .head .cap.xl { font-size: clamp(42px, 13vw, 62px); font-weight: 200; margin-top: 2px; }
-    .prog { list-style: none; margin: 30px 0 0; padding: 0; text-align: left; border-top: 1px solid var(--line); }
-    .prog li { display: grid; grid-template-columns: 78px 1fr; gap: 4px 16px; padding: 20px 2px; border-bottom: 1px solid var(--line); }
-    .prog time { font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 300; font-size: 34px; line-height: 1; color: var(--gold); grid-row: span 3; }
-    .prog h3 { margin: 0; font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-weight: 400; font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; }
-    .prog p { margin: 2px 0 0; color: var(--soft); font-size: 13px; line-height: 1.55; }
-    .map { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; border: 1px solid rgba(70,66,59,.45); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; font-weight: 400; transition: background .3s, color .3s; }
-    .map:hover, .map:focus-visible { background: var(--ink); color: var(--cream); }
+    .head .cap.xl { font-size: clamp(34px, 10vw, 52px); font-weight: 200; margin-top: 2px; }
+    /* Ծրագիր՝ օրերի տող + սիրտ, որից սկսվում է ոլորուն գիծը և «բերում» ծրագիրը (գիծը գծվում է scroll-ի հետ) */
+    .tl-head { margin: 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(34px, 10vw, 46px); line-height: 1.1; color: var(--gold); }
+    .days { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 16px 0 0; }
+    .days span { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(70,66,59,.55); font-family: var(--serif); font-size: 15px; color: var(--ink); }
+    .days span.far { width: 32px; height: 32px; font-size: 12px; border-color: rgba(70,66,59,.3); color: var(--soft); }
+    .days .day { position: relative; width: 64px; height: 60px; display: grid; place-items: center; }
+    .days .day svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .days .day path { fill: transparent; stroke: var(--rose); stroke-width: 1.2; transition: fill 1.2s var(--ease) .5s; }
+    .days .day b { position: relative; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--rose); margin-top: -6px; transition: color 1.2s var(--ease) .5s; }
+    .tl.in .day path { fill: var(--rose); }
+    .tl.in .day b { color: #fbf6ea; }
+    .tl.in .day svg { animation: beat 2.6s ease-in-out 1.8s infinite; transform-origin: 50% 60%; }
+    .tl-body { position: relative; margin-top: -6px; padding: 40px 0 70px; }
+    .tl-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .tl-line path { fill: none; stroke: var(--rose); stroke-width: 1.3; stroke-linecap: round; }
+    .tl-line .end { fill: var(--rose); stroke: none; opacity: 0; transition: opacity .6s; }
+    .tl-line.done .end { opacity: 1; }
+    .tl ol { list-style: none; margin: 0; padding: 0; position: relative; }
+    .tl li { width: 62%; padding: 0 2px; margin: 0 0 54px; text-align: left; }
+    .tl li:last-child { margin-bottom: 0; }
+    .tl li:nth-child(even) { margin-left: auto; text-align: right; }
+    .tl time { display: block; font-family: var(--script); font-size: 32px; line-height: 1; color: var(--gold); }
+    .tl h3 { margin: 2px 0 0; font-family: "ArmAllegro", var(--serif); font-weight: 400; font-size: 27px; line-height: 1.15; color: var(--ink); }
+    .tl p { margin: 6px 0 0; color: var(--soft); font-size: 13px; line-height: 1.5; }
+    .tl .map { display: inline-block; margin-top: 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--rose-dk); text-decoration: none; border-bottom: 1px solid rgba(142,77,66,.45); padding-bottom: 1px; }
 
     /* Երկու նկար */
     .duo { position: relative; height: 0; padding-bottom: 96%; margin: 10px 0 0; }
@@ -203,14 +209,19 @@
     .duo .ph::after { display: none; }
 
     /* ---------- Հաստատում ---------- */
-    .rsvp { text-align: left; margin-top: 28px; }
+    .rsvp { text-align: left; margin-top: 22px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .rsvp .field::placeholder { color: #8f887a; }
+    .guests { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+    .guests .lbl { margin: 0; }
+    .guests .field { width: 76px; margin: 0; text-align: center; }
     .rsvp label.lbl, .rsvp legend { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 400; margin: 0 0 8px; padding: 0; }
-    .rsvp fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
-    .field { width: 100%; border: 0; border-radius: 0; background: var(--field); padding: 13px 14px; font: inherit; font-size: 15px; color: var(--ink); margin: 0 0 22px; outline: 0; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .25s; -webkit-appearance: none; appearance: none; }
+    .rsvp fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+    .field { width: 100%; border: 0; border-radius: 0; background: var(--field); padding: 11px 14px; font: inherit; font-size: 15px; color: var(--ink); margin: 0 0 12px; outline: 0; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .25s; -webkit-appearance: none; appearance: none; }
     .field:focus { box-shadow: inset 0 0 0 1px rgba(70,66,59,.6); }
     .field.is-invalid { box-shadow: inset 0 0 0 1px #a0402f; }
-    textarea.field { resize: vertical; min-height: 92px; }
-    .opt { display: flex; align-items: center; gap: 12px; background: var(--field); padding: 12px 14px; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+    textarea.field { resize: vertical; min-height: 66px; }
+    .opt { display: flex; align-items: center; gap: 12px; background: var(--field); padding: 10px 12px; margin-bottom: 0; cursor: pointer; font-size: 14px; }
     .opt input { position: absolute; opacity: 0; pointer-events: none; }
     .opt i { flex: none; width: 15px; height: 15px; border: 1px solid rgba(70,66,59,.7); display: grid; place-items: center; background: var(--paper); }
     .opt i::after { content: ""; width: 7px; height: 7px; background: var(--ink); transform: scale(0); transition: transform .2s var(--ease); }
@@ -219,7 +230,7 @@
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-dark { display: block; width: 100%; border: 0; border-radius: 0; background: #1f1d1a; color: #f4eee0; padding: 15px; font-family: var(--serif); font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: opacity .3s; }
     .btn-dark:disabled { opacity: .6; cursor: default; }
-    .rsvp__error { color: #a0402f; font-size: 13px; min-height: 1em; margin: -10px 0 12px; }
+    .rsvp__error { color: #a0402f; font-size: 13px; min-height: 0; margin: 0 0 8px; }
     .rsvp__ok { text-align: center; margin: 18px 0 0; font-family: var(--serif); font-style: italic; }
     .field:disabled { opacity: .6; }
 
@@ -283,9 +294,6 @@
         <span><img src="s4.jpg" alt=""></span>
         <span><img src="s3.jpg" alt=""></span>
         <span><img src="s5.jpg" alt=""></span>
-        <span><img src="s6.jpg" alt=""></span>
-        <span><img src="s2.jpg" alt=""></span>
-        <span><img src="s4.jpg" alt=""></span>
       </div>
     </div>
   </div>
@@ -302,6 +310,7 @@
   <section class="sec invite" data-io>
     <p class="ad sm rv">Սիրով հրավիրում ենք Ձեզ</p>
     <p class="ad xl rv" style="--d:.12s">մեր հարսանիքին</p>
+    <p class="names rv" style="--d:.24s">Դավիթ <i aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21C9 17.6 1.5 13 1.5 7A5.3 5.3 0 0 1 12 4.3 5.3 5.3 0 0 1 22.5 7c0 6-7.5 10.6-10.5 14z"/></svg></i><span class="sr"> և </span> Մարիամ</p>
 
     <div class="collage" data-io>
       <figure class="print" style="margin:0">
@@ -369,12 +378,6 @@
     <div class="two rv">
       <p class="two__head">Երկու քաղաք,</p>
       <p class="two__big">մեկ սեր</p>
-      <div class="two__row">
-        <div><b>Դավիթ</b><small>Գյումրի</small></div>
-        <i aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21C9 17.6 1.5 13 1.5 7A5.3 5.3 0 0 1 12 4.3 5.3 5.3 0 0 1 22.5 7c0 6-7.5 10.6-10.5 14z"/></svg></i>
-        <div><b>Մարիամ</b><small>Սևան</small></div>
-      </div>
-      <p class="two__foot"><span></span>մեկ տուն · Երևան<span></span></p>
     </div>
   </section>
 
@@ -390,41 +393,48 @@
   </section>
 
   <!-- 4. Ծրագիր -->
-  <section class="sec head" data-io style="padding-top:20px">
-    <p class="cap sm rv">Մեր օրվա</p>
-    <p class="cap xl rv" style="--d:.12s">Ծրագիրը</p>
-    <ol class="prog">
-      <li class="rv">
-        <time>11:00</time>
-        <h3>Փեսայի տուն</h3>
-        <p>ք. Երևան, Կոմիտասի 30 (օրինակ)</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Komitas+Ave+30,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
-      </li>
-      <li class="rv">
-        <time>12:30</time>
-        <h3>Հարսի տուն</h3>
-        <p>ք. Երևան, Մաշտոցի 40 (օրինակ)</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mashtots+Ave+40,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
-      </li>
-      <li class="rv">
-        <time>15:00</time>
-        <h3>Պսակադրություն</h3>
-        <p>Սևանավանք, Սևանի թերակղզի</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sevanavank+Monastery" target="_blank" rel="noopener">Քարտեզ →</a>
-      </li>
-      <li class="rv">
-        <time>17:30</time>
-        <h3>ԶԱԳՍ-ի արարողություն</h3>
-        <p>«Հարսնաքար»-ի այգում՝ լճի ափին</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
-      </li>
-      <li class="rv">
-        <time>18:30</time>
-        <h3>Խնջույք</h3>
-        <p>«Հարսնաքար» հյուրանոցային համալիր, Ծամաքաբերդ, Սևան</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
-      </li>
-    </ol>
+  <section class="sec tl" id="tl" data-io style="padding-top:20px">
+    <h2 class="tl-head rv">Մեր օրվա ծրագիրը</h2>
+    <div class="days rv" style="--d:.15s" aria-label="Հունիսի 26, շաբաթ">
+      <span class="far">24</span><span>25</span>
+      <div class="day"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 57C24 49 3 37 3 19A14.5 14.5 0 0 1 32 11 14.5 14.5 0 0 1 61 19c0 18-21 30-29 38z"/></svg><b>26</b></div>
+      <span>27</span><span class="far">28</span>
+    </div>
+    <div class="tl-body" id="tl-body">
+      <svg class="tl-line" id="tl-line" aria-hidden="true"><path id="tl-path" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="end" id="tl-end"/></svg>
+      <ol>
+        <li class="rv">
+          <time>11:00</time>
+          <h3>Փեսայի տուն</h3>
+          <p>ք. Երևան, Կոմիտասի 30 (օրինակ)</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Komitas+Ave+30,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
+        </li>
+        <li class="rv">
+          <time>12:30</time>
+          <h3>Հարսի տուն</h3>
+          <p>ք. Երևան, Մաշտոցի 40 (օրինակ)</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mashtots+Ave+40,+Yerevan" target="_blank" rel="noopener">Քարտեզ →</a>
+        </li>
+        <li class="rv">
+          <time>15:00</time>
+          <h3>Պսակադրություն</h3>
+          <p>Սևանավանք, Սևանի թերակղզի</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sevanavank+Monastery" target="_blank" rel="noopener">Քարտեզ →</a>
+        </li>
+        <li class="rv">
+          <time>17:30</time>
+          <h3>Ամուսնության գրանցում</h3>
+          <p>«Հարսնաքար»-ի այգում՝ լճի ափին</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
+        </li>
+        <li class="rv">
+          <time>18:30</time>
+          <h3>Խնջույք</h3>
+          <p>«Հարսնաքար» համալիր, Սևան</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harsnaqar+Hotel+Complex+Sevan" target="_blank" rel="noopener">Քարտեզ →</a>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- 5. Երկու նկար -->
@@ -439,12 +449,14 @@
     <p class="cap xl rv" style="--d:.12s">Ձեր ներկայությունը</p>
     <p class="small rv" style="--d:.24s; margin-top:12px">մինչև մայիսի 26-ը</p>
     <form class="rsvp rv" id="rsvp-form" novalidate style="--d:.3s">
-      <label class="lbl" for="rsvp-name">Անուն, ազգանուն*</label>
-      <input class="field" type="text" name="name" id="rsvp-name" autocomplete="name" required>
+      <label class="sr" for="rsvp-name">Անուն, ազգանուն</label>
+      <input class="field" type="text" name="name" id="rsvp-name" autocomplete="name" placeholder="Անուն, ազգանուն*" required>
       <fieldset>
         <legend>Կկարողանա՞ք մասնակցել*</legend>
-        <label class="opt"><input type="radio" name="attending" value="yes" checked><i></i>Այո, սիրով կգամ</label>
-        <label class="opt"><input type="radio" name="attending" value="no"><i></i>Ցավոք, չեմ կարող</label>
+        <div class="row2">
+          <label class="opt"><input type="radio" name="attending" value="yes" checked><i></i>Այո, կգամ</label>
+          <label class="opt"><input type="radio" name="attending" value="no"><i></i>Չեմ կարող</label>
+        </div>
       </fieldset>
       <fieldset>
         <legend>Ո՞ր կողմից եք</legend>
@@ -453,10 +465,10 @@
           <label class="opt"><input type="radio" name="side" value="bride"><i></i>Հարսի</label>
         </div>
       </fieldset>
-      <label class="lbl" for="rsvp-guests">Քանի՞ հոգով կգաք</label>
-      <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" value="1">
-      <label class="lbl" for="rsvp-msg">Ձեր մաղթանքը</label>
-      <textarea class="field" name="message" id="rsvp-msg" rows="3"></textarea>
+      <div class="guests"><label class="lbl" for="rsvp-guests">Քանի՞ հոգով կգաք</label>
+      <input class="field" type="number" name="guests" id="rsvp-guests" min="1" max="10" inputmode="numeric" value="1"></div>
+      <label class="sr" for="rsvp-msg">Ձեր մաղթանքը</label>
+      <textarea class="field" name="message" id="rsvp-msg" rows="2" placeholder="Ձեր մաղթանքը"></textarea>
       <input type="hidden" name="lang" value="hy">
       <p class="rsvp__error" id="rsvp-error" role="alert"></p>
       <button class="btn-dark" type="submit" id="rsvp-submit">Ուղարկել</button>
@@ -521,13 +533,65 @@
 
   // ---------- Նուրբ հայտնվելու անիմացիաներ (սկսվում են բացելուց հետո) ----------
   function startReveal() {
-    var els = document.querySelectorAll("[data-io], .prog li, #map-wrap");
+    var els = document.querySelectorAll("[data-io], .tl li, #map-wrap");
     if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
   }
+
+  // ---------- Ծրագրի ոլորուն գիծը (սրտից սկսվում է և գծվում scroll-ի հետ) ----------
+  (function () {
+    var body = document.getElementById("tl-body"), svg = document.getElementById("tl-line"),
+        path = document.getElementById("tl-path"), end = document.getElementById("tl-end");
+    if (!body) return;
+    // Catmull-Rom → հարթ bezier կետերի միջով
+    function smooth(pts) {
+      var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+             (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+      }
+      return d;
+    }
+    function build() {
+      var W = body.clientWidth, H = body.clientHeight, top = body.getBoundingClientRect().top;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var lis = body.querySelectorAll("li"), pts = [[W / 2, -14]];
+      lis.forEach(function (li, i) {
+        var r = li.getBoundingClientRect(), y0 = r.top - top, y1 = r.bottom - top, left = i % 2 === 0;
+        var x = left ? W * .84 : W * .16;
+        pts.push([x, y0 + 6], [x + (left ? 6 : -6), y1 - 10]);
+        var nx = lis[i + 1];
+        if (nx) {
+          var yn = nx.getBoundingClientRect().top - top, ym = (y1 + yn) / 2;
+          if (i === 1) { // փոքր օղակ, ինչպես նմուշում
+            var cx = W * .56, cy = ym + 2, R = Math.min(34, (yn - y1) * .55);
+            pts.push([cx + R * 1.3, cy - R * .6], [cx + R * 1.5, cy + R * .5], [cx + R * .4, cy + R * .9], [cx - R * .4, cy], [cx - R * 1.6, cy - R * .2]);
+          } else pts.push([W / 2, ym]);
+        }
+      });
+      var last = pts[pts.length - 1];
+      pts.push([W / 2, H - 16]);
+      path.setAttribute("d", smooth(pts));
+      var ex = W / 2, ey = H - 4;
+      end.setAttribute("d", "M" + ex + " " + ey + "c-2.7-3.9-9.3-7.8-9.3-12.9a5.1 5.1 0 0 1 9.3-2.85a5.1 5.1 0 0 1 9.3 2.85c0 5.1-6.6 9-9.3 12.9z");
+      draw();
+    }
+    function draw() {
+      var r = body.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh * .78 - r.top) / r.height));
+      path.style.strokeDashoffset = 1 - p;
+      svg.classList.toggle("done", p > .985);
+    }
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", build);
+    window.addEventListener("load", build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    build();
+  })();
 
   // ---------- Հաստատում (RSVP) ----------
   (function () {
