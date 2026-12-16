@@ -86,16 +86,17 @@
     .strip { display: flex; flex-direction: column; gap: 3px; padding: 4% 4% 8%; background: #fbfaf5 var(--grain); box-shadow: 0 5px 9px -3px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.18); }
     .strip span { display: block; width: 100%; aspect-ratio: 1 / .9; overflow: hidden; background: #d9d6cf; flex: none; }
     .strip img { width: 100%; height: 100%; object-fit: cover; }
-    /* Ժապավենը դուրս է գալիս շրջանակի վերևի ճեղքից՝ ինչպես Instax-ից, հետո նկարները «երևան են գալիս» */
-    .box .strip { position: absolute; left: 23%; width: 54%; bottom: 6%; z-index: 2; transform: translateY(-135%); }
-    body.ready .box .strip { animation: eject 2.8s cubic-bezier(.3,.6,.35,1) .7s both; }
-    .box .strip img { filter: brightness(1.9) contrast(.3) sepia(.15); }
-    body.ready .box .strip img { animation: develop 2.6s ease-out both; animation-delay: calc(2.2s + var(--i, 0) * .25s); }
-    .box .strip span:nth-child(2) img { --i: 1; }
-    .box .strip span:nth-child(3) img { --i: 2; }
-    .box .strip span:nth-child(4) img { --i: 3; }
-    @keyframes eject { 0% { transform: translateY(-135%); } 10% { transform: translateY(-118%); } 17% { transform: translateY(-114%); } 100% { transform: translateY(0); } }
-    @keyframes develop { from { filter: brightness(1.9) contrast(.3) sepia(.15); } to { filter: none; } }
+    /* Ժապավենը դուրս է գալիս շրջանակի վերևի ճեղքից՝ սահուն, հավասար շարժումով (ինչպես բնօրինակ վիդեոյում), և կրկնվում է */
+    .box .strip { position: absolute; left: 23%; width: 54%; top: 7%; z-index: 2; transform: translateY(-104%); }
+    body.ready .box .strip { animation: eject 8s cubic-bezier(.4,.05,.55,.95) .6s infinite; }
+    @keyframes eject {
+      0% { transform: translateY(-104%); opacity: 1; }
+      42% { transform: translateY(0); opacity: 1; }
+      90% { transform: translateY(0); opacity: 1; }
+      96% { transform: translateY(0); opacity: 0; }
+      97% { transform: translateY(-104%); opacity: 0; }
+      100% { transform: translateY(-104%); opacity: 1; }
+    }
 
     .btn-line {
       display: inline-flex; align-items: center; gap: 10px; justify-content: center;
@@ -161,11 +162,9 @@
     .map-wrap.in .hrt { opacity: 1; transform: none; }
     .map-wrap.in .reveal { stroke-dashoffset: 0; }
     .two { margin: 4px auto 0; max-width: 400px; }
-    .two__head { margin: 0; display: flex; justify-content: center; align-items: baseline; gap: 14px; }
-    .two__head .sp { font-family: var(--serif); font-weight: 300; font-stretch: 62.5%; font-variation-settings: "wdth" 62.5; font-size: clamp(34px, 10vw, 46px); line-height: 1; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; color: var(--ink); }
-    .two__head em { font-style: normal; font-family: "ArmAllegro", var(--serif); font-size: clamp(40px, 12vw, 56px); line-height: .8; color: var(--gold); transform: rotate(-6deg) translateY(6px); display: inline-block; }
-    .two__sub { margin: 10px 0 0; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; color: var(--ink); }
-    .two__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 26px 0 0; }
+    .two__head { margin: 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(30px, 9vw, 42px); line-height: 1.1; color: var(--ink); }
+    .two__big { margin: -.05em 0 0; font-family: "ArmAllegro", var(--serif); font-size: clamp(54px, 16vw, 78px); line-height: 1; color: var(--gold); transform: rotate(-4deg); }
+    .two__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 36px 0 0; }
     .two__row div { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .two__row b { font-family: "ArmAllegro", var(--serif); font-weight: 400; font-size: clamp(28px, 8.4vw, 38px); line-height: 1; color: var(--ink); }
     .two__row small { font-size: 10px; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
@@ -264,7 +263,7 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .rv, .collage .print, .collage .card, .collage > .strip, .duo .print, .cover > * { opacity: 1 !important; filter: none !important; }
       .amap .land, .amap .lake, .amap .lbl, .amap .yvn, .amap .hrt { opacity: 1 !important; transform: none !important; } .amap .reveal { stroke-dashoffset: 0 !important; }
-      .box .strip { transform: none !important; } .box .strip img { filter: none !important; }
+      .box .strip { transform: none !important; }
     }
   </style>
 </head>
@@ -364,8 +363,8 @@
       </svg>
     </div>
     <div class="two rv">
-      <p class="two__head"><span class="sp">Երկու</span><em>սիրտ</em></p>
-      <p class="two__sub">տարբեր քաղաքներից</p>
+      <p class="two__head">Երկու քաղաք,</p>
+      <p class="two__big">մեկ սեր</p>
       <div class="two__row">
         <div><b>Դավիթ</b><small>Գյումրի</small></div>
         <i aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21C9 17.6 1.5 13 1.5 7A5.3 5.3 0 0 1 12 4.3 5.3 5.3 0 0 1 22.5 7c0 6-7.5 10.6-10.5 14z"/></svg></i>
