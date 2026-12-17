@@ -8,7 +8,7 @@
   <meta name="description" content="Սիրով հրավիրում եմ Ձեզ իմ 50-ամյակին՝ 2027 թ. սեպտեմբերի 18-ին">
   <meta property="og:title" content="Արմեն Հակոբյան · 50 — 18.09.2027">
   <meta property="og:description" content="Կես դար։ Սիրով հրավիրում եմ Ձեզ իմ հոբելյանին">
-  <meta property="og:image" content="https://onceinvite.github.io/templates/birthday/b03/hero.jpg">
+  <meta property="og:image" content="https://onceinvite.github.io/templates/birthday/b03/l6.jpg">
   <meta name="theme-color" content="#151412">
   <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Noto+Sans+Armenian:wght@300;400;500&family=Noto+Serif+Armenian:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" href="fonts/armallegro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="hero.jpg" as="image">
+  <link rel="preload" href="l1.jpg" as="image">
+  <link rel="preload" href="l2.jpg" as="image">
   <style>
     /* ArmAllegro — ձեռագիր տառատեսակ (fonter.am) */
     @font-face { font-family: "ArmAllegro"; src: url("fonts/armallegro.woff2") format("woff2"); font-display: swap; }
@@ -31,7 +32,6 @@
       --paper: #f3ece0;
       --muted: #a39886;
       --line: rgba(201, 169, 120, .28);
-      --photo: url("hero.jpg");
       --num: "Bodoni Moda", "Didot", Georgia, serif;
       --script: "ArmAllegro", "Noto Serif Armenian", serif;
       --serif: "Noto Serif Armenian", Georgia, serif;
@@ -57,7 +57,7 @@
 
     /* ---------- Շապիկ ---------- */
     .cover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; background: var(--ink); overflow: hidden; transition: opacity 1.1s ease .7s, visibility 0s linear 1.8s; }
-    .cover::before { content: ""; position: absolute; inset: -4%; background: var(--photo) 58% 30% / cover; opacity: .14; filter: blur(2px); }
+    .cover::before { content: ""; position: absolute; inset: -4%; background: url("l6.jpg") 50% 30% / cover; opacity: .12; filter: blur(2px); }
     .cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 20%, var(--ink) 78%); }
     .cover.is-open { opacity: 0; visibility: hidden; }
     .cover__in { position: relative; z-index: 2; padding: 24px; }
@@ -77,27 +77,27 @@
     .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(54px + env(safe-area-inset-top)) 0 60px; overflow: hidden; }
     .hero__eyebrow { color: var(--gold); margin: 0 0 6px; }
     .stage { position: relative; width: min(100%, 640px, 82svh); aspect-ratio: 1 / .9; margin: 0 auto; isolation: isolate; }
-    /* նկարը ամբողջ բլոկում՝ մգեցված, եզրերը մարում են ֆոնի մեջ */
-    .stage__photo, .stage__num { background-image: var(--photo); background-size: auto 150%; background-position: 57% 4%; animation: pan 34s ease-in-out infinite alternate; }
-    .stage__photo { position: absolute; inset: 0; z-index: 0;
-      -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
-              mask-image: radial-gradient(closest-side, #000 52%, transparent 100%); }
-    .stage__photo::after { content: ""; position: absolute; inset: 0; background: rgba(21,20,18,.8); }
-    /* «50»՝ նույն նկարը տառերի ներսում, պայծառ */
+    /* ոսկեգույն լույս «50»-ի հետևում */
+    .stage::before { content: ""; position: absolute; inset: 6%; z-index: 0; background: radial-gradient(closest-side, rgba(201,169,120,.16), transparent 75%); }
+    /* «50»՝ ներսում կյանքի լուսանկարները հերթով փոխվում են */
     .stage__num, .stage__shine { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; margin: 0;
-      font-family: var(--num); font-weight: 800; font-variation-settings: "opsz" 96; font-size: min(74vw, 474px, 61svh); line-height: 1; letter-spacing: -.045em; padding-right: .04em;
+      font-family: var(--num); font-weight: 900; font-variation-settings: "opsz" 96; font-size: min(74vw, 474px, 61svh); line-height: 1; letter-spacing: -.045em; padding-right: .04em;
       color: transparent; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; user-select: none; }
-    .stage__num { -webkit-text-stroke: 1px rgba(231,211,173,.45); opacity: 0; transition: opacity 2.4s ease .5s; }
-    body.opened .stage__num { opacity: 1; }
-    .stage__shine { background-image: linear-gradient(105deg, transparent 42%, rgba(255,244,222,.55) 50%, transparent 58%); background-size: 260% 100%; background-position: 130% 0; animation: shine 7s ease-in-out 3.4s infinite; pointer-events: none; }
-    @keyframes pan { from { background-position: 54% 2%; } to { background-position: 62% 8%; } }
+    .stage__num { background-image: var(--img); background-size: cover; background-position: var(--pos, 50% 40%); -webkit-text-stroke: 1px rgba(231,211,173,.5);
+      opacity: 0; transform: scale(1.04); transition: opacity .35s ease, transform 1.6s ease-out; }
+    .stage__num.on { opacity: 1; transform: none; }
+    .stage__num.base { opacity: .14; transform: none; background-image: none; background-color: var(--gold); }
+    .stage__shine { background-image: linear-gradient(105deg, transparent 42%, rgba(255,244,222,.5) 50%, transparent 58%); background-size: 260% 100%; background-position: 130% 0; animation: shine 7s ease-in-out 3.4s infinite; pointer-events: none; }
     @keyframes shine { 0% { background-position: 130% 0; } 35%, 100% { background-position: -30% 0; } }
+    /* տարին և կյանքի փուլը՝ նկարի հետ միասին */
+    .stage__cap { position: absolute; z-index: 2; right: 6%; bottom: 11%; margin: 0; text-align: right; line-height: 1.2; }
+    .stage__cap b { display: block; font-family: var(--num); font-weight: 400; font-style: italic; font-size: 1.15rem; color: var(--gold-l); letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
+    .stage__cap span { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
     /* ուղղահայաց ձեռագիր «հիսուն»՝ ինչպես ձեր օրինակում */
     .stage__word { position: absolute; z-index: 2; left: 14%; top: 50%; margin: 0; font-family: var(--script); font-size: min(19vw, 122px, 15.6svh); line-height: 1; color: var(--gold-l); white-space: nowrap;
       transform: translate(-50%, -50%) rotate(-90deg); text-shadow: 0 2px 18px rgba(0,0,0,.45);
       clip-path: inset(-20% 100% -20% 0); transition: clip-path 2.6s cubic-bezier(.5,0,.2,1) 1.6s; }
     body.opened .stage__word { clip-path: inset(-20% -5% -20% 0); }
-    .stage__years { position: absolute; z-index: 2; right: 6%; bottom: 13%; margin: 0; font-family: var(--num); font-style: italic; font-size: .95rem; color: var(--gold); letter-spacing: .08em; }
     .hero__jub { color: var(--gold-l); margin: 4px 0 22px; letter-spacing: .6em; font-size: .78rem; }
     .hero__name { font-size: clamp(2.5rem, 10.6vw, 4.4rem); line-height: 1.35; color: var(--cream); margin: 0 0 14px; }
     .hero__date { font-family: var(--serif); color: var(--gold-l); margin: 0; font-size: 1rem; letter-spacing: .08em; }
@@ -137,16 +137,7 @@
     .tl li.last time { font-size: 1.8rem; line-height: 1; color: var(--gold-l); }
     .tl li.last h3 { color: var(--gold-l); }
 
-    /* ---------- 5. Կենացներ (արժեքներ) ---------- */
-    .toasts { background: linear-gradient(180deg, var(--ink-2), var(--ink-3)); }
-    .toast-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 40px auto 0; max-width: 620px; background: var(--line); border: 1px solid var(--line); }
-    .toast { background: var(--ink-2); padding: 30px 18px 28px; }
-    .toast__glass { width: 26px; height: 40px; margin: 0 auto 14px; stroke: var(--gold); fill: none; stroke-width: 1.1; }
-    .toast__glass .wine { fill: var(--gold-d); stroke: none; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1.4s cubic-bezier(.3,.7,.2,1) var(--d, .2s); }
-    .toast.in .toast__glass .wine { transform: scaleY(1); }
-    .toast__n { font-family: var(--num); font-style: italic; color: var(--gold-d); margin: 0; font-size: .9rem; }
-    .toast h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.05rem, 4.4vw, 1.3rem); margin: 4px 0 8px; color: var(--gold-l); }
-    .toast p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    /* ---------- Միտք ---------- */
     .quote { margin: 54px auto 0; max-width: 520px; }
     .quote p { font-size: clamp(1.9rem, 7.6vw, 2.6rem); color: var(--cream); margin: 0; }
     .quote small { display: block; margin-top: 22px; color: var(--gold); }
@@ -210,7 +201,6 @@
 
     @media (min-width: 760px) {
       section { padding: 130px 0; }
-      .toast-list { grid-template-columns: repeat(4, 1fr); max-width: 900px; }
       .stage__word { left: 16%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -235,11 +225,17 @@
   <section class="hero">
     <p class="hero__eyebrow caps">Սիրով հրավիրում եմ Ձեզ</p>
     <div class="stage" aria-label="50">
-      <div class="stage__photo" aria-hidden="true"></div>
-      <p class="stage__num" aria-hidden="true">50</p>
+      <!-- Կյանքի նկարները (l1…l6.jpg)։ Փոխելու համար փոխարինեք ֆայլերը, իսկ --pos-ով ուղղեք, թե նկարի որ մասը երևա -->
+      <p class="stage__num base" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="1977" data-label="Ծնունդ" style="--img:url(l1.jpg); --pos:62% 40%" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="1987" data-label="Մանկություն" style="--img:url(l2.jpg); --pos:50% 35%" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="1997" data-label="Երիտասարդություն" style="--img:url(l3.jpg); --pos:50% 45%" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="2007" data-label="Հարսանիք" style="--img:url(l4.jpg); --pos:45% 70%" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="2017" data-label="Ընտանիք" style="--img:url(l5.jpg); --pos:40% 50%" aria-hidden="true">50</p>
+      <p class="stage__num" data-year="2027" data-label="Այսօր" style="--img:url(l6.jpg); --pos:55% 35%" aria-hidden="true">50</p>
       <p class="stage__shine" aria-hidden="true">50</p>
       <p class="stage__word" aria-hidden="true">հիսուն</p>
-      <p class="stage__years" aria-hidden="true">1977 — 2027</p>
+      <p class="stage__cap" aria-hidden="true"><b id="cap-year">1977</b><span id="cap-label">Ծնունդ</span></p>
     </div>
     <p class="hero__jub caps">Հոբելյան</p>
     <h1 class="hero__name script">Արմեն Հակոբյան</h1>
@@ -287,33 +283,6 @@
         <li><time>2017</time><div><h3>Իմաստություն</h3><p>Հասկանալ, որ ամենամեծ հարստությունը կողքիդ մարդիկ են։</p></div></li>
         <li class="last"><time>50</time><div><h3>Այսօր</h3><p>Կես դար։ Եվ ամենալավը դեռ առջևում է։</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- 5. Կենացներ (կյանքի արժեքները) -->
-  <section class="toasts">
-    <div class="wrap" style="width:min(100% - 32px, 900px)">
-      <div class="rule rv"></div>
-      <p class="label caps rv">Այն, ինչ կարևոր է</p>
-      <h2 class="h2 rv">Չորս կենաց, որ <em>կհնչեն այս երեկո</em></h2>
-      <div class="toast-list">
-        <div class="toast rv" style="--d:0s">
-          <svg class="toast__glass" viewBox="0 0 26 40" aria-hidden="true"><path class="wine" d="M4.6 9h16.8c-.4 5.2-3.6 8.6-8.4 8.6S5 14.2 4.6 9z"/><path d="M3.5 1.5h19c.3 9.6-3.6 16.6-9.5 16.6S3.2 11.1 3.5 1.5zM13 18.1v19M7 38.5h12"/></svg>
-          <p class="toast__n">I</p><h3>Ընտանիք</h3><p>Ամեն ինչ սկսվում է տնից և վերադառնում տուն։</p>
-        </div>
-        <div class="toast rv" style="--d:.12s">
-          <svg class="toast__glass" viewBox="0 0 26 40" aria-hidden="true"><path class="wine" d="M4.6 9h16.8c-.4 5.2-3.6 8.6-8.4 8.6S5 14.2 4.6 9z"/><path d="M3.5 1.5h19c.3 9.6-3.6 16.6-9.5 16.6S3.2 11.1 3.5 1.5zM13 18.1v19M7 38.5h12"/></svg>
-          <p class="toast__n">II</p><h3>Ընկերություն</h3><p>Իսկական ընկերը տարիներով է ստուգվում։</p>
-        </div>
-        <div class="toast rv" style="--d:.24s">
-          <svg class="toast__glass" viewBox="0 0 26 40" aria-hidden="true"><path class="wine" d="M4.6 9h16.8c-.4 5.2-3.6 8.6-8.4 8.6S5 14.2 4.6 9z"/><path d="M3.5 1.5h19c.3 9.6-3.6 16.6-9.5 16.6S3.2 11.1 3.5 1.5zM13 18.1v19M7 38.5h12"/></svg>
-          <p class="toast__n">III</p><h3>Խոսքի տեր լինել</h3><p>Անունը կառուցվում է տարիներով, պահվում՝ ամեն օր։</p>
-        </div>
-        <div class="toast rv" style="--d:.36s">
-          <svg class="toast__glass" viewBox="0 0 26 40" aria-hidden="true"><path class="wine" d="M4.6 9h16.8c-.4 5.2-3.6 8.6-8.4 8.6S5 14.2 4.6 9z"/><path d="M3.5 1.5h19c.3 9.6-3.6 16.6-9.5 16.6S3.2 11.1 3.5 1.5zM13 18.1v19M7 38.5h12"/></svg>
-          <p class="toast__n">IV</p><h3>Հայրենիք</h3><p>Արմատներ, որոնք պահում են ամենաուժեղ քամիների ժամանակ։</p>
-        </div>
-      </div>
       <div class="quote rv">
         <p class="script">Տարիները չեն ծերացնում, եթե սիրտը երիտասարդ է</p>
         <small class="caps">Կյանքի կանոն</small>
@@ -386,8 +355,8 @@
   </footer>
 </main>
 
-<!-- Երաժշտություն (music.mp3)։ Երգը փոխելու համար փոխարինեք music.mp3 ֆայլը -->
-<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+<!-- Երաժշտություն (music.mp3՝ REINCARNATION «Կանչեն օրեր», կրկներգից մի քիչ առաջ)։ Երգը փոխելու համար փոխարինեք music.mp3 ֆայլը -->
+<audio id="bg-music" src="music.mp3?v=2" loop preload="auto"></audio>
 <button class="music-btn" id="music-btn" type="button" aria-label="Միացնել երաժշտությունը">
   <svg class="music-btn__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   <svg class="music-btn__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
@@ -411,6 +380,20 @@
       audio.play().catch(function () {});
       setTimeout(function () { cover.style.display = "none"; }, 1900);
     });
+  })();
+
+  // ---------- «50»-ի ներսում կյանքի նկարները հերթով փոխվում են ----------
+  (function () {
+    var layers = document.querySelectorAll(".stage__num:not(.base)"), year = document.getElementById("cap-year"), label = document.getElementById("cap-label"), i = -1, timer;
+    function show(n) {
+      if (i >= 0) layers[i].classList.remove("on");
+      i = n % layers.length; layers[i].classList.add("on");
+      year.textContent = layers[i].getAttribute("data-year"); label.textContent = layers[i].getAttribute("data-label");
+    }
+    show(0);
+    // բացելուց հետո՝ արագ (ինչպես վիդեոյում), վերջին նկարի վրա՝ մի փոքր ավելի երկար
+    function next() { show(i + 1); timer = setTimeout(next, i === layers.length - 1 ? 3200 : 1100); }
+    document.getElementById("open-btn").addEventListener("click", function () { if (!reduce) timer = setTimeout(next, 1600); });
   })();
 
   // ---------- Երաժշտության կոճակ ----------
