@@ -8,7 +8,7 @@
   <meta name="description" content="Սիրով հրավիրում եմ Ձեզ իմ 50-ամյակին՝ 2027 թ. սեպտեմբերի 18-ին">
   <meta property="og:title" content="Արմեն Հակոբյան · 50 — 18.09.2027">
   <meta property="og:description" content="Կես դար։ Սիրով հրավիրում եմ Ձեզ իմ հոբելյանին">
-  <meta property="og:image" content="https://onceinvite.github.io/templates/birthday/b03/l6.jpg?v=2">
+  <meta property="og:image" content="https://onceinvite.github.io/templates/birthday/b03/l1.jpg">
   <meta name="theme-color" content="#151412">
   <link rel="icon" href="../../../assets/img/favicon-o.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/img/favicon-o.png">
@@ -85,6 +85,8 @@
     .stage__num { background-image: var(--img); background-size: cover; background-position: var(--pos, 50% 40%); -webkit-text-stroke: 1px rgba(231,211,173,.5);
       opacity: 0; transform: scale(1.04); transition: opacity .35s ease, transform 1.6s ease-out; }
     .stage__num.on { opacity: 1; transform: none; }
+    /* վերջում «50»-ը դառնում է մաքուր ոսկի՝ առանց նկարի */
+    .stage__num.gold { background-image: linear-gradient(160deg, #f1e2c4 0%, #c9a978 45%, #8f7148 100%); background-size: 100% 100%; }
     .stage__num.base { opacity: .14; transform: none; background-image: none; background-color: var(--gold); }
     .stage__shine { background-image: linear-gradient(105deg, transparent 42%, rgba(255,244,222,.5) 50%, transparent 58%); background-size: 260% 100%; background-position: 130% 0; animation: shine 7s ease-in-out 3.4s infinite; pointer-events: none; }
     @keyframes shine { 0% { background-position: 130% 0; } 35%, 100% { background-position: -30% 0; } }
@@ -224,14 +226,14 @@
   <section class="hero">
     <p class="hero__eyebrow caps">Սիրով հրավիրում եմ Ձեզ</p>
     <div class="stage" aria-label="50">
-      <!-- Կյանքի նկարները (l1…l6.jpg)։ Փոխելու համար փոխարինեք ֆայլերը, իսկ --pos-ով ուղղեք, թե նկարի որ մասը երևա -->
+      <!-- Կյանքի նկարները (l1…l5.jpg, վերջինը՝ ոսկե «50»)։ Փոխելու համար փոխարինեք ֆայլերը, իսկ --pos-ով ուղղեք, թե նկարի որ մասը երևա -->
       <p class="stage__num base" aria-hidden="true">50</p>
       <p class="stage__num" data-year="1977" data-label="Ծնունդ" style="--img:url(l1.jpg); --pos:62% 40%" aria-hidden="true">50</p>
       <p class="stage__num" data-year="1987" data-label="Մանկություն" style="--img:url(l2.jpg); --pos:50% 35%" aria-hidden="true">50</p>
       <p class="stage__num" data-year="1997" data-label="Երիտասարդություն" style="--img:url(l3.jpg); --pos:50% 45%" aria-hidden="true">50</p>
       <p class="stage__num" data-year="2007" data-label="Հարսանիք" style="--img:url(l4.jpg); --pos:45% 70%" aria-hidden="true">50</p>
       <p class="stage__num" data-year="2017" data-label="Ընտանիք" style="--img:url(l5.jpg?v=2); --pos:50% 50%" aria-hidden="true">50</p>
-      <p class="stage__num" data-year="2027" data-label="Այսօր" style="--img:url(l6.jpg?v=2); --pos:50% 45%" aria-hidden="true">50</p>
+      <p class="stage__num gold" data-year="2027" data-label="Այսօր" aria-hidden="true">50</p>
       <p class="stage__shine" aria-hidden="true">50</p>
       <p class="stage__word" aria-hidden="true">հիսուն</p>
       <p class="stage__cap" aria-hidden="true"><b id="cap-year">1977</b><span id="cap-label">Ծնունդ</span></p>
@@ -275,12 +277,12 @@
       <p class="label caps rv">Տասնամյակներ</p>
       <h2 class="h2 rv">Հինգ տասնամյակ՝ <em>մեկ ճանապարհ</em></h2>
       <ol class="tl" id="tl">
-        <li><time>1977</time><div><h3>Սկիզբը</h3><p>Ծնվեց տղա, որի առաջին դասը տունն էր ու ընտանիքը։</p></div></li>
-        <li><time>1987</time><div><h3>Բակի տարիներ</h3><p>Ընկերներ, որոնց հետ ճանապարհը մինչ օրս նույնն է։</p></div></li>
-        <li><time>1997</time><div><h3>Ընտրություն</h3><p>Առաջին գործը, առաջին պատասխանատվությունը, առաջին մեծ երազանքները։</p></div></li>
-        <li><time>2007</time><div><h3>Տուն</h3><p>Ընտանիք, երեխաներ և սեղան, որի շուրջ միշտ տեղ կա բոլորի համար։</p></div></li>
-        <li><time>2017</time><div><h3>Իմաստություն</h3><p>Հասկանալ, որ ամենամեծ հարստությունը կողքիդ մարդիկ են։</p></div></li>
-        <li class="last"><time>50</time><div><h3>Այսօր</h3><p>Կես դար։ Եվ ամենալավը դեռ առջևում է։</p></div></li>
+        <li><time>1977</time><div><h3>Սկիզբ</h3><p>Առաջին քայլերը՝ ծնողների ձեռքը բռնած։</p></div></li>
+        <li><time>1987</time><div><h3>Մանկություն</h3><p>Բակ, գնդակ և ընկերներ՝ ամբողջ կյանքի համար։</p></div></li>
+        <li><time>1997</time><div><h3>Երիտասարդություն</h3><p>Առաջին գործը և մեծ երազանքները։</p></div></li>
+        <li><time>2007</time><div><h3>Ընտանիք</h3><p>Սեր, տուն և երեխաների ծիծաղ։</p></div></li>
+        <li><time>2017</time><div><h3>Իմաստություն</h3><p>Ամենամեծ հարստությունը մարդիկ են։</p></div></li>
+        <li class="last"><time>50</time><div><h3>Այսօր</h3><p>Ամենալավը դեռ առջևում է։</p></div></li>
       </ol>
       <div class="quote rv">
         <p class="script">Տարիները չեն ծերացնում, եթե սիրտը երիտասարդ է</p>
