@@ -7,8 +7,11 @@
   <!-- ՓՈՐՁՆԱԿԱՆ ԴԻԶԱՅՆ․ Google-ում չի երևում -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
+  <!-- Կայքի նշանը (favicon) և հավելվածի նշանը հեռախոսում -->
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-o.png" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/img/favicon-o.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@62.5..100,300..500&display=swap" rel="stylesheet">
@@ -40,7 +43,7 @@
     .header__inner { height: var(--header-h); max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: center; gap: 40px; }
     /* Ձեռագիր լոգո (նկար) */
     .logo { display: block; line-height: 0; }
-    .logo img { height: 54px; width: auto; }
+    .logo img { height: 34px; width: auto; }
     .nav { display: flex; gap: 26px; font-size: .82rem; }
     .nav a { position: relative; padding: 6px 0; }
     .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s; }
@@ -132,13 +135,13 @@
     .card__btn:hover, .card__btn:focus-visible { background: var(--black); color: var(--white); }
     .footer { border-top: 1px solid #eceae6; padding: 36px 20px 44px; text-align: center; color: var(--grey); font-size: .85rem; }
     .footer .logo { display: inline-block; margin-bottom: 10px; }
-    .footer .logo img { height: 46px; }
+    .footer .logo img { height: 30px; }
 
     /* ---------- Հեռախոս ---------- */
     @media (max-width: 860px) {
       :root { --header-h: 62px; }
       .header__inner { justify-content: space-between; padding: 0 16px; gap: 0; }
-      .logo img { height: 42px; }
+      .logo img { height: 27px; }
       .menu-btn { display: block; order: -1; }
       .header__inner::after { content: ""; width: 40px; } /* որ լոգոն կենտրոնում մնա */
       .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid #eceae6; display: none; }
@@ -168,7 +171,7 @@
   <header class="header">
     <div class="header__inner">
       <button class="menu-btn" aria-label="Մենյու" aria-expanded="false"><span></span><span></span><span></span></button>
-      <a href="#" class="logo" aria-label="Once — գլխավոր էջ"><img src="../assets/img/once-script-black.png" alt="Once" width="753" height="482"></a>
+      <a href="#" class="logo" aria-label="Once — գլխավոր էջ"><img src="../assets/img/once-logo-blue.svg" alt="once." width="1124" height="281"></a>
       <nav class="nav caps" aria-label="Բաժիններ">
         <a href="#wedding">Հարսանիք</a>
         <a href="#">Մկրտություն</a>
@@ -382,7 +385,7 @@
   </section>
 
   <footer class="footer">
-    <a href="#" class="logo"><img src="../assets/img/once-script-black.png" alt="Once" width="753" height="482"></a>
+    <a href="#" class="logo"><img src="../assets/img/once-logo-blue.svg" alt="once." width="1124" height="281"></a>
     <p>Պահեր, որ լինում են մեկ անգամ · © 2026</p>
   </footer>
 
