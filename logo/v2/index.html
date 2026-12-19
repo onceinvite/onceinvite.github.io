@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Once — լոգո, տարբերակ 2</title>
+  <!-- ՓՈՐՁՆԱԿԱՆ ԷՋ․ Google-ում չի երևում -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/img/favicon-o.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@62.5..100,300..500&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       Once — քո «once.» լոգոն + «1»-ը o-ի ներսում
+       Գույները փոխվում են վերևի կոճակներով (CSS փոփոխականներ)։
+       ========================================================= */
+    :root {
+      --ink: #2b2420;      /* տառերի գույնը */
+      --dot: #b3263e;      /* կետի գույնը (շեշտ) */
+      --bg: #f4efe8;       /* ֆոն */
+      --grey: #6d6a66;
+      --line: #e5dfd6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: "Noto Serif Armenian", Georgia, serif; color: #111; background: #fff; line-height: 1.6; }
+    .caps { font-family: "Noto Sans Armenian", sans-serif; font-stretch: 75%; text-transform: uppercase; letter-spacing: .14em; }
+    svg { display: block; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+    .ink { fill: var(--ink); }
+    .dot { fill: var(--dot); }
+
+    .intro { padding-top: 50px; padding-bottom: 26px; text-align: center; }
+    .intro h1 { font-weight: 200; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; }
+    .intro p { color: var(--grey); max-width: 640px; margin: 12px auto 0; font-weight: 300; }
+
+    /* գույնի ընտրություն */
+    .colors { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .colors button { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 14px 6px 6px; font: inherit; font-size: .8rem; cursor: pointer; color: #111; }
+    .colors button[aria-pressed="true"] { border-color: #111; }
+    .colors i { width: 26px; height: 26px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+
+    .concept { border-top: 1px solid var(--line); padding-top: 46px; padding-bottom: 56px; }
+    .concept__head h2 { font-weight: 300; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+    .concept__idea { color: var(--grey); font-weight: 300; max-width: 720px; margin-top: 8px; }
+
+    .stage { position: relative; margin-top: 24px; background: var(--bg); border-radius: 4px; min-height: 360px; display: grid; place-items: center; padding: 50px 20px 70px; transition: background .4s; }
+    .stage__logo { width: min(620px, 90%); }
+    .stage__logo svg { width: 100%; height: auto; }
+    .replay { position: absolute; right: 14px; bottom: 14px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-size: .72rem; cursor: pointer; color: #111; }
+
+    /* «o + 1 = » բացատրություն */
+    .equation { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 30px); margin-top: 14px; padding: 26px 16px; border: 1px solid var(--line); border-radius: 4px; }
+    .equation svg { height: clamp(56px, 12vw, 96px); width: auto; }
+    .equation b { font-family: "Noto Sans Armenian", sans-serif; font-weight: 300; font-size: clamp(1.4rem, 4vw, 2.4rem); color: var(--dot); }
+
+    .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .use { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+    .use__box { flex: 1; min-height: 170px; display: grid; place-items: center; padding: 18px; }
+    .use__label { font-size: .66rem; color: var(--grey); padding: 8px 12px; border-top: 1px solid var(--line); }
+
+    .m-header { width: 100%; background: #fff; border: 1px solid var(--line); height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 10px; }
+    .m-header svg { height: 24px; width: auto; }
+    .m-nav { display: flex; gap: 12px; font-size: .58rem; }
+    .use__box--phone { padding-bottom: 0; overflow: hidden; }
+    .m-phone { width: 150px; height: 150px; border: 6px solid #1d1d1d; border-bottom: 0; border-radius: 22px 22px 0 0; background: #fff; overflow: hidden; align-self: end; }
+    .m-phone__bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; }
+    .m-phone__bar svg { height: 18px; width: auto; }
+    .m-phone__burger { position: absolute; left: 10px; top: 50%; width: 14px; height: 7px; border-top: 1px solid #111; border-bottom: 1px solid #111; transform: translateY(-50%); }
+    .m-phone__img { height: 100%; background: var(--bg); }
+    .m-tabs { width: 100%; background: #dfe1e5; border-radius: 8px 8px 0 0; padding: 8px 8px 0; }
+    .m-tab { background: #fff; border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-family: system-ui, sans-serif; font-size: 12px; width: 78%; }
+    .m-tab svg { width: 16px; height: 16px; flex: none; }
+    .m-url { background: #fff; height: 30px; border-top: 1px solid #eee; }
+    .fav-sizes { display: flex; align-items: end; gap: 14px; margin-top: 14px; justify-content: center; }
+    .m-insta { text-align: center; font-family: system-ui, sans-serif; font-size: 12px; }
+    .m-insta__ring { width: 96px; height: 96px; border-radius: 50%; padding: 3px; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34); margin: 0 auto 8px; }
+    .m-insta__ring > div { width: 100%; height: 100%; border-radius: 50%; background: var(--bg); border: 3px solid #fff; display: grid; place-items: center; }
+    .m-insta__ring svg { width: 56%; height: 56%; }
+    .use__box--dark { background: var(--ink); }
+    .use__box--dark svg { width: 70%; max-width: 230px; height: auto; }
+    .use__box--dark svg { --fg: var(--bg); --hole: var(--ink); }
+    .m-credit { background: #faf7f2; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: .78rem; color: #6d6a66; }
+    .m-credit svg { height: 13px; width: auto; display: inline-block; vertical-align: -1px; margin: 0 3px; }
+
+    .outro { border-top: 1px solid var(--line); padding-top: 44px; padding-bottom: 70px; text-align: center; color: var(--grey); font-weight: 300; }
+
+    @media (max-width: 900px) { .uses { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .uses { grid-template-columns: 1fr; }
+      .stage { min-height: 240px; padding: 36px 12px 64px; }
+      .m-nav { display: none; }
+    }
+
+    /* «1»-ը «փորագրվում» է o-ի մեջ, կետը ընկնում է */
+    .carve { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .play .carve { animation: carve 1s .5s cubic-bezier(.6,.1,.3,1) both; }
+    @keyframes carve { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .drop { transform-box: fill-box; transform-origin: center bottom; }
+    .play .drop { animation: drop .7s 1.4s cubic-bezier(.3,1.5,.5,1) both; }
+    @keyframes drop { from { transform: translateY(-120%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .play .grow { animation: grow .8s 1.2s cubic-bezier(.3,1.5,.5,1) both; transform-box: fill-box; transform-origin: center; }
+    @keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .play .carve, .play .drop, .play .grow { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="pO" d="M391.5 723.7C399.4 721.0 410.6 715.5 412.7 713.4C413.5 712.6 414.5 712.0 414.9 712.0C416.6 712.0 430.0 697.9 433.5 692.4C442.9 677.8 447.8 662.8 448.7 645.4C450.7 607.0 432.3 574.0 400.8 559.6C377.4 548.9 348.3 550.0 326.7 562.4C311.6 571.0 302.2 581.0 294.1 597.0C284.8 615.5 281.8 636.0 285.5 656.7C291.8 692.4 315.0 717.7 348.5 725.6C352.7 726.6 358.9 726.9 369.5 726.6C382.2 726.3 385.6 725.8 391.5 723.7Z"/>
+      <path id="pN" d="M522.1 721.7C527.6 718.0 527.7 716.0 524.2 690.6C520.0 660.6 519.6 653.6 520.9 641.5C523.2 621.0 528.6 612.0 538.6 612.0C543.5 612.0 548.0 616.7 550.6 624.6C552.2 629.7 552.5 633.4 552.4 652.0C552.4 670.3 552.0 676.0 549.7 690.3C546.4 710.7 546.3 715.2 549.0 719.1C552.1 723.3 556.3 724.0 578.7 724.0C600.9 724.0 602.8 723.6 606.1 718.4C609.3 713.2 614.6 670.4 615.7 641.6C617.1 602.5 611.3 576.7 598.2 563.2C582.8 547.4 554.2 548.8 538.6 566.1C525.9 580.2 518.0 603.4 513.5 639.8C513.0 643.6 512.4 645.0 511.3 645.0C508.2 645.0 511.4 608.4 516.0 589.9C518.4 580.5 520.3 576.1 524.6 569.3C528.6 563.0 528.8 560.6 525.6 558.5C521.5 555.8 499.6 554.8 467.7 555.9C465.0 556.0 463.0 556.9 460.2 559.4L456.5 562.8L456.2 586.7C455.4 637.4 460.2 707.7 465.1 717.2C468.5 723.8 469.6 724.0 496.0 723.7C516.7 723.5 519.8 723.3 522.1 721.7Z"/>
+      <path id="pC" d="M713.0 726.6C721.5 725.8 731.0 723.1 739.6 718.9C747.8 714.8 760.2 703.1 764.3 695.4C772.7 679.5 772.2 655.5 763.2 642.5C761.6 640.2 759.6 638.5 758.5 638.5C756.6 638.5 755.9 639.4 751.8 648.5C742.9 668.3 716.4 676.1 697.9 664.4C690.2 659.6 685.0 649.0 685.0 638.1C685.0 627.2 692.6 614.8 701.5 611.4C711.3 607.7 724.2 611.3 727.2 618.5C729.1 623.0 728.4 630.9 725.5 638.3C722.4 646.0 722.5 648.4 726.1 648.8C729.8 649.2 743.1 640.3 751.8 631.4C761.4 621.7 764.2 615.7 764.8 603.4C765.5 588.2 761.1 577.0 750.6 567.3C726.2 544.7 678.1 547.8 649.6 573.9C639.8 583.0 629.7 600.1 625.8 614.5C623.2 623.9 622.3 645.2 624.0 657.3C626.6 676.7 634.5 693.5 647.0 706.1C659.3 718.5 674.6 725.4 692.9 726.9C698.2 727.3 703.4 727.5 704.5 727.4C705.6 727.2 709.4 726.9 713.0 726.6Z"/>
+      <path id="pE" fill-rule="evenodd" d="M871.5 725.4C892.7 721.3 909.8 709.1 917.8 692.1C926.2 674.5 925.3 655.5 915.4 640.4C911.5 634.5 907.8 632.3 905.7 634.5C904.9 635.2 903.8 638.5 903.1 641.8C899.2 661.6 876.5 674.5 856.2 668.5C850.7 666.8 842.7 661.4 842.2 658.9C841.7 656.2 850.6 645.4 856.7 641.2C867.5 633.9 873.1 631.7 905.0 622.0C910.3 620.4 913.4 618.8 915.9 616.3C919.1 613.1 919.2 612.7 918.8 607.2C917.9 595.4 907.7 576.3 897.6 567.3C880.7 552.4 853.8 548.2 828.2 556.5C815.9 560.5 806.5 566.5 796.3 576.9C770.7 602.8 764.7 650.7 782.6 686.3C798.6 718.2 832.1 732.9 871.5 725.4Z M835.7 646.9C833.9 640.4 835.6 627.3 838.8 622.0C841.5 617.6 845.4 613.9 849.4 611.8C854.4 609.3 863.3 609.6 867.2 612.5C869.5 614.2 874.0 620.7 874.0 622.3C874.0 622.5 871.4 623.7 868.1 624.9C859.9 627.9 847.9 636.2 841.6 643.2C836.6 648.9 836.2 649.1 835.7 646.9Z"/>
+      <path id="pDot" d="M977.8 723.6C989.2 717.7 996.0 706.4 996.0 693.2C996.0 674.6 985.3 662.0 966.9 659.1C955.2 657.2 944.1 660.1 936.4 667.2C930.6 672.6 928.5 676.1 926.4 684.3C923.3 696.8 927.4 710.8 936.6 718.8C943.9 725.3 949.5 727.1 962.0 726.7C971.2 726.4 973.2 726.0 977.8 723.6Z"/>
+      <path id="pOin" d="M361.2 669.3C358.1 668.7 352.1 662.4 349.9 657.4C347.1 651.2 345.9 640.5 347.1 632.9C349.8 615.2 360.9 606.2 373.4 611.4C382.9 615.4 388.4 631.9 385.5 648.3C382.7 664.3 374.1 671.8 361.2 669.3Z"/>
+      <!-- «1»-ի ձևը o-ի ներսում -->
+      <mask id="one" maskUnits="userSpaceOnUse" x="270" y="540" width="200" height="200">
+        <rect x="270" y="540" width="200" height="200" fill="#fff"/>
+        <path d="M352 627 L371 611 L371 665" stroke="#000" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </mask>
+      <mask id="oneAnim" maskUnits="userSpaceOnUse" x="270" y="540" width="200" height="200">
+        <rect x="270" y="540" width="200" height="200" fill="#fff"/>
+        <path class="carve" pathLength="1" d="M352 627 L371 611 L371 665" stroke="#000" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </mask>
+    </defs>
+  </svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Տարբերակ Ա -->
+    <symbol id="a-full" viewBox="272 539 734 204"><use href="#pO" fill="var(--fg, var(--ink))" mask="url(#one)"/><use href="#pN" fill="var(--fg, var(--ink))"/><use href="#pC" fill="var(--fg, var(--ink))"/><use href="#pE" fill="var(--fg, var(--ink))"/><use href="#pDot" fill="var(--dot)"/></symbol>
+    <symbol id="a-mark" viewBox="263 535 206 206"><use href="#pO" fill="var(--fg, var(--ink))" mask="url(#one)"/></symbol>
+    <!-- Տարբերակ Բ -->
+    <symbol id="b-full" viewBox="272 539 660 204"><use href="#pO" fill="var(--fg, var(--ink))"/><use href="#pOin" fill="var(--hole, var(--bg))"/><circle cx="367" cy="639" r="13" fill="var(--dot)"/><use href="#pN" fill="var(--fg, var(--ink))"/><use href="#pC" fill="var(--fg, var(--ink))"/><use href="#pE" fill="var(--fg, var(--ink))"/></symbol>
+    <symbol id="b-mark" viewBox="263 535 206 206"><use href="#pO" fill="var(--fg, var(--ink))"/><use href="#pOin" fill="var(--hole, var(--bg))"/><circle cx="367" cy="639" r="13" fill="var(--dot)"/></symbol>
+  </svg>
+
+  <header class="intro wrap">
+    <p class="caps" style="font-size:.72rem;margin:0 0 10px">Once · լոգո · տարբերակ 2</p>
+    <h1>Քո «once.»-ը + «մեկ անգամ»-ի նշանը</h1>
+    <p>Հիմքում քո լոգոն է՝ վեկտորի վերածված։ Ավելացրի միայն մեկ փոքր մանրուք, որ խոսում է «մեկ անգամ»-ի մասին։ Գույնը դեռ որոշված չէ, ընտրիր ներքևի կոճակներով։</p>
+    <div class="colors" role="group" aria-label="Գույն">
+      <button type="button" data-ink="#2b2420" data-dot="#b3263e" data-bg="#f4efe8" aria-pressed="true"><i style="background:#b3263e"></i>Շոկոլադ + վարդ</button>
+      <button type="button" data-ink="#5c1a2b" data-dot="#c9486a" data-bg="#f8ece9"><i style="background:#5c1a2b"></i>Մուգ վարդ</button>
+      <button type="button" data-ink="#e8eee6" data-dot="#e8eee6" data-bg="#8bbac9"><i style="background:#8bbac9"></i>Քո կապույտը</button>
+      <button type="button" data-ink="#111111" data-dot="#111111" data-bg="#ffffff"><i style="background:#111"></i>Սև-սպիտակ</button>
+    </div>
+  </header>
+
+  <section class="concept wrap">
+    <div class="concept__head"><h2>Ա — «1»-ը o-ի ներսում</h2></div>
+    <p class="concept__idea">o տառի ներսի բացվածքը «1» թվի ձև ունի։ Առաջին հայացքից պարզապես «once.» է, իսկ ուշադիր նայողը տեսնում է «1»-ը, այսինքն «մեկ անգամ»։ Ոչ մի ավելորդ նշան չկա, և դա հիշվում է։ Մնացած տառերն ու կետը քոնն են, առանց փոփոխության։ Իմ առաջարկը սա է։</p>
+    <div class="stage play">
+      <div class="stage__logo">
+        <svg viewBox="272 539 734 204" role="img" aria-label="once."><use href="#pO" class="ink" mask="url(#oneAnim)"/><use href="#pN" class="ink"/><use href="#pC" class="ink"/><use href="#pE" class="ink"/><use href="#pDot" class="dot drop"/></svg>
+      </div>
+      <button class="replay caps" type="button">↻ Կրկնել</button>
+    </div>
+    <div class="equation" aria-label="o + 1 = o">
+      <svg viewBox="263 535 206 206"><use href="#pO" class="ink"/><use href="#pOin" fill="#fff"/></svg>
+      <b>+</b>
+      <svg viewBox="0 0 60 100"><path d="M14 30 L36 12 L36 88" stroke="var(--ink)" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>=</b>
+      <svg viewBox="0 0 206 206"><use href="#a-mark"/></svg>
+    </div>
+    <div class="uses">
+      <div class="use"><div class="use__box"><div class="m-header"><svg viewBox="0 0 734 204"><use href="#a-full"/></svg><nav class="m-nav caps"><span>Հարսանիք</span><span>Մկրտություն</span><span>Ծնունդ</span></nav></div></div><div class="use__label caps">Կայքի վերնամաս</div></div>
+      <div class="use"><div class="use__box use__box--phone"><div class="m-phone"><div class="m-phone__bar"><span class="m-phone__burger"></span><svg viewBox="0 0 734 204"><use href="#a-full"/></svg></div><div class="m-phone__img"></div></div></div><div class="use__label caps">Հեռախոսում</div></div>
+      <div class="use"><div class="use__box"><div style="width:100%"><div class="m-tabs"><div class="m-tab"><svg viewBox="0 0 206 206" width="16" height="16"><use href="#a-mark"/></svg>Once — հրավիրատոմսեր</div></div><div class="m-url"></div><div class="fav-sizes"><svg viewBox="0 0 206 206" width="16" height="16"><use href="#a-mark"/></svg><svg viewBox="0 0 206 206" width="32" height="32"><use href="#a-mark"/></svg><svg viewBox="0 0 206 206" width="64" height="64"><use href="#a-mark"/></svg></div></div></div><div class="use__label caps">Favicon · 16 / 32 / 64 px</div></div>
+      <div class="use"><div class="use__box"><div class="m-insta"><div class="m-insta__ring"><div><svg viewBox="0 0 206 206"><use href="#a-mark"/></svg></div></div><b>onceinvite</b><br><span style="color:#888">Առցանց հրավիրատոմսեր</span></div></div><div class="use__label caps">Instagram-ի նկար</div></div>
+      <div class="use"><div class="use__box use__box--dark"><svg viewBox="0 0 734 204"><use href="#a-full"/></svg></div><div class="use__label caps">Մուգ ֆոնին</div></div>
+      <div class="use"><div class="use__box" style="padding:0"><div class="m-credit"><span style="font-size:.7rem">Անի &amp; Արամ · 19.06.2027</span><span>Ստեղծված է <svg viewBox="0 0 734 204"><use href="#a-full"/></svg> -ով</span></div></div><div class="use__label caps">Հրավիրատոմսի ներքևում</div></div>
+    </div>
+  </section>
+
+  <section class="concept wrap">
+    <div class="concept__head"><h2>Բ — կետը o-ի ներսում</h2></div>
+    <p class="concept__idea">Վերջի կետը տեղափոխվում է o-ի կենտրոն։ Կետը այն մեկ պահն է, որը լինում է մեկ անգամ։ Ավելի պարզ է, բայց «1»-ի պես ակնհայտ չի պատմում իմաստը։</p>
+    <div class="stage play">
+      <div class="stage__logo" style="width:min(560px,86%)">
+        <svg viewBox="272 539 660 204" role="img" aria-label="once"><use href="#pO" class="ink"/><use href="#pOin" fill="var(--bg)"/><circle cx="367" cy="639" r="13" class="dot grow"/><use href="#pN" class="ink"/><use href="#pC" class="ink"/><use href="#pE" class="ink"/></svg>
+      </div>
+      <button class="replay caps" type="button">↻ Կրկնել</button>
+    </div>
+    <div class="uses">
+      <div class="use"><div class="use__box"><div class="m-header"><svg viewBox="0 0 660 204"><use href="#b-full"/></svg><nav class="m-nav caps"><span>Հարսանիք</span><span>Մկրտություն</span><span>Ծնունդ</span></nav></div></div><div class="use__label caps">Կայքի վերնամաս</div></div>
+      <div class="use"><div class="use__box use__box--phone"><div class="m-phone"><div class="m-phone__bar"><span class="m-phone__burger"></span><svg viewBox="0 0 660 204"><use href="#b-full"/></svg></div><div class="m-phone__img"></div></div></div><div class="use__label caps">Հեռախոսում</div></div>
+      <div class="use"><div class="use__box"><div style="width:100%"><div class="m-tabs"><div class="m-tab"><svg viewBox="0 0 206 206" width="16" height="16"><use href="#b-mark"/></svg>Once — հրավիրատոմսեր</div></div><div class="m-url"></div><div class="fav-sizes"><svg viewBox="0 0 206 206" width="16" height="16"><use href="#b-mark"/></svg><svg viewBox="0 0 206 206" width="32" height="32"><use href="#b-mark"/></svg><svg viewBox="0 0 206 206" width="64" height="64"><use href="#b-mark"/></svg></div></div></div><div class="use__label caps">Favicon · 16 / 32 / 64 px</div></div>
+      <div class="use"><div class="use__box"><div class="m-insta"><div class="m-insta__ring"><div><svg viewBox="0 0 206 206"><use href="#b-mark"/></svg></div></div><b>onceinvite</b><br><span style="color:#888">Առցանց հրավիրատոմսեր</span></div></div><div class="use__label caps">Instagram-ի նկար</div></div>
+      <div class="use"><div class="use__box use__box--dark"><svg viewBox="0 0 660 204"><use href="#b-full"/></svg></div><div class="use__label caps">Մուգ ֆոնին</div></div>
+      <div class="use"><div class="use__box" style="padding:0"><div class="m-credit"><span style="font-size:.7rem">Անի &amp; Արամ · 19.06.2027</span><span>Ստեղծված է <svg viewBox="0 0 660 204"><use href="#b-full"/></svg> -ով</span></div></div><div class="use__label caps">Հրավիրատոմսի ներքևում</div></div>
+    </div>
+  </section>
+
+  <footer class="outro wrap">
+    <p>Գրիր, թե որն ես ընտրում, և Million Roses-ի գույնի կոդը (օրինակ՝ #B3263E)։ Այդ գույնով կդնեմ լոգոն ամբողջ կայքում։</p>
+  </footer>
+
+  <script>
+    // Գույնի կոճակներ․ փոխում են CSS փոփոխականները ամբողջ էջում
+    document.querySelectorAll('.colors button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = document.documentElement.style;
+        r.setProperty('--ink', b.dataset.ink);
+        r.setProperty('--dot', b.dataset.dot);
+        r.setProperty('--bg', b.dataset.bg);
+        document.querySelectorAll('.colors button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    // «Կրկնել» կոճակ
+    document.querySelectorAll('.replay').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = btn.closest('.stage');
+        s.classList.remove('play'); void s.offsetWidth; s.classList.add('play');
+      });
+    });
+  </script>
+</body>
+</html>
