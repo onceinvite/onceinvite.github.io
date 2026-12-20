@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Once — տարբերակ 2</title>
+<meta name="description" content="Once — նրբագեղ առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան համար՝ RSVP-ով։">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A8AE64">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@75..100,300..500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --olive:#A8AE64;      /* logo background colour */
+  --olive-ink:#5f6431;  /* darker olive for text on light */
+  --cream:#E7EFE4;      /* logo letters */
+  --paper:#F2F0E8;  /* same as the paper in the hero images */
+  --ink:#23241c;
+  --serif:"Noto Serif Armenian",Georgia,serif;
+  --sans:"Noto Sans Armenian",system-ui,-apple-system,sans-serif;
+  --bar-h:38px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- Announcement bar ---------- */
+.bar{position:relative;z-index:30;height:var(--bar-h);background:var(--olive);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;padding:0 44px;font-size:13.5px;letter-spacing:.02em;overflow:hidden}
+.bar__msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 44px;text-align:center;
+  opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;line-height:1.25}
+.bar__msg.is-on{opacity:1;transform:none}
+.bar__msg a{text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+.bar__close{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;z-index:2}
+.bar__close svg{width:14px;height:14px}
+body.bar-hidden{--bar-h:0px}
+body.bar-hidden .bar{display:none}
+
+/* ---------- Header (transparent over photo) ---------- */
+.head{position:absolute;z-index:20;left:0;right:0;top:var(--bar-h);height:76px;color:#fff;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,4vw,48px);
+  transition:background .35s ease,color .35s ease,box-shadow .35s ease}
+.head.is-solid{position:fixed;top:0;background:rgba(247,246,240,.96);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.head__left{display:flex;align-items:center;gap:28px}
+.head__right{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;margin-left:-8px}
+.icon-btn svg{width:26px;height:26px}
+.logo{display:block;width:118px;aspect-ratio:1124/281;background:currentColor;
+  -webkit-mask:url(../../assets/img/once-logo-cream.svg) center/contain no-repeat;
+          mask:url(../../assets/img/once-logo-cream.svg) center/contain no-repeat}
+.nav{display:flex;gap:26px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-stretch:87%}
+.nav a{opacity:.92;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:currentColor}
+.order-link{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-stretch:87%;
+  border:1px solid currentColor;border-radius:999px;padding:9px 18px;transition:background .2s,color .2s}
+.order-link:hover{background:#fff;color:var(--ink)}
+.head.is-solid .order-link:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:900px){.nav{display:none}}
+@media (min-width:901px){.burger{display:none}}
+
+/* ---------- Hero slider ---------- */
+.hero{position:relative;height:calc(100svh - var(--bar-h));min-height:560px;overflow:hidden;background:#4b4e30;color:#fff}
+.slide{position:absolute;inset:0;visibility:hidden;z-index:1}
+.slide.is-on{visibility:visible;z-index:2}
+.slide.is-leaving{visibility:visible;z-index:1}
+.slide picture{position:absolute;inset:0;display:block;overflow:hidden}
+.slide picture img{width:100%;height:100%;object-fit:cover;display:block}
+/* new photo slides in from the side (like the reference video) */
+.slide.is-on picture{animation:wipeIn 1.6s cubic-bezier(.65,0,.25,1) both}
+.hero.back .slide.is-on picture{animation-name:wipeInBack}
+@keyframes wipeIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeInBack{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.slide.is-on picture img{animation:zoomOut 9s ease-out both}
+@keyframes zoomOut{from{transform:scale(1.04)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(28,30,16,.30) 0%,rgba(28,30,16,0) 20%,rgba(28,30,16,0) 55%,rgba(28,30,16,.5) 100%)}
+.slide.is-leaving::after{opacity:1}
+.slide__text{text-shadow:0 1px 14px rgba(20,22,12,.45);position:absolute;z-index:3;left:0;right:0;bottom:clamp(34px,6vh,70px);text-align:center;padding:0 28px}
+
+.eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:14px;opacity:.85;font-weight:400}
+.slide h1,.slide h2{font-family:var(--serif);font-weight:200;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
+  max-width:24ch;margin:0 auto 22px;text-wrap:balance}
+.slide h1 em,.slide h2 em{font-style:italic;font-weight:200;white-space:nowrap}
+/* text rises line by line: eyebrow, title, button */
+.slide__text>*{opacity:0;transform:translateY(16px)}
+.slide.is-on .slide__text>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.is-on .slide__text>:nth-child(1){animation-delay:.55s}
+.slide.is-on .slide__text>:nth-child(2){animation-delay:.75s}
+.slide.is-on .slide__text>:nth-child(3){animation-delay:1.05s}
+@keyframes rise{to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  font-weight:400;border-bottom:1px solid rgba(255,255,255,.7);transition:gap .3s,border-color .3s}
+.btn::after{content:"→";letter-spacing:0;font-size:13px}
+.btn:hover{gap:16px;border-color:#fff}
+
+
+/* variant 2: big word, paper card with a cut-out silhouette that shows the landscape */
+.slide picture img{object-position:50% 50%}
+.slide::after{background:linear-gradient(180deg,rgba(28,30,16,.28) 0%,rgba(28,30,16,0) 22%,rgba(28,30,16,0) 70%,rgba(28,30,16,.35) 100%)}
+.bigword{position:absolute;z-index:2;left:0;right:0;top:calc(40px + 2vh);text-align:center;font-family:var(--serif);font-weight:300;
+  font-size:min(44vw,30vh);line-height:.9;letter-spacing:-.03em;color:#F1EEE2;opacity:0;transform:translateY(24px)}
+.slide.is-on .bigword{animation:rise 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.card{position:absolute;z-index:3;left:50%;top:calc(76px + 15vh);bottom:calc(64px + 4vh);width:min(74vw,46vh,440px);transform:translateX(-50%);
+  background-color:#EEEBDF;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4vh,40px) 22px 0;text-align:center;color:#4b5a2c;
+  box-shadow:0 10px 40px rgba(20,22,12,.18);
+  -webkit-mask-image:var(--sil),linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask-image:var(--sil),linear-gradient(#000 0 0);mask-composite:exclude;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:50% var(--sy,82%),0 0;mask-position:50% var(--sy,82%),0 0;
+  -webkit-mask-size:var(--sw,62%) auto,100% 100%;mask-size:var(--sw,62%) auto,100% 100%;
+  opacity:0;translate:0 18px}
+.slide.is-on .card{animation:cardIn 1.2s .45s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cardIn{to{opacity:1;translate:0 0}}
+.card--couple{--sil:url(../img/stickers/sil-couple.svg);--sw:72%;--sy:90%}
+.card--dove{--sil:url(../img/stickers/sil-dove.svg);--sw:78%;--sy:72%}
+.card--cake{--sil:url(../img/stickers/sil-cake.svg);--sw:70%;--sy:86%}
+.card .eyebrow{color:#6E7140;margin-bottom:12px;font-size:10px}
+.card h1,.card h2{font-family:var(--serif);font-weight:300;font-size:clamp(19px,2.4vh,26px);line-height:1.3;max-width:16ch;margin:0;color:#4b5a2c;text-wrap:balance}
+.card h1 em,.card h2 em{font-style:italic;font-weight:200;white-space:nowrap}
+.under{position:absolute;z-index:3;left:50%;bottom:calc(22px + 1.5vh);translate:-50% 0;white-space:nowrap;opacity:0}
+.slide.is-on .under{animation:fadeIn 1s 1s forwards}
+@keyframes fadeIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bigword,.card,.under{opacity:1!important;transform:none!important;translate:none!important}.under{translate:-50% 0!important}}
+
+/* ---------- Under the hero ---------- */
+.intro{padding:clamp(70px,10vw,120px) 22px;text-align:center;max-width:760px;margin:0 auto}
+.intro .eyebrow{color:var(--olive-ink)}
+.intro p.lead{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,30px);line-height:1.45}
+.intro p.lead em{font-style:italic;color:var(--olive-ink)}
+
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);padding:0 clamp(16px,4vw,48px) clamp(70px,9vw,110px);max-width:1360px;margin:0 auto}
+.cat{position:relative;display:block;aspect-ratio:3/4;border-radius:6px;overflow:hidden;color:#fff;background:#ddd}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.cat:hover img{transform:scale(1.04)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,22,12,.5))}
+.cat span{position:absolute;z-index:2;left:0;right:0;bottom:26px;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-stretch:87%}
+@media (max-width:700px){
+  .cats{grid-template-columns:1fr 1fr}
+  .cats .cat:first-child{grid-column:1/-1;aspect-ratio:4/3.4}
+}
+
+.foot{background:var(--olive);color:var(--cream);text-align:center;padding:60px 22px 40px}
+.foot .logo{width:150px;margin:0 auto 18px}
+.foot p{font-size:13px;letter-spacing:.06em;opacity:.9}
+.foot small{display:block;margin-top:26px;font-size:11px;opacity:.7;letter-spacing:.04em}
+
+/* ---------- Drawer menu (mobile) ---------- */
+.drawer{position:fixed;inset:0;z-index:50;visibility:hidden}
+.drawer.is-open{visibility:visible}
+.drawer__bg{position:absolute;inset:0;background:rgba(20,22,12,.4);opacity:0;transition:opacity .3s}
+.drawer.is-open .drawer__bg{opacity:1}
+.drawer__panel{position:absolute;top:0;bottom:0;left:0;width:min(86vw,380px);background:var(--paper);padding:22px 26px;
+  transform:translateX(-100%);transition:transform .35s ease;display:flex;flex-direction:column;gap:6px}
+.drawer.is-open .drawer__panel{transform:none}
+.drawer__panel .icon-btn{align-self:flex-start;margin-bottom:18px}
+.drawer__panel a.big{font-family:var(--serif);font-weight:300;font-size:26px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.drawer__panel .btn{margin-top:30px;align-self:flex-start;color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:600px){
+  .bar,.bar__msg{font-size:12px;padding-left:34px;padding-right:34px}
+  .bar__close{right:4px}
+  .head{height:64px}
+  .logo{width:96px}
+  .order-link{padding:8px 13px;font-size:11px;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide *,.slide picture,.slide img{animation:none!important;opacity:1!important}
+  .note{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement bar: change the texts here (one <p> per message) -->
+<div class="bar" role="region" aria-label="Նորություններ">
+  <p class="bar__msg is-on">Նոր հարսանյաց հավաքածու՝ «Դաշտ» և «Ֆոտոխցիկ»<a href="../../concept/#wedding">Դիտել</a></p>
+  <p class="bar__msg">Հյուրերի պատասխանները՝ RSVP, մեկ հղումով<a href="../../concept/">Ինչպես</a></p>
+  <p class="bar__msg">Պատվերը պատրաստ է 2–3 օրում</p>
+  <button class="bar__close" type="button" aria-label="Փակել"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+</div>
+
+<header class="head" id="head">
+  <div class="head__left">
+    <button class="icon-btn burger" type="button" aria-label="Մենյու" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7.5h20M3 13h14M3 18.5h20"/></svg>
+    </button>
+    <nav class="nav" aria-label="Գլխավոր">
+      <a href="../../concept/#wedding">Հարսանիք</a>
+      <a href="../../concept/#birthday">Ծնունդ</a>
+      <a href="../../concept/">Մկրտություն</a>
+    </nav>
+  </div>
+  <a href="../" aria-label="Once — գլխավոր էջ"><span class="logo"></span></a>
+  <div class="head__right">
+    <a class="order-link" href="../../concept/#wedding">Պատվիրել</a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-label="Մենյու">
+    <button class="icon-btn" type="button" data-close aria-label="Փակել"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 6l14 14M20 6L6 20"/></svg></button>
+    <a class="big" href="../../concept/#wedding">Հարսանիք</a>
+    <a class="big" href="../../concept/#birthday">Ծնունդ</a>
+    <a class="big" href="../../concept/">Մկրտություն</a>
+    <a class="btn" href="../../concept/#wedding">Պատվիրել</a>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Once">
+    <div class="slide s1 is-on">
+      <picture><img src="../img/alpine.jpg" alt="Կանաչ ալպյան մարգագետին՝ ձյունոտ լեռներով" fetchpriority="high"></picture>
+      <p class="bigword" aria-hidden="true">սեր</p>
+      <div class="card card--couple">
+        <p class="eyebrow">Հարսանյաց հրավիրատոմսեր</p>
+        <h1>Կյանքում իսկական սիրուն «այո» ասելը լինում է <em>մեկ անգամ</em></h1>
+      </div>
+      <a class="btn under" href="../../concept/#wedding">Դիտել հավաքածուն</a>
+    </div>
+    <div class="slide s2">
+      <picture><img src="../img/meadow-2.jpg" alt="Արևի լույսով խոտեր" loading="lazy"></picture>
+      <p class="bigword" aria-hidden="true">լույս</p>
+      <div class="card card--dove">
+        <p class="eyebrow">Մկրտության հրավիրատոմսեր</p>
+        <h2>Առաջին օրհնությունը տրվում է <em>մեկ անգամ</em></h2>
+      </div>
+      <a class="btn under" href="../../concept/">Դիտել հավաքածուն</a>
+    </div>
+    <div class="slide s3">
+      <picture><img src="../img/meadow-3.jpg" alt="Ոսկեգույն դաշտ մայրամուտին" loading="lazy"></picture>
+      <p class="bigword" aria-hidden="true">տոն</p>
+      <div class="card card--cake">
+        <p class="eyebrow">Ծննդյան հրավիրատոմսեր</p>
+        <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
+      </div>
+      <a class="btn under" href="../../concept/#birthday">Դիտել հավաքածուն</a>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p class="eyebrow">Once · Invite</p>
+    <p class="lead">Առցանց հրավիրատոմսեր կյանքի ամենակարևոր օրերի համար՝ <em>հարսանիք, մկրտություն, ծնունդ</em>։ Մեկ հղում, որը հյուրերը կբացեն հեռախոսով։</p>
+  </section>
+
+  <section class="cats" aria-label="Առիթներ">
+    <a class="cat" href="../../concept/#wedding"><img src="../img/tile-wedding.jpg" alt="" loading="lazy" style="object-position:45% 60%"><span>Հարսանիք</span></a>
+    <a class="cat" href="../../concept/"><img src="../img/tile-baptism.jpg" alt="" loading="lazy"><span>Մկրտություն</span></a>
+    <a class="cat" href="../../concept/#birthday"><img src="../img/tile-birthday.jpg" alt="" loading="lazy" style="object-position:50% 70%"><span>Ծնունդ</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logo" role="img" aria-label="once."></span>
+  <p>Պահեր, որ լինում են մեկ անգամ</p>
+</footer>
+
+<script>
+(function(){
+  // Announcement bar: rotate messages, allow closing
+  var msgs=[].slice.call(document.querySelectorAll('.bar__msg')),m=0;
+  if(msgs.length>1) setInterval(function(){msgs[m].classList.remove('is-on');m=(m+1)%msgs.length;msgs[m].classList.add('is-on');},4500);
+  document.querySelector('.bar__close').addEventListener('click',function(){document.body.classList.add('bar-hidden');onScroll();});
+
+  // Header: transparent over the photo, solid after scrolling past the hero
+  var head=document.getElementById('head'),hero=document.getElementById('hero');
+  function onScroll(){head.classList.toggle('is-solid',window.scrollY>hero.offsetTop+hero.offsetHeight-90);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Drawer menu
+  var drawer=document.getElementById('drawer'),burger=document.querySelector('.burger');
+  function setDrawer(open){drawer.classList.toggle('is-open',open);drawer.setAttribute('aria-hidden',!open);burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';}
+  burger.addEventListener('click',function(){setDrawer(true);});
+  drawer.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a'))setDrawer(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+
+  // Hero slider: photo wipes in, text rises; swipe on phones, no visible controls
+  var slides=[].slice.call(hero.querySelectorAll('.slide'));
+  var cur=0,DUR=7000,timer,paused=false;
+  hero.style.setProperty('--dur',DUR+'ms');
+  function restartRing(){hero.classList.remove('run');void hero.offsetWidth;if(!paused)hero.classList.add('run');}
+  function go(n,back){
+    var prev=slides[cur];cur=(n+slides.length)%slides.length;if(prev===slides[cur])return;
+    slides.forEach(function(s){s.classList.remove('is-leaving');});
+    hero.classList.toggle('back',!!back);
+    prev.classList.remove('is-on');prev.classList.add('is-leaving');
+    slides[cur].classList.add('is-on');
+    setTimeout(function(){prev.classList.remove('is-leaving');},1700);
+    schedule();
+  }
+  function schedule(){clearTimeout(timer);restartRing();if(!paused)timer=setTimeout(function(){go(cur+1);},DUR);}
+  var x0=null;
+  hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1),dx>0);x0=null;});
+  schedule();
+})();
+</script>
+</body>
+</html>
