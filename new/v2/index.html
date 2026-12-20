@@ -108,7 +108,7 @@ body.bar-hidden .bar{display:none}
 .bigword{position:absolute;z-index:2;left:0;right:0;top:calc(70px + 2vh);font-weight:200;text-align:center;font-family:var(--serif);font-weight:300;
   font-size:min(30vw,20vh);line-height:1;letter-spacing:.02em;color:#F4F1E6;opacity:0;transform:translateY(16px);text-shadow:0 2px 30px rgba(20,22,12,.18)}
 .slide.is-on .bigword{animation:rise 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
-.card{position:absolute;z-index:3;left:50%;top:calc(70px + 2vh + min(30vw,20vh)*1.02);bottom:calc(96px + 3vh);width:min(76vw,44vh,420px);transform:translateX(-50%);
+.card{position:absolute;z-index:3;left:50%;top:calc(100px + 5vh);bottom:calc(96px + 3vh);width:min(76vw,44vh,420px);transform:translateX(-50%);
   background-color:#EEEBDF;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4vh,40px) 22px 0;text-align:center;color:#4b5a2c;
@@ -237,7 +237,6 @@ body.bar-hidden .bar{display:none}
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Once">
     <div class="slide s1 is-on">
       <picture><img src="../img/alpine.jpg" alt="Կանաչ ալպյան մարգագետին՝ ձյունոտ լեռներով" fetchpriority="high"></picture>
-      <p class="bigword" aria-hidden="true">սեր</p>
       <div class="card card--couple">
         <p class="eyebrow">Հարսանյաց հրավիրատոմսեր</p>
         <h1>Կյանքում իսկական սիրուն «այո» ասելը լինում է <em>մեկ անգամ</em></h1>
@@ -247,7 +246,6 @@ body.bar-hidden .bar{display:none}
     </div>
     <div class="slide s2">
       <picture><img src="../img/meadow-2.jpg" alt="Արևի լույսով խոտեր" loading="lazy"></picture>
-      <p class="bigword" aria-hidden="true">լույս</p>
       <div class="card card--church">
         <p class="eyebrow">Մկրտության հրավիրատոմսեր</p>
         <h2>Առաջին օրհնությունը տրվում է <em>մեկ անգամ</em></h2>
@@ -257,7 +255,6 @@ body.bar-hidden .bar{display:none}
     </div>
     <div class="slide s3">
       <picture><img src="../img/meadow-3.jpg" alt="Ոսկեգույն դաշտ մայրամուտին" loading="lazy"></picture>
-      <p class="bigword" aria-hidden="true">ժպիտ</p>
       <div class="card card--cake">
         <p class="eyebrow">Ծննդյան հրավիրատոմսեր</p>
         <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
