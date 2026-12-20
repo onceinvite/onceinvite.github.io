@@ -130,6 +130,18 @@ body.bar-hidden .bar{display:none}
 .card--couple{-webkit-mask-size:auto 54%,100% 100%;mask-size:auto 54%,100% 100%}
 .card--church{--sil:url(../img/stickers/sil-church.svg);--sw:80%;--sy:86%}
 .card--cake{--sil:url(../img/stickers/sil-cake2.svg);--sw:78%;--sy:84%}
+/* "Window into the day": a separate living photo shows only through the cut-out */
+.peek{position:absolute;z-index:2;left:50%;top:calc(112px + 1.5vh);bottom:calc(118px + 3vh);width:min(76vw,44vh,420px);transform:translateX(-50%);
+  overflow:hidden;background:#120d07;opacity:0;translate:0 18px}
+.slide.is-on .peek{animation:cardIn 1.2s .45s cubic-bezier(.2,.7,.2,1) forwards}
+.peek img{position:absolute;left:-6%;width:112%;top:var(--pt,40%);height:calc(100% - var(--pt,40%) + 6%);object-fit:cover;object-position:50% 22%;
+  translate:calc(var(--px,0px) * 1.8) calc(var(--py,0px) * 1.4);animation:flicker 3.2s infinite}
+.peek::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(60% 30% at 50% calc(var(--pt,40%) + 18%),rgba(255,170,70,.35),transparent 70%);animation:glow 2.3s infinite alternate}
+@keyframes flicker{0%,100%{filter:brightness(1)}12%{filter:brightness(1.08)}20%{filter:brightness(.94)}37%{filter:brightness(1.05)}52%{filter:brightness(.97)}68%{filter:brightness(1.1)}80%{filter:brightness(.95)}}
+@keyframes glow{0%{opacity:.55}40%{opacity:.9}60%{opacity:.7}100%{opacity:1}}
+@media (min-aspect-ratio:1/1){.peek{width:min(40vw,560px)}.peek img{--pt:44%}}
+@media (prefers-reduced-motion:reduce){.peek{opacity:1;translate:none}.peek img,.peek::after{animation:none}}
 @media (min-aspect-ratio:1/1){
   .card{width:min(40vw,560px)}
   .card h1,.card h2{max-width:24ch}
@@ -252,6 +264,7 @@ body.bar-hidden .bar{display:none}
     </div>
     <div class="slide s2">
       <picture><img src="../img/meadow-2.jpg" alt="Արևի լույսով խոտեր" loading="lazy"></picture>
+      <div class="peek" aria-hidden="true"><img src="../img/candles.jpg" alt="" loading="lazy"></div>
       <div class="card card--church">
         <p class="eyebrow">Մկրտության հրավիրատոմսեր</p>
         <h2>Առաջին օրհնությունը տրվում է <em>մեկ անգամ</em></h2>
