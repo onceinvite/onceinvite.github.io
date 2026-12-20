@@ -18,7 +18,7 @@
   --olive:#A8AE64;      /* logo background colour */
   --olive-ink:#5f6431;  /* darker olive for text on light */
   --cream:#E7EFE4;      /* logo letters */
-  --paper:#F7F6F0;
+  --paper:#F2F0E8;  /* same as the paper in the hero images */
   --ink:#23241c;
   --serif:"Noto Serif Armenian",Georgia,serif;
   --sans:"Noto Sans Armenian",system-ui,-apple-system,sans-serif;
@@ -66,7 +66,7 @@ body.bar-hidden .bar{display:none}
 @media (min-width:901px){.burger{display:none}}
 
 /* ---------- Hero slider ---------- */
-.hero{position:relative;height:calc(100svh - var(--bar-h));min-height:560px;overflow:hidden;background:#3c3f2a;color:#fff}
+.hero{position:relative;height:calc(100svh - var(--bar-h));min-height:560px;overflow:hidden;background:var(--paper);color:var(--ink)}
 .slide{position:absolute;inset:0;visibility:hidden;z-index:1}
 .slide.is-on{visibility:visible;z-index:2}
 .slide.is-leaving{visibility:visible;z-index:1}
@@ -80,11 +80,12 @@ body.bar-hidden .bar{display:none}
 .slide.is-on img{animation:zoomOut 9s ease-out both}
 @keyframes zoomOut{from{transform:scale(1.04)}to{transform:scale(1)}}
 .slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(28,30,16,.32) 0%,rgba(28,30,16,0) 22%,rgba(28,30,16,0) 55%,rgba(28,30,16,.42) 100%)}
+  background:linear-gradient(180deg,rgba(28,30,16,.30) 0%,rgba(28,30,16,0) 18%)}
 .slide.is-leaving::after{opacity:1}
-.slide__text{position:absolute;z-index:3;left:0;right:0;bottom:clamp(56px,9vh,96px);text-align:center;padding:0 28px}
+.slide__text{position:absolute;z-index:3;left:0;right:0;bottom:clamp(34px,6vh,70px);text-align:center;padding:0 28px}
+.slide__text .eyebrow{color:var(--olive-ink);opacity:1}
 .eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:14px;opacity:.85;font-weight:400}
-.slide h1,.slide h2{font-family:var(--serif);font-weight:200;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
+.slide h1,.slide h2{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
   max-width:24ch;margin:0 auto 22px;text-wrap:balance}
 .slide h1 em,.slide h2 em{font-style:italic;font-weight:200;white-space:nowrap}
 /* text rises line by line: eyebrow, title, button */
@@ -94,16 +95,13 @@ body.bar-hidden .bar{display:none}
 .slide.is-on .slide__text>:nth-child(2){animation-delay:.75s}
 .slide.is-on .slide__text>:nth-child(3){animation-delay:1.05s}
 @keyframes rise{to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
-  font-weight:400;border-bottom:1px solid rgba(255,255,255,.7);transition:gap .3s,border-color .3s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:var(--ink);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  font-weight:400;border-bottom:1px solid rgba(35,36,28,.55);transition:gap .3s,border-color .3s}
 .btn::after{content:"→";letter-spacing:0;font-size:13px}
-.btn:hover{gap:16px;border-color:#fff}
+.btn:hover{gap:16px;border-color:var(--ink)}
 
-/* focus points */
-.s1 img{object-position:50% 15%}
-@media (max-width:700px){.s1 img{object-position:50% 50%}}
-.s2 img{object-position:50% 55%}
-.s3 img{object-position:52% 60%}
+/* hero images are made to the screen shape: keep the photo/drawing line in view */
+.slide img{object-position:50% 35%}
 
 /* ---------- Under the hero ---------- */
 .intro{padding:clamp(70px,10vw,120px) 22px;text-align:center;max-width:760px;margin:0 auto}
@@ -214,7 +212,10 @@ body.bar-hidden .bar{display:none}
       </div>
     </div>
     <div class="slide s3">
-      <picture><img src="img/birthday.jpg" alt="Տորթ՝ վառվող մոմերով, կանաչ այգում" loading="lazy"></picture>
+      <picture>
+        <source media="(max-width:700px)" srcset="img/birthday-m.jpg">
+        <img src="img/birthday.jpg" alt="Տորթ՝ վառվող մոմերով, կանաչ այգում" loading="lazy">
+      </picture>
       <div class="slide__text">
         <p class="eyebrow">Ծննդյան հրավիրատոմսեր</p>
         <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
@@ -229,9 +230,9 @@ body.bar-hidden .bar{display:none}
   </section>
 
   <section class="cats" aria-label="Առիթներ">
-    <a class="cat" href="../concept/#wedding"><img src="img/wedding-m.jpg" alt="" loading="lazy" style="object-position:50% 60%"><span>Հարսանիք</span></a>
-    <a class="cat" href="../concept/"><img src="img/baptism-m.jpg" alt="" loading="lazy"><span>Մկրտություն</span></a>
-    <a class="cat" href="../concept/#birthday"><img src="img/birthday.jpg" alt="" loading="lazy" style="object-position:50% 70%"><span>Ծնունդ</span></a>
+    <a class="cat" href="../concept/#wedding"><img src="img/tile-wedding.jpg" alt="" loading="lazy" style="object-position:45% 60%"><span>Հարսանիք</span></a>
+    <a class="cat" href="../concept/"><img src="img/tile-baptism.jpg" alt="" loading="lazy"><span>Մկրտություն</span></a>
+    <a class="cat" href="../concept/#birthday"><img src="img/tile-birthday.jpg" alt="" loading="lazy" style="object-position:50% 70%"><span>Ծնունդ</span></a>
   </section>
 </main>
 
