@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" fill="#F4F0E2">
+  <!-- cloth -->
+  <path d="M18 236 C50 222 96 226 120 230 C150 234 196 222 226 232 C214 246 160 252 120 250 C80 250 36 250 18 236Z" opacity=".85"/>
+  <!-- cake -->
+  <path d="M52 130 C52 120 188 120 188 130 L188 224 C188 236 52 236 52 224Z"/>
+  <!-- candles -->
+  <g>
+    <rect x="80" y="62" width="5" height="64" rx="2"/>
+    <rect x="100" y="50" width="5" height="76" rx="2"/>
+    <rect x="118" y="70" width="5" height="56" rx="2"/>
+    <rect x="136" y="56" width="5" height="70" rx="2"/>
+    <rect x="156" y="66" width="5" height="60" rx="2"/>
+  </g>
+  <g fill="#F4F0E2">
+    <path d="M82.5 58 c-6 -8 -2 -16 0 -22 c3 6 7 14 0 22z"/>
+    <path d="M102.5 46 c-6 -8 -2 -16 0 -22 c3 6 7 14 0 22z"/>
+    <path d="M120.5 66 c-6 -8 -2 -16 0 -22 c3 6 7 14 0 22z"/>
+    <path d="M138.5 52 c-6 -8 -2 -16 0 -22 c3 6 7 14 0 22z"/>
+    <path d="M158.5 62 c-6 -8 -2 -16 0 -22 c3 6 7 14 0 22z"/>
+  </g>
+  <!-- details: frosting edge, pressed flowers, leaves -->
+  <g fill="none" stroke="#6E7140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 136 C62 146 70 140 76 136 C84 146 92 142 98 136 C106 146 114 142 120 136 C128 146 136 142 142 136 C150 146 158 142 164 136 C172 146 180 142 188 136"/>
+    <ellipse cx="98" cy="175" rx="5.0" ry="9.0" transform="rotate(0 98 184)" fill="#A8AE64" stroke="none"/><ellipse cx="98" cy="175" rx="5.0" ry="9.0" transform="rotate(72 98 184)" fill="#A8AE64" stroke="none"/><ellipse cx="98" cy="175" rx="5.0" ry="9.0" transform="rotate(144 98 184)" fill="#A8AE64" stroke="none"/><ellipse cx="98" cy="175" rx="5.0" ry="9.0" transform="rotate(216 98 184)" fill="#A8AE64" stroke="none"/><ellipse cx="98" cy="175" rx="5.0" ry="9.0" transform="rotate(288 98 184)" fill="#A8AE64" stroke="none"/><circle cx="98" cy="184" r="3.8" fill="#F4F0E2" stroke="#6E7140" stroke-width="1.4"/>
+    <ellipse cx="150" cy="164" rx="3.3" ry="6.0" transform="rotate(0 150 170)" fill="#C9B98A" stroke="none"/><ellipse cx="150" cy="164" rx="3.3" ry="6.0" transform="rotate(72 150 170)" fill="#C9B98A" stroke="none"/><ellipse cx="150" cy="164" rx="3.3" ry="6.0" transform="rotate(144 150 170)" fill="#C9B98A" stroke="none"/><ellipse cx="150" cy="164" rx="3.3" ry="6.0" transform="rotate(216 150 170)" fill="#C9B98A" stroke="none"/><ellipse cx="150" cy="164" rx="3.3" ry="6.0" transform="rotate(288 150 170)" fill="#C9B98A" stroke="none"/><circle cx="150" cy="170" r="2.5" fill="#F4F0E2" stroke="#6E7140" stroke-width="1.4"/>
+    <path d="M66 210 c10 -6 18 -16 20 -28 M74 200 c-4 -2 -8 -2 -10 0 M80 192 c4 -2 8 -2 10 1" stroke-width="1.6"/>
+    <path d="M166 206 c-8 -6 -12 -14 -12 -22 M162 198 c4 -2 8 -1 9 2" stroke-width="1.6"/>
+    <path d="M82.5 46 c0 4 0 6 0 8 M102.5 34 v8 M120.5 54 v8 M138.5 40 v8 M158.5 50 v8" stroke-width="1.4"/>
+  </g>
+</svg>

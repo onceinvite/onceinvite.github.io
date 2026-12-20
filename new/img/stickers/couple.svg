@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="#F4F0E2" stroke="none">
+  <!-- veil (behind bride) -->
+  <path d="M150 40 C178 52 196 96 206 150 C214 196 224 236 232 262 C214 262 196 258 182 250 C176 200 168 150 160 104 C156 80 152 60 150 40Z" opacity=".78"/>
+  <!-- groom -->
+  <circle cx="78" cy="44" r="15"/>
+  <path d="M64 37 C66 26 88 24 93 37 C86 33 72 33 64 37Z" fill="#E6E0CC"/>
+  <path d="M71 59 L85 59 L87 66 L69 66Z"/>
+  <path d="M56 70 C62 64 94 64 100 70 L104 132 C104 138 98 142 94 142 L62 142 C56 142 52 138 52 132Z"/>
+  <path d="M100 74 C108 88 114 104 120 118 L113 122 C106 110 100 98 96 86Z"/>
+  <path d="M56 74 C50 92 48 110 50 128 L58 128 C58 112 60 96 62 84Z"/>
+  <path d="M62 140 L76 140 L75 248 L63 248Z"/>
+  <path d="M80 140 L94 140 L95 248 L82 248Z"/>
+  <path d="M58 246 C58 241 76 241 77 247 L77 252 L58 252Z"/>
+  <path d="M80 246 C80 241 99 241 100 248 L100 252 L80 252Z"/>
+  <!-- bride -->
+  <circle cx="148" cy="46" r="14"/>
+  <circle cx="160" cy="37" r="7"/>
+  <path d="M136 64 C142 60 156 60 162 64 L158 104 L140 104Z"/>
+  <path d="M138 70 C130 86 124 104 118 118 L124 122 C132 108 138 94 142 82Z"/>
+  <path d="M140 102 L158 102 C168 140 186 196 198 252 C174 258 126 260 104 254 C116 200 130 146 140 102Z"/>
+  <!-- bouquet -->
+  <circle cx="118" cy="124" r="7"/><circle cx="110" cy="128" r="6"/><circle cx="125" cy="131" r="6"/>
+  <!-- hand-drawn details -->
+  <g fill="none" stroke="#6E7140" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 66 L72 84 M78 66 L84 84"/>
+    <path d="M78 92 v1 M78 104 v1" stroke-width="3"/>
+    <path d="M141 104 C146 106 152 106 157 104"/>
+    <path d="M146 122 C142 160 134 206 126 248"/>
+    <path d="M154 130 C160 170 168 210 176 246"/>
+    <path d="M110 128 c2 -3 5 -3 7 0 M118 124 c2 -3 5 -3 7 0" stroke-width="1.6"/>
+    <path d="M170 70 C182 110 192 170 204 236" stroke-width="1.4" opacity=".7"/>
+  </g>
+</svg>
