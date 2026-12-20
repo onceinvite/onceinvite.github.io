@@ -112,7 +112,11 @@ body.bar-hidden .bar{display:none}
 .slide.is-on .sticker{animation:stick .9s .35s cubic-bezier(.2,.8,.2,1.2) forwards, bob 6s 1.4s ease-in-out infinite}
 @keyframes stick{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,calc(-50% - 6px)) scale(1)}}
-@media (max-width:600px){.note{top:calc(64px + 8vh)}.sticker{width:46vw;top:45%}}
+.s1 .sticker{width:clamp(120px,10vw,170px);top:41%}
+.s2 .sticker{width:clamp(200px,19vw,290px);top:47%}
+.s3 .sticker{width:clamp(190px,18vw,270px);top:47%}
+.sticker{filter:drop-shadow(0 2px 10px rgba(20,22,12,.28))}
+@media (max-width:600px){.note{top:calc(64px + 8vh)}.s1 .sticker{width:36vw;top:44%}.s2 .sticker{width:62vw;top:46%}.s3 .sticker{width:58vw;top:46%}}
 
 /* ---------- Under the hero ---------- */
 .intro{padding:clamp(70px,10vw,120px) 22px;text-align:center;max-width:760px;margin:0 auto}
@@ -202,9 +206,9 @@ body.bar-hidden .bar{display:none}
 <main>
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Once">
     <div class="slide s1 is-on">
-      <picture><img src="img/meadow-1.jpg" alt="Մարգագետին՝ սպիտակ վայրի ծաղիկներով" fetchpriority="high"></picture>
+      <picture><img src="img/ararat.jpg" alt="Արարատը և ծիրանի այգին արևածագին" fetchpriority="high"></picture>
       <p class="note" aria-hidden="true">say yes, once.</p>
-      <img class="sticker" src="img/stickers/couple.svg" alt="Հարսն ու փեսան">
+      <img class="sticker" src="img/stickers/couple-line.svg" alt="Հարսն ու փեսան՝ գծանկար">
       <div class="slide__text">
         <p class="eyebrow">Հարսանյաց հրավիրատոմսեր</p>
         <h1>Կյանքում իսկական սիրուն «այո» ասելը լինում է <em>մեկ անգամ</em></h1>
@@ -212,9 +216,9 @@ body.bar-hidden .bar{display:none}
       </div>
     </div>
     <div class="slide s2">
-      <picture><img src="img/meadow-2.jpg" alt="Արևի լույսով խոտեր" loading="lazy"></picture>
+      <picture><img src="img/ararat.jpg" alt="Արարատը և ծիրանի այգին արևածագին" loading="lazy"></picture>
       <p class="note" aria-hidden="true">the first blessing.</p>
-      <img class="sticker" src="img/stickers/dove.svg" alt="Աղավնի՝ ձիթենու ճյուղով">
+      <img class="sticker" src="img/stickers/church.svg" alt="Հայկական եկեղեցի">
       <div class="slide__text">
         <p class="eyebrow">Մկրտության հրավիրատոմսեր</p>
         <h2>Առաջին օրհնությունը տրվում է <em>մեկ անգամ</em></h2>
@@ -222,9 +226,9 @@ body.bar-hidden .bar{display:none}
       </div>
     </div>
     <div class="slide s3">
-      <picture><img src="img/meadow-3.jpg" alt="Ոսկեգույն դաշտ մայրամուտին" loading="lazy"></picture>
+      <picture><img src="img/ararat.jpg" alt="Արարատը և ծիրանի այգին արևածագին" loading="lazy"></picture>
       <p class="note" aria-hidden="true">this age comes once.</p>
-      <img class="sticker" src="img/stickers/cake.svg" alt="Տորթ՝ մոմերով">
+      <img class="sticker" src="img/stickers/cake-line.svg" alt="Տորթ՝ մոմերով, գծանկար">
       <div class="slide__text">
         <p class="eyebrow">Ծննդյան հրավիրատոմսեր</p>
         <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
