@@ -52,7 +52,7 @@ body.bar-hidden .bar{display:none}
 .head__right{display:flex;justify-content:flex-end;align-items:center;gap:22px}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;margin-left:-8px}
 .icon-btn svg{width:26px;height:26px}
-.logo{display:block;width:132px;aspect-ratio:1124/281;background:currentColor;
+.logo{display:block;width:118px;aspect-ratio:1124/281;background:currentColor;
   -webkit-mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat;
           mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat}
 .nav{display:flex;gap:26px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-stretch:87%}
@@ -73,44 +73,35 @@ body.bar-hidden .bar{display:none}
 .slide picture{position:absolute;inset:0;display:block;overflow:hidden}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 /* new photo slides in from the side (like the reference video) */
-.slide.is-on picture{animation:wipeIn 1.1s cubic-bezier(.7,0,.2,1) both}
+.slide.is-on picture{animation:wipeIn 1.6s cubic-bezier(.65,0,.25,1) both}
 .hero.back .slide.is-on picture{animation-name:wipeInBack}
 @keyframes wipeIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 @keyframes wipeInBack{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.slide.is-on img{animation:zoomOut 7s ease-out both}
-@keyframes zoomOut{from{transform:scale(1.08)}to{transform:scale(1)}}
+.slide.is-on img{animation:zoomOut 9s ease-out both}
+@keyframes zoomOut{from{transform:scale(1.04)}to{transform:scale(1)}}
 .slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(28,30,16,.40) 0%,rgba(28,30,16,0) 24%,rgba(28,30,16,0) 42%,rgba(28,30,16,.52) 100%)}
+  background:linear-gradient(180deg,rgba(28,30,16,.32) 0%,rgba(28,30,16,0) 22%,rgba(28,30,16,0) 55%,rgba(28,30,16,.42) 100%)}
 .slide.is-leaving::after{opacity:1}
-.slide__text{position:absolute;z-index:3;left:0;right:0;bottom:clamp(104px,15vh,150px);text-align:center;padding:0 22px}
-.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px;opacity:.95}
-.slide h1,.slide h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.6vw,60px);line-height:1.16;letter-spacing:-.005em;
-  max-width:17ch;margin:0 auto 30px;text-wrap:balance}
-.slide h1 em,.slide h2 em{font-style:italic;font-weight:200}
+.slide__text{position:absolute;z-index:3;left:0;right:0;bottom:clamp(56px,9vh,96px);text-align:center;padding:0 28px}
+.eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:14px;opacity:.85;font-weight:400}
+.slide h1,.slide h2{font-family:var(--serif);font-weight:200;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
+  max-width:24ch;margin:0 auto 22px;text-wrap:balance}
+.slide h1 em,.slide h2 em{font-style:italic;font-weight:200;white-space:nowrap}
 /* text rises line by line: eyebrow, title, button */
-.slide__text>*{opacity:0;transform:translateY(28px)}
-.slide.is-on .slide__text>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.slide__text>*{opacity:0;transform:translateY(16px)}
+.slide.is-on .slide__text>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
 .slide.is-on .slide__text>:nth-child(1){animation-delay:.55s}
 .slide.is-on .slide__text>:nth-child(2){animation-delay:.75s}
 .slide.is-on .slide__text>:nth-child(3){animation-delay:1.05s}
 @keyframes rise{to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:240px;padding:17px 30px;background:#fff;color:var(--ink);
-  border-radius:8px;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;font-stretch:87%;font-weight:500;transition:background .25s,color .25s}
-.btn:hover{background:var(--olive);color:#fff}
-.ctrls{position:absolute;z-index:5;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
-.ctrl{width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink);border-radius:4px;position:relative}
-.ctrl svg{width:15px;height:15px}
-.ctrl.pause{background:transparent;color:#fff;border-radius:50%;margin-left:6px}
-.ctrl.pause .ring{position:absolute;inset:0;width:36px;height:36px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.3;stroke-dasharray:104;stroke-dashoffset:104}
-.hero.run .ring circle{animation:ring var(--dur,6s) linear forwards}
-.hero.paused .ring circle{animation-play-state:paused}
-@keyframes ring{to{stroke-dashoffset:0}}
-.i-play{display:none}
-.hero.paused .i-play{display:block}.hero.paused .i-pause{display:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  font-weight:400;border-bottom:1px solid rgba(255,255,255,.7);transition:gap .3s,border-color .3s}
+.btn::after{content:"→";letter-spacing:0;font-size:13px}
+.btn:hover{gap:16px;border-color:#fff}
 
 /* focus points */
-.s1 img{object-position:45% 50%}
+.s1 img{object-position:50% 15%}
+@media (max-width:700px){.s1 img{object-position:50% 50%}}
 .s2 img{object-position:50% 55%}
 .s3 img{object-position:52% 60%}
 
@@ -146,15 +137,14 @@ body.bar-hidden .bar{display:none}
 .drawer.is-open .drawer__panel{transform:none}
 .drawer__panel .icon-btn{align-self:flex-start;margin-bottom:18px}
 .drawer__panel a.big{font-family:var(--serif);font-weight:300;font-size:26px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.drawer__panel .btn{margin-top:26px;background:var(--olive);color:#fff}
+.drawer__panel .btn{margin-top:30px;align-self:flex-start;color:var(--ink);border-color:var(--ink)}
 
 @media (max-width:600px){
   .bar,.bar__msg{font-size:12px;padding-left:34px;padding-right:34px}
   .bar__close{right:4px}
   .head{height:64px}
-  .logo{width:104px}
+  .logo{width:96px}
   .order-link{padding:8px 13px;font-size:11px;letter-spacing:.1em}
-  .btn{min-width:0;width:min(100%,300px)}
 }
 @media (prefers-reduced-motion:reduce){
   .slide *,.slide picture,.slide img{animation:none!important;opacity:1!important;transform:none!important}
@@ -231,12 +221,6 @@ body.bar-hidden .bar{display:none}
         <a class="btn" href="../concept/#birthday">Դիտել հավաքածուն</a>
       </div>
     </div>
-    <div class="ctrls">
-      <button type="button" class="ctrl prev" aria-label="Նախորդը"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
-      <button type="button" class="ctrl next" aria-label="Հաջորդը"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-      <button type="button" class="ctrl pause" aria-label="Կանգնեցնել"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="4.5" y="3.5" width="2" height="9"/><rect x="9.5" y="3.5" width="2" height="9"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z"/></svg>
-        <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></button>
-    </div>
   </section>
 
   <section class="intro">
@@ -275,9 +259,9 @@ body.bar-hidden .bar{display:none}
   drawer.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a'))setDrawer(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
 
-  // Hero slider: photo wipes in, text rises; arrows + pause like the reference
+  // Hero slider: photo wipes in, text rises; swipe on phones, no visible controls
   var slides=[].slice.call(hero.querySelectorAll('.slide'));
-  var cur=0,DUR=6500,timer,paused=false;
+  var cur=0,DUR=7000,timer,paused=false;
   hero.style.setProperty('--dur',DUR+'ms');
   function restartRing(){hero.classList.remove('run');void hero.offsetWidth;if(!paused)hero.classList.add('run');}
   function go(n,back){
@@ -286,17 +270,10 @@ body.bar-hidden .bar{display:none}
     hero.classList.toggle('back',!!back);
     prev.classList.remove('is-on');prev.classList.add('is-leaving');
     slides[cur].classList.add('is-on');
-    setTimeout(function(){prev.classList.remove('is-leaving');},1200);
+    setTimeout(function(){prev.classList.remove('is-leaving');},1700);
     schedule();
   }
   function schedule(){clearTimeout(timer);restartRing();if(!paused)timer=setTimeout(function(){go(cur+1);},DUR);}
-  hero.querySelector('.next').addEventListener('click',function(){go(cur+1);});
-  hero.querySelector('.prev').addEventListener('click',function(){go(cur-1,true);});
-  var pb=hero.querySelector('.pause');
-  pb.addEventListener('click',function(){
-    paused=!paused;hero.classList.toggle('paused',paused);pb.setAttribute('aria-label',paused?'Շարունակել':'Կանգնեցնել');
-    if(paused){clearTimeout(timer);}else{schedule();}
-  });
   var x0=null;
   hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1),dx>0);x0=null;});
