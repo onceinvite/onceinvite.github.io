@@ -84,7 +84,7 @@ body.bar-hidden .bar{display:none}
 .slide.is-leaving::after{opacity:1}
 .slide__text{text-shadow:0 1px 14px rgba(20,22,12,.45);position:absolute;z-index:3;left:0;right:0;bottom:clamp(34px,6vh,70px);text-align:center;padding:0 28px}
 
-.eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:14px;opacity:.85;font-weight:400}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;margin-bottom:12px;opacity:.85;font-weight:300}
 .slide h1,.slide h2{font-family:var(--serif);font-weight:200;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
   max-width:24ch;margin:0 auto 22px;text-wrap:balance}
 .slide h1 em,.slide h2 em{font-style:italic;font-weight:200;white-space:nowrap}
@@ -95,7 +95,7 @@ body.bar-hidden .bar{display:none}
 .slide.is-on .slide__text>:nth-child(2){animation-delay:.75s}
 .slide.is-on .slide__text>:nth-child(3){animation-delay:1.05s}
 @keyframes rise{to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:13px;letter-spacing:.04em;
   font-weight:400;border-bottom:1px solid rgba(255,255,255,.7);transition:gap .3s,border-color .3s}
 .btn::after{content:"→";letter-spacing:0;font-size:13px}
 .btn:hover{gap:16px;border-color:#fff}
@@ -115,7 +115,7 @@ body.bar-hidden .bar{display:none}
 .s1 .sticker{width:clamp(120px,10vw,170px);top:41%}
 /* Slide 0: embossed «once.» on olive paper; quiet ink text in the upper part */
 .s0::after{display:none}
-.s1 picture img{object-position:50% 40%}.s2 picture img{object-position:70% 45%}.s3 picture img{object-position:50% 60%}
+.s1 picture img{object-position:50% 40%}.s2 picture img{object-position:52% 45%}.s3 picture img{object-position:50% 60%}
 .s0 .slide__text{bottom:auto;top:calc(100px + 4vh);text-shadow:none;color:#2c3015}
 .s0 .slide__text .eyebrow{text-transform:none;letter-spacing:.06em;font-size:12.5px;opacity:.8}
 .s0 .slide__text h1{font-weight:300}
@@ -193,7 +193,7 @@ body.bar-hidden .bar{display:none}
 <!-- Announcement bar: change the texts here (one <p> per message) -->
 <div class="bar" role="region" aria-label="Նորություններ">
   <p class="bar__msg is-on">Նոր՝ «Դաշտ» և «Ֆոտոխցիկ»<a href="../concept/#wedding">Դիտել</a></p>
-  <p class="bar__msg">Հյուրերի պատասխանները՝ RSVP, մեկ հղումով<a href="../concept/">Ինչպես</a></p>
+  <p class="bar__msg">Հյուրերի պատասխանները՝ մեկ հղումով<a href="../concept/">Ինչպես</a></p>
   <p class="bar__msg">Պատվերը պատրաստ է 2–3 օրում</p>
   <button class="bar__close" type="button" aria-label="Փակել"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
 </div>
@@ -211,7 +211,6 @@ body.bar-hidden .bar{display:none}
   </div>
   <a href="./" aria-label="Once — գլխավոր էջ"><span class="logo"></span></a>
   <div class="head__right">
-    <a class="order-link" href="../concept/#wedding">Պատվիրել</a>
   </div>
 </header>
 
@@ -240,25 +239,25 @@ body.bar-hidden .bar{display:none}
     <div class="slide s1">
       <picture><img src="img/hero-wedding.jpg" alt="Հարսն ու փեսան՝ ձեռք ձեռքի բռնած խոտի վրա" loading="lazy"></picture>
       <div class="slide__text">
-        <p class="eyebrow">Հարսանյաց հրավիրատոմսեր</p>
-        <h2>Կյանքում իսկական սիրուն «այո» ասելը լինում է <em>մեկ անգամ</em></h2>
-        <a class="btn" href="../concept/#wedding">Դիտել հավաքածուն</a>
+        <p class="eyebrow">Հարսանիք</p>
+        <h2>«Այո»-ն ասվում է <em>մեկ անգամ</em></h2>
+        <a class="btn" href="../concept/#wedding">Դիտել</a>
       </div>
     </div>
     <div class="slide s2">
       <picture><img src="img/hero-baptism.jpg" alt="Երեխայի ձեռքը՝ փոքրիկ խաչով, ծնողների ափերում" loading="lazy"></picture>
       <div class="slide__text">
-        <p class="eyebrow">Մկրտության հրավիրատոմսեր</p>
-        <h2>Առաջին օրհնությունը տրվում է <em>մեկ անգամ</em></h2>
-        <a class="btn" href="../concept/">Դիտել հավաքածուն</a>
+        <p class="eyebrow">Մկրտություն</p>
+        <h2>Առաջին օրհնությունը՝ <em>մեկ անգամ</em></h2>
+        <a class="btn" href="../concept/">Դիտել</a>
       </div>
     </div>
     <div class="slide s3">
       <picture><img src="img/hero-birthday.jpg" alt="Տորթ՝ վառվող մոմերով, խոտի վրա" loading="lazy"></picture>
       <div class="slide__text">
-        <p class="eyebrow">Ծննդյան հրավիրատոմսեր</p>
+        <p class="eyebrow">Ծնունդ</p>
         <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
-        <a class="btn" href="../concept/#birthday">Դիտել հավաքածուն</a>
+        <a class="btn" href="../concept/#birthday">Դիտել</a>
       </div>
     </div>
   </section>
