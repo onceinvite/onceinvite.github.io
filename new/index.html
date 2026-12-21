@@ -84,7 +84,7 @@ body.bar-hidden .bar{display:none}
 .slide.is-leaving::after{opacity:1}
 .slide__text{text-shadow:0 1px 14px rgba(20,22,12,.45);position:absolute;z-index:3;left:0;right:0;bottom:clamp(34px,6vh,70px);text-align:center;padding:0 28px}
 
-.eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:14px;opacity:.85;font-weight:400}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;margin-bottom:12px;opacity:.85;font-weight:300}
 .slide h1,.slide h2{font-family:var(--serif);font-weight:200;font-size:clamp(22px,2.5vw,34px);line-height:1.38;letter-spacing:.005em;
   max-width:24ch;margin:0 auto 22px;text-wrap:balance}
 .slide h1 em,.slide h2 em{font-style:italic;font-weight:200;white-space:nowrap}
@@ -95,7 +95,7 @@ body.bar-hidden .bar{display:none}
 .slide.is-on .slide__text>:nth-child(2){animation-delay:.75s}
 .slide.is-on .slide__text>:nth-child(3){animation-delay:1.05s}
 @keyframes rise{to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:#fff;font-size:13px;letter-spacing:.04em;
   font-weight:400;border-bottom:1px solid rgba(255,255,255,.7);transition:gap .3s,border-color .3s}
 .btn::after{content:"→";letter-spacing:0;font-size:13px}
 .btn:hover{gap:16px;border-color:#fff}
@@ -113,27 +113,29 @@ body.bar-hidden .bar{display:none}
 @keyframes stick{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,calc(-50% - 6px)) scale(1)}}
 .s1 .sticker{width:clamp(120px,10vw,170px);top:41%}
-/* Slide 0: hand-painted olive stripes + white paper card with the main message (edit text in the .msg block) */
+/* Slide 0: embossed «once.» on olive paper; quiet ink text in the upper part */
 .s0::after{display:none}
-.msg{position:absolute;z-index:3;left:50%;top:calc(50% + 34px);translate:-50% -50%;width:min(84vw,440px);
-  padding:clamp(70px,9vh,92px) clamp(22px,5vw,44px) clamp(30px,5vh,46px);text-align:center;color:#3f4420;
-  background-color:#FBFAF5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  box-shadow:0 1px 2px rgba(40,44,18,.12),0 18px 40px -12px rgba(40,44,18,.35);
-  opacity:0;animation:msgIn 1.2s .3s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes msgIn{from{opacity:0;translate:-50% calc(-50% + 18px)}to{opacity:1;translate:-50% -50%}}
-.msg__sprig{position:absolute;left:50%;top:-44px;width:118px;translate:-50% 0;filter:drop-shadow(0 3px 3px rgba(40,44,18,.18))}
-.msg__eyebrow{font-size:12.5px;letter-spacing:.06em;color:#6E7140;margin:0 0 12px}
-.msg h1{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.2vw,34px);line-height:1.22;color:#3f4420;margin:0 auto 18px;max-width:14ch;text-wrap:balance}
-.msg__list{list-style:none;margin:0 0 26px;padding:0;font-size:14.5px;font-weight:300;line-height:1.9;color:#4b5228}
-.msg__cta{display:inline-flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-stretch:87%;font-weight:500;color:#3f4420;
-  padding:12px 22px;border:1px solid #3f4420;transition:background .25s,color .25s}
-.msg__cta:hover{background:#3f4420;color:#FBFAF5}
-@media (prefers-reduced-motion:reduce){.msg{animation:none;opacity:1}}
-/* header reads on the light stripes */
-.head{color:#2c3015}
-.order-link:hover{background:#2c3015;color:#FBFAF5}
-
+.s1 picture img{object-position:50% 40%}.s2 picture img{object-position:52% 45%}.s3 picture img{object-position:50% 60%}
+.s0 .slide__text{bottom:auto;top:calc(100px + 4vh);text-shadow:none;color:#2c3015}
+.s0 .slide__text .eyebrow{text-transform:none;letter-spacing:.06em;font-size:12.5px;opacity:.8}
+.s0 .slide__text h1{font-weight:300}
+.s0 .slide__text .btn{color:#2c3015;border-bottom:1px solid #F4F0E2;box-shadow:0 1px 0 rgba(44,48,21,.25)}
+/* focal point: a real invitation (W10) lying on the paper */
+.hp{position:absolute;z-index:2;left:50%;top:calc(100px + 4vh + 190px);width:clamp(132px,36vw,170px);aspect-ratio:390/844;
+  translate:-50% 30px;rotate:-5deg;opacity:0;border-radius:24px;padding:5px;background:#23241c;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 34px 40px -16px rgba(38,42,14,.55),0 10px 18px -6px rgba(38,42,14,.35),22px 40px 60px -20px rgba(38,42,14,.35)}
+.hp img{width:100%;height:100%;object-fit:cover;border-radius:19px;display:block}
+.hp::after{content:"";position:absolute;inset:5px;border-radius:19px;background:linear-gradient(125deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%);pointer-events:none}
+.hp__tag{position:absolute;left:calc(100% + 14px);top:18%;width:max-content;font-family:var(--serif);font-style:italic;font-weight:300;font-size:14px;color:#2c3015;rotate:5deg;opacity:.8}
+.hp__tag::before{content:"←";margin-right:6px}
+.s0.is-on .hp{animation:hpIn 1.4s .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hpIn{to{opacity:1;translate:-50% 0}}
+@media (min-width:900px){
+  .s0 .slide__text{top:50%;translate:0 -70%;left:8vw;right:auto;text-align:left;padding:0;max-width:440px}
+  .hp{left:auto;right:16vw;top:calc(50% - 250px);width:clamp(180px,16vw,240px);translate:0 30px}
+  @keyframes hpIn{to{opacity:1;translate:0 0}}
+}
+@media (prefers-reduced-motion:reduce){.hp{opacity:1;translate:-50% 0}}
 .s2 .sticker{width:clamp(200px,19vw,290px);top:47%}
 .s3 .sticker{width:clamp(190px,18vw,270px);top:47%}
 .sticker{filter:drop-shadow(0 0 1px rgba(20,22,12,.5)) drop-shadow(0 2px 12px rgba(20,22,12,.45))}
@@ -191,7 +193,7 @@ body.bar-hidden .bar{display:none}
 <!-- Announcement bar: change the texts here (one <p> per message) -->
 <div class="bar" role="region" aria-label="Նորություններ">
   <p class="bar__msg is-on">Նոր՝ «Դաշտ» և «Ֆոտոխցիկ»<a href="../concept/#wedding">Դիտել</a></p>
-  <p class="bar__msg">Հյուրերի պատասխանները՝ RSVP, մեկ հղումով<a href="../concept/">Ինչպես</a></p>
+  <p class="bar__msg">Հյուրերի պատասխանները՝ մեկ հղումով<a href="../concept/">Ինչպես</a></p>
   <p class="bar__msg">Պատվերը պատրաստ է 2–3 օրում</p>
   <button class="bar__close" type="button" aria-label="Փակել"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
 </div>
@@ -209,7 +211,6 @@ body.bar-hidden .bar{display:none}
   </div>
   <a href="./" aria-label="Once — գլխավոր էջ"><span class="logo"></span></a>
   <div class="head__right">
-    <a class="order-link" href="../concept/#wedding">Պատվիրել</a>
   </div>
 </header>
 
@@ -227,20 +228,36 @@ body.bar-hidden .bar{display:none}
 <main>
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Once">
     <div class="slide s0 is-on">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/stripes-m.jpg"><img src="img/stripes.jpg" alt="" fetchpriority="high"></picture>
-      <div class="msg">
-        <svg class="msg__sprig" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0 C61 30 58 52 60 92" fill="none" stroke="#6E7140" stroke-width="1.6" stroke-linecap="round"/>
-          <g fill="#8E9550"><ellipse cx="47" cy="44" rx="15" ry="5.5" transform="rotate(-35 47 44)"/><ellipse cx="73" cy="52" rx="15" ry="5.5" transform="rotate(35 73 52)"/><ellipse cx="46" cy="66" rx="14" ry="5" transform="rotate(-50 46 66)"/><ellipse cx="74" cy="74" rx="14" ry="5" transform="rotate(50 74 74)"/></g>
-          <g fill="#A8AE64"><ellipse cx="50" cy="83" rx="12" ry="4.5" transform="rotate(-65 50 83)"/><ellipse cx="70" cy="88" rx="12" ry="4.5" transform="rotate(65 70 88)"/><ellipse cx="60" cy="98" rx="4.5" ry="9"/></g>
-          <circle cx="57" cy="60" r="2.6" fill="#E7EFE4" stroke="#6E7140" stroke-width=".8"/><circle cx="63" cy="64" r="2.6" fill="#E7EFE4" stroke="#6E7140" stroke-width=".8"/></svg>
-        <p class="msg__eyebrow">Առցանց հրավիրատոմսեր</p>
-        <h1>Մեկ հղում՝ ձեր ամենակարևոր օրվա համար</h1>
-        <ul class="msg__list">
-          <li>Հարսանիք · Մկրտություն · Ծնունդ</li>
-          <li>Հյուրերի պատասխանները՝ մեկ տեղում</li>
-          <li>Պատրաստ է 2–3 օրում</li>
-        </ul>
-        <a class="msg__cta" href="../concept/">Ընտրել հրավիրատոմս <span aria-hidden="true">→</span></a>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/once-paper-m.jpg"><img src="img/once-paper.jpg" alt="Ձիթապտղագույն թուղթ՝ դաջված once. գրությամբ" fetchpriority="high"></picture>
+      <div class="slide__text">
+        <p class="eyebrow">Առցանց հրավիրատոմսեր</p>
+        <h1>Պահեր, որ լինում են <em>մեկ անգամ</em></h1>
+        <a class="btn" href="../concept/">Ընտրել հրավիրատոմս</a>
+      </div>
+      <a class="hp" href="../templates/wedding/w10/" aria-label="Դիտել «Դաշտ» հրավիրատոմսը"><img src="../assets/img/phones/w10.jpg" alt="«Դաշտ» առցանց հրավիրատոմսը հեռախոսում"><span class="hp__tag">«Դաշտ»</span></a>
+    </div>
+    <div class="slide s1">
+      <picture><img src="img/hero-wedding.jpg" alt="Հարսն ու փեսան՝ ձեռք ձեռքի բռնած խոտի վրա" loading="lazy"></picture>
+      <div class="slide__text">
+        <p class="eyebrow">Հարսանիք</p>
+        <h2>«Այո»-ն ասվում է <em>մեկ անգամ</em></h2>
+        <a class="btn" href="../concept/#wedding">Դիտել</a>
+      </div>
+    </div>
+    <div class="slide s2">
+      <picture><img src="img/hero-baptism.jpg" alt="Երեխայի ձեռքը՝ փոքրիկ խաչով, ծնողների ափերում" loading="lazy"></picture>
+      <div class="slide__text">
+        <p class="eyebrow">Մկրտություն</p>
+        <h2>Առաջին օրհնությունը՝ <em>մեկ անգամ</em></h2>
+        <a class="btn" href="../concept/">Դիտել</a>
+      </div>
+    </div>
+    <div class="slide s3">
+      <picture><img src="img/hero-birthday.jpg" alt="Տորթ՝ վառվող մոմերով, խոտի վրա" loading="lazy"></picture>
+      <div class="slide__text">
+        <p class="eyebrow">Ծնունդ</p>
+        <h2>Այս տարիքը լինում է <em>մեկ անգամ</em></h2>
+        <a class="btn" href="../concept/#birthday">Դիտել</a>
       </div>
     </div>
   </section>
