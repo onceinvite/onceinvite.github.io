@@ -6,35 +6,35 @@
 <title>Once — առցանց հրավիրատոմսեր (3D banner, նախատիպ)</title>
 <meta name="description" content="Once — առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան համար։">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#E9DCE3">
+<meta name="theme-color" content="#EEEDE3">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@75..100,300..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/sky-pink.jpg" media="(min-width:900px)">
-<link rel="preload" as="image" href="img/sky-pink-m.jpg" media="(max-width:899px)">
+<link rel="preload" as="image" href="img/sky-sage.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="img/sky-sage-m.jpg" media="(max-width:899px)">
 <link rel="preload" as="image" href="screens/w06.jpg">
 <style>
 :root{
   --olive:#A8AE64;        /* logo colour */
-  --olive-deep:#7c8240;   /* same green, a step darker, for text on the light sky */
+  --olive-deep:#737a3c;   /* same green, a step darker, for text on the light sky */
   --ink:#2c3015;
   --serif:"Noto Serif Armenian",Georgia,serif;
   --sans:"Noto Sans Armenian",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--ink);background:#efe9e6;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:#F2F0E8;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- Banner ---------- */
 .banner{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
-.sky{position:absolute;inset:-3%;z-index:-2;background:url(img/sky-pink.jpg) center/cover;
+.sky{position:absolute;inset:-3%;z-index:-2;background:url(img/sky-sage.jpg) center/cover;
   transform:translate3d(var(--sx,0),var(--sy,0),0) scale(1.03);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 /* soft cream wash top and bottom so the text and the green logo sit calmly on the clouds */
 .banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(246,243,236,.35) 0%,rgba(246,243,236,0) 22%,rgba(246,243,236,0) 60%,rgba(246,243,236,.55) 100%)}
+  background:linear-gradient(180deg,rgba(244,242,234,.25) 0%,rgba(244,242,234,0) 25%,rgba(244,242,234,0) 65%,rgba(244,242,234,.5) 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #gl.is-drag{cursor:grabbing}
 
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo{display:block;width:132px;aspect-ratio:1124/281;background:var(--olive);
   -webkit-mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat;
           mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat;
-  filter:drop-shadow(0 1px 14px rgba(255,255,255,.55))}
+}
 .head__nav{display:flex;gap:24px;font-size:13px;color:var(--ink)}
 .head__nav a{opacity:.85;border-bottom:1px solid transparent;padding:4px 0}
 .head__nav a:hover{border-color:currentColor}
@@ -147,7 +147,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const banner = document.getElementById('banner');
 const canvas = document.getElementById('gl');
 const isMobile = () => innerWidth < 900;
-if (isMobile()) document.querySelector('.sky').style.backgroundImage = 'url(img/sky-pink-m.jpg)';
+if (isMobile()) document.querySelector('.sky').style.backgroundImage = 'url(img/sky-sage-m.jpg)';
 
 /* ---------- Renderer ---------- */
 let renderer;
@@ -187,13 +187,13 @@ function planeUV(geo){ // map shape coordinates to 0..1 uv
 }
 
 const root = new THREE.Group(); scene.add(root);   // floats
-const phone = new THREE.Group(); root.add(phone);  // flips
+const phone = new THREE.Group(); root.add(phone);
 
 // titanium frame
 const bv = .05;
 const bodyGeo = new THREE.ExtrudeGeometry(rrect(W-2*bv, H-2*bv, R-bv), { depth:D-2*bv, bevelEnabled:true, bevelThickness:bv, bevelSize:bv, bevelSegments:10, curveSegments:32 });
 bodyGeo.translate(0, 0, -(D-2*bv)/2);
-const frameMat = new THREE.MeshPhysicalMaterial({ color:'#d9d1c3', metalness:1, roughness:.28, clearcoat:.4, clearcoatRoughness:.2 });
+const frameMat = new THREE.MeshPhysicalMaterial({ color:'#d3d0c2', metalness:1, roughness:.28, clearcoat:.4, clearcoatRoughness:.2 });
 phone.add(new THREE.Mesh(bodyGeo, frameMat));
 const FZ = D/2;  // front face z
 
@@ -204,9 +204,12 @@ glass.position.z = FZ + .0006; phone.add(glass);
 const screenMat = new THREE.MeshBasicMaterial({ color:0xffffff, toneMapped:false });
 const screen = new THREE.Mesh(planeUV(new THREE.ShapeGeometry(rrect(SW, SH, SR), 32)), screenMat);
 screen.position.z = FZ + .0012; phone.add(screen);
+const screen2Mat = new THREE.MeshBasicMaterial({ color:0xffffff, toneMapped:false, transparent:true, opacity:0, depthWrite:false });
+const screen2 = new THREE.Mesh(screen.geometry, screen2Mat);
+screen2.position.z = FZ + .0015; phone.add(screen2);
 // dynamic island
 const island = new THREE.Mesh(new THREE.ShapeGeometry(rrect(.40, .118, .059), 16), new THREE.MeshBasicMaterial({ color:0x000000 }));
-island.position.set(0, SH/2 - .11, FZ + .0018); phone.add(island);
+island.position.set(0, SH/2 - .11, FZ + .002); phone.add(island);
 // glass glare (slides as the phone turns)
 const glareTex = (()=>{ const c=document.createElement('canvas'); c.width=256; c.height=512; const g=c.getContext('2d');
   const gr=g.createLinearGradient(0,0,256,512); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.42,'rgba(255,255,255,0)');
@@ -216,30 +219,9 @@ const glareMat = new THREE.MeshBasicMaterial({ map:glareTex, transparent:true, o
 const glare = new THREE.Mesh(planeUV(new THREE.ShapeGeometry(rrect(SW, SH, SR), 32)), glareMat);
 glare.position.z = FZ + .0024; phone.add(glare);
 
-// back: frosted glass, camera bump, once. logo in the brand green
-const back = new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.1, H-.1, R-.05), 32),
-  new THREE.MeshPhysicalMaterial({ color:'#e9e3d7', roughness:.55, metalness:0, clearcoat:.3, clearcoatRoughness:.6 }));
+// back (never turned to the viewer, kept plain)
+const back = new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.1, H-.1, R-.05), 32), new THREE.MeshStandardMaterial({ color:'#d8d4c6', roughness:.5 }));
 back.rotation.y = Math.PI; back.position.z = -FZ - .0006; phone.add(back);
-const CX = W/2 - .39, CY = H/2 - .39;  // camera block centre (seen from the back it sits top-left)
-const bump = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(.62, .62, .16), { depth:.012, bevelEnabled:true, bevelThickness:.012, bevelSize:.012, bevelSegments:5, curveSegments:24 }),
-  new THREE.MeshPhysicalMaterial({ color:'#e2dccf', roughness:.2, clearcoat:1, clearcoatRoughness:.08 }));
-bump.rotation.y = Math.PI; bump.position.set(CX, CY, -FZ - .001); phone.add(bump);
-const lensMat = new THREE.MeshPhysicalMaterial({ color:'#0a0c12', roughness:.05, metalness:.2, clearcoat:1 });
-const ringMat = new THREE.MeshPhysicalMaterial({ color:'#cfc6b6', metalness:1, roughness:.25 });
-[[-.13,.13],[-.13,-.13],[.13,0]].forEach(([x,y])=>{
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.03,40), ringMat);
-  ring.rotation.x = Math.PI/2; ring.position.set(CX - x, CY + y, -FZ - .04); phone.add(ring);
-  const lens = new THREE.Mesh(new THREE.CylinderGeometry(.078,.078,.032,40), lensMat);
-  lens.rotation.x = Math.PI/2; lens.position.set(CX - x, CY + y, -FZ - .042); phone.add(lens);
-});
-const flash = new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.01,20), new THREE.MeshStandardMaterial({ color:'#f3ecd8', roughness:.4 }));
-flash.rotation.x = Math.PI/2; flash.position.set(CX - .13, CY - .2, -FZ - .028); phone.add(flash);
-const logoMat = new THREE.MeshPhysicalMaterial({ color:'#A8AE64', roughness:.35, metalness:.1, transparent:true, opacity:0, clearcoat:.6 });
-const logo = new THREE.Mesh(new THREE.PlaneGeometry(.78, .78*281/1124), logoMat);
-logo.rotation.y = Math.PI; logo.position.set(0, -.15, -FZ - .0015); phone.add(logo);
-(()=>{ const img = new Image(); img.onload = ()=>{ const c=document.createElement('canvas'); c.width=1124; c.height=281;
-  c.getContext('2d').drawImage(img,0,0,1124,281); const t=new THREE.CanvasTexture(c); t.anisotropy=maxAniso;
-  logoMat.alphaMap = t; logoMat.opacity = 1; logoMat.needsUpdate = true; }; img.src = '../assets/img/once-logo-cream.svg'; })();
 
 // side buttons
 function sideBtn(x, y, h){ const m = new THREE.Mesh(new THREE.CapsuleGeometry(.018, h, 4, 12), frameMat); m.position.set(x, y, 0); phone.add(m); }
@@ -280,42 +262,43 @@ function setLabel(i){
 }
 
 /* ---------- Timeline ----------
-   hold → swipe, pause, swipe … (like a guest scrolling) → the phone flips → next invitation */
-const HOLD = 1.6, SWIPE = .85, PAUSE = 1.05, END = 1.1, FLIP = 1.5, MAX_SWIPES = 6;
-let cur = 0, curTex = null, phase = 'wait', pt = 0, scrollS = 0, fromS = 0, swipes = 0, swipeN = 1, stepS = 1;
-let flipFrom = 0, flipAngle = 0, nextIdx = 1, nextTex = null;
+   hold → one smooth, unbroken scroll to the bottom → the next invitation fades in on the screen */
+const HOLD = 1.4, PER_SCREEN = 1.5, END = .9, FADE = 1.1;
+let cur = 0, curTex = null, phase = 'wait', pt = 0, scrollS = 0, scrollDur = 6, nextIdx = 1, nextTex = null;
 function show(i, t){
   cur = i; curTex = t; screenMat.map = t; screenMat.needsUpdate = true;
-  scrollS = 0; showScroll(t, 0); swipes = 0;
-  swipeN = Math.max(1, Math.min(MAX_SWIPES, Math.ceil(1 / t.userData.view - 1))); stepS = 1 / swipeN;
+  scrollS = 0; showScroll(t, 0);
+  scrollDur = Math.max(4, (1 / t.userData.view - 1) * PER_SCREEN);
   setLabel(i); loadTex((i + 1) % DEMOS.length);
 }
-function startFlip(i){ nextIdx = i; nextTex = null; loadTex(i).then(t => { if (nextIdx === i) nextTex = t; }); phase = 'flip'; pt = 0; flipFrom = flipAngle; }
-function goTo(i){ if (phase === 'flip' || phase === 'wait' || i === cur) return; startFlip(i); }
+function startFade(i){
+  nextIdx = i; nextTex = null; phase = 'fade'; pt = 0;
+  loadTex(i).then(t => { if (nextIdx === i){ nextTex = t; showScroll(t, 0); screen2Mat.map = t; screen2Mat.needsUpdate = true; } });
+}
+function goTo(i){ if (phase === 'fade' || phase === 'wait' || i === cur) return; startFade(i); }
 
 const easeIO = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+const easeSine = t => .5 - Math.cos(Math.PI*t)/2;
 const easeOut = t => 1 - Math.pow(1-t, 3);
 function step(dt){
   pt += dt;
-  if (phase === 'hold'){ if (pt > HOLD){ phase = 'swipe'; pt = 0; fromS = scrollS; } }
-  else if (phase === 'swipe'){
-    const k = Math.min(1, pt / SWIPE);
-    scrollS = Math.min(1, fromS + stepS * easeIO(k)); showScroll(curTex, scrollS);
-    if (k >= 1){ swipes++; phase = swipes >= swipeN ? 'end' : 'pause'; pt = 0; }
+  if (phase === 'hold'){ if (pt > HOLD){ phase = 'scroll'; pt = 0; } }
+  else if (phase === 'scroll'){
+    const k = Math.min(1, pt / scrollDur);
+    scrollS = easeSine(k); showScroll(curTex, scrollS);
+    if (k >= 1){ phase = 'end'; pt = 0; }
   }
-  else if (phase === 'pause'){ if (pt > PAUSE){ phase = 'swipe'; pt = 0; fromS = scrollS; } }
-  else if (phase === 'end'){ if (pt > END) startFlip((cur + 1) % DEMOS.length); }
-  else if (phase === 'flip'){
-    let k = Math.min(1, pt / FLIP);
-    if (k >= .5 && cur !== nextIdx){
-      if (nextTex) show(nextIdx, nextTex);      // the back faces us: swap the screen
-      else { k = .5; pt = FLIP * .5; }          // image still loading: wait with the back to us
+  else if (phase === 'end'){ if (pt > END) startFade((cur + 1) % DEMOS.length); }
+  else if (phase === 'fade'){
+    if (!nextTex){ pt = 0; }                       // still loading
+    else {
+      const k = Math.min(1, pt / FADE);
+      screen2Mat.opacity = easeIO(k);
+      if (k >= 1){ show(nextIdx, nextTex); screen2Mat.opacity = 0; phase = 'hold'; pt = 0; }
     }
-    flipAngle = flipFrom + Math.PI * 2 * easeIO(k);
-    if (k >= 1){ flipAngle %= Math.PI * 2; phase = 'hold'; pt = 0; }
   }
   const bar = dots.children[cur] && dots.children[cur].firstChild;
-  if (bar) bar.style.transform = `scaleX(${phase==='flip' ? 1 : phase==='end' ? 1 : scrollS})`;
+  if (bar) bar.style.transform = `scaleX(${phase==='fade' || phase==='end' ? 1 : scrollS})`;
 }
 
 /* ---------- Interaction: drag to turn, tap to open the demo ---------- */
@@ -336,7 +319,7 @@ addEventListener('pointermove', e => {
   if (!moved && e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8){ drag = null; return; }
   moved += Math.abs(dx);
   if (moved > 4){ canvas.classList.add('is-drag'); try{ canvas.setPointerCapture(e.pointerId); }catch(_){} }
-  spinV = dx * .012; spinY += spinV; drag.x = e.clientX; drag.y = e.clientY; lastUser = clock.elapsedTime;
+  spinV = dx * .006; spinY = Math.max(-.45, Math.min(.45, spinY + spinV)); drag.x = e.clientX; drag.y = e.clientY; lastUser = clock.elapsedTime;
 });
 addEventListener('pointerup', e => {
   if (!drag) return; canvas.classList.remove('is-drag');
@@ -374,17 +357,16 @@ function tick(){
   if (phase === 'wait' && curTex && intro > .6){ phase = 'hold'; pt = 0; }
   if (phase !== 'wait') step(reduceMotion ? dt*.6 : dt);
 
-  if (!drag){ spinV *= .92; spinY += spinV; }
-  if (t - lastUser > 2){ const f = Math.round(spinY/(Math.PI*2))*Math.PI*2; spinY += (f - spinY) * Math.min(1, dt*2); }
+  if (!drag){ spinV *= .9; spinY = Math.max(-.45, Math.min(.45, spinY + spinV)); }
+  if (t - lastUser > 1.5) spinY += (0 - spinY) * Math.min(1, dt*2);
   const sway = reduceMotion ? 0 : 1;
-  const lift = phase === 'flip' ? Math.sin(Math.min(1, pt/FLIP) * Math.PI) : 0;
-  phone.rotation.y = flipAngle;
-  root.rotation.y = spinY + (Math.sin(t*.42)*.14 - .16 + look.x*.2) * sway + (1-ie)*1.6;
+  const dip = phase === 'fade' && nextTex ? Math.sin(Math.min(1, pt/FADE) * Math.PI) : 0;   // a soft breath during the change
+  root.rotation.y = spinY + (Math.sin(t*.42)*.14 - .16 + look.x*.2) * sway + (1-ie)*1.1;
   root.rotation.x = (Math.sin(t*.55)*.035 + look.y*.08) * sway - (1-ie)*.35;
   root.rotation.z = (Math.sin(t*.36)*.022 + .03) * sway + (1-ie)*-.25;
-  root.position.y = Math.sin(t*.8)*.04*sway + (1-ie)*3.4 + lift*.06;
-  root.position.z = lift * .5;
-  glareTex.offset.x = (root.rotation.y + phone.rotation.y) * .35;
+  root.position.y = Math.sin(t*.8)*.04*sway + (1-ie)*3.4;
+  root.position.z = -dip * .18;
+  glareTex.offset.x = root.rotation.y * .5;
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
