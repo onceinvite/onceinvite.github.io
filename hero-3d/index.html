@@ -3,620 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Once — 3D հրավիրատոմս (նախատիպ)</title>
-<meta name="description" content="Ստեղծեք ձեր հրավիրատոմսը՝ ընտրեք առիթը, ծրարի և կնիքի գույնը։">
+<title>Once — առցանց հրավիրատոմսեր (3D banner, նախատիպ)</title>
+<meta name="description" content="Once — առցանց հրավիրատոմսեր հարսանիքի, մկրտության և ծննդյան համար։">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#E9D9E3">
+<meta name="theme-color" content="#EEEDE3">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400;500&family=Noto+Sans+Armenian:wdth,wght@75..100,300..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/sky-pink.jpg" media="(min-width:900px)">
-<link rel="preload" as="image" href="img/sky-pink-m.jpg" media="(max-width:899px)">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@200;300;400&family=Noto+Sans+Armenian:wdth,wght@75..100,300..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sky-sage.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="img/sky-sage-m.jpg" media="(max-width:899px)">
+<link rel="preload" as="image" href="screens/w06.jpg">
 <style>
 :root{
-  --olive:#A8AE64; --olive-ink:#5f6431; --ink:#23241c; --muted:#6f6f66; --line:#e6e3da;
+  --olive:#A8AE64;        /* logo colour */
+  --olive-deep:#737a3c;   /* same green, a step darker, for text on the light sky */
+  --ink:#2c3015;
   --serif:"Noto Serif Armenian",Georgia,serif;
   --sans:"Noto Sans Armenian",system-ui,-apple-system,sans-serif;
-  --panel-w:360px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--ink);background:#f4f1ea;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:#F2F0E8;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* ---------- Stage: sky + 3D ---------- */
-.stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
-.sky{position:absolute;inset:-3%;z-index:-2;background-size:cover;background-position:center;
-  opacity:0;transition:opacity 1.2s ease;transform:translate3d(var(--sx,0),var(--sy,0),0) scale(1.02);will-change:transform}
-.sky.is-on{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(120% 80% at 35% 40%,transparent 50%,rgba(40,30,40,.18))}
+/* ---------- Banner ---------- */
+.banner{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:-3%;z-index:-2;background:url(img/sky-sage.jpg) center/cover;
+  transform:translate3d(var(--sx,0),var(--sy,0),0) scale(1.03);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+/* soft cream wash top and bottom so the text and the green logo sit calmly on the clouds */
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(244,242,234,.25) 0%,rgba(244,242,234,0) 25%,rgba(244,242,234,0) 65%,rgba(244,242,234,.5) 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #gl.is-drag{cursor:grabbing}
 
-.head{position:absolute;z-index:5;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 clamp(18px,3.4vw,44px);color:#fff;pointer-events:none}
+.head{position:absolute;z-index:5;top:0;left:0;right:0;height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 clamp(18px,3.4vw,48px);pointer-events:none}
 .head a{pointer-events:auto}
-.logo{display:block;width:104px;aspect-ratio:1124/281;background:currentColor;
+.logo{display:block;width:132px;aspect-ratio:1124/281;background:var(--olive);
   -webkit-mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat;
-          mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat}
-.head__back{font-size:13px;letter-spacing:.02em;opacity:.9;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+          mask:url(../assets/img/once-logo-cream.svg) center/contain no-repeat;
+}
+.head__nav{display:flex;gap:24px;font-size:13px;color:var(--ink)}
+.head__nav a{opacity:.85;border-bottom:1px solid transparent;padding:4px 0}
+.head__nav a:hover{border-color:currentColor}
+.head__right{justify-self:end}
 
-.title{position:absolute;z-index:4;left:clamp(18px,3.4vw,44px);top:clamp(92px,13vh,140px);color:#fff;pointer-events:none;
-  text-shadow:0 1px 30px rgba(80,50,70,.18)}
-.title h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.4vw,92px);line-height:1.02;letter-spacing:-.01em}
-.title p{margin-top:14px;font-size:clamp(13px,1.15vw,15px);font-weight:300;line-height:1.55;max-width:26ch;opacity:.95}
-.title > *{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
-.title p{animation-delay:.18s}
+.copy{position:absolute;z-index:4;left:clamp(18px,6vw,96px);top:50%;transform:translateY(-46%);max-width:480px}
+.copy > *{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-stretch:87%;color:var(--olive-deep);animation-delay:.9s!important}
+.copy h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.3vw,62px);line-height:1.08;margin-top:16px;letter-spacing:-.01em;animation-delay:1.05s!important}
+.copy h1 em{font-style:normal;color:var(--olive-deep)}
+.copy p{margin-top:18px;font-size:15px;line-height:1.6;font-weight:300;max-width:36ch;color:#4a4c3c;animation-delay:1.2s!important}
+.ctas{display:flex;gap:18px;align-items:center;margin-top:28px;animation-delay:1.35s!important}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;background:var(--olive);color:#fff;
+  font-size:14px;letter-spacing:.02em;transition:background .25s}
+.btn:hover{background:var(--olive-deep)}
+.link{font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.85}
 @keyframes rise{to{opacity:1;transform:none}}
 
-.hint{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.04em;
-  opacity:.85;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .6s}
-.hint svg{width:16px;height:16px}
+/* what the phone shows now */
+.now{position:absolute;z-index:4;right:clamp(18px,6vw,96px);bottom:34px;display:flex;align-items:center;gap:16px}
+.now__txt{text-align:right;min-width:180px;transition:opacity .4s}
+.now__txt small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-stretch:87%;color:var(--olive-deep)}
+.now__txt b{display:block;font-family:var(--serif);font-weight:300;font-size:19px;margin-top:3px}
+.dots{display:flex;gap:7px}
+.dots button{width:26px;height:3px;border-radius:2px;background:rgba(44,48,21,.2);position:relative;overflow:hidden;padding:0}
+.dots button::before{content:"";position:absolute;inset:-10px 0}
+.dots button i{position:absolute;inset:0;background:var(--olive-deep);transform-origin:left;transform:scaleX(0)}
+.nogl{display:none}
+.no-webgl .nogl{display:block;position:absolute;right:10%;top:40%;font-size:14px}
 
-.moods{position:absolute;z-index:4;left:clamp(18px,3.4vw,44px);bottom:22px;display:flex;gap:9px}
-.mood{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;
-  box-shadow:0 0 0 1.5px rgba(255,255,255,.85);transition:box-shadow .2s,transform .2s}
-.mood[aria-pressed="true"]{box-shadow:0 0 0 1.5px #fff,0 0 0 4px rgba(255,255,255,.45);transform:scale(1.08)}
-
-.nogl{position:absolute;inset:auto 0 30% 0;text-align:center;color:#fff;font-size:14px;display:none}
-.no-webgl .nogl{display:block}
-
-/* ---------- Panel ---------- */
-.panel{background:#fff;color:var(--ink);font-size:14px}
-.panel__in{padding:22px 22px 24px}
-.p-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-stretch:87%}
-.p-title{font-family:var(--serif);font-weight:400;font-size:21px;margin-top:6px;line-height:1.25}
-.p-sub{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px;font-weight:300}
-.group{margin-top:20px}
-.group__label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:500;margin-bottom:10px}
-.group__label span{font-weight:300;color:var(--muted)}
-
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#f3f1ec;border-radius:999px;padding:3px}
-.seg button{padding:9px 4px;border-radius:999px;font-size:13px;transition:background .25s,box-shadow .25s,color .25s;color:#55554d}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-
-.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.sw button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:7px 2px 7px;border-radius:12px;
-  border:1px solid transparent;font-size:10px;color:#55554d;transition:border-color .2s,background .2s;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw button i{width:32px;height:32px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 -6px 10px rgba(0,0,0,.08)}
-.sw button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:#faf9f6}
-
-.toggle{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;cursor:pointer;user-select:none}
-.toggle input{position:absolute;opacity:0;pointer-events:none}
-.toggle b{position:relative;width:36px;height:21px;border-radius:999px;background:#d9d6cd;transition:background .25s;flex:none}
-.toggle b::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .25s}
-.toggle input:checked + b{background:var(--olive-ink)}
-.toggle input:checked + b::after{transform:translateX(15px)}
-.toggle input:focus-visible + b{outline:2px solid var(--olive-ink);outline-offset:2px}
-
-.actions{display:flex;gap:10px;margin-top:22px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-size:13.5px;white-space:nowrap}
-.btn--ghost{border:1px solid var(--ink);flex:none}
-.btn--main{background:var(--ink);color:#fff;flex:1}
-.btn--main:hover{background:#000}
-.note{margin-top:12px;font-size:11px;color:#9a998f;line-height:1.45}
-
-/* Desktop: floating panel on the right, like a product configurator */
-@media (min-width:900px){
-  .panel{position:absolute;z-index:6;top:96px;right:clamp(18px,3vw,40px);width:var(--panel-w);border-radius:22px;
-    box-shadow:0 20px 60px rgba(60,40,60,.16);max-height:calc(100svh - 120px);overflow:auto;
-    opacity:0;transform:translateY(18px);animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) forwards}
-  .hint{left:calc(50% - var(--panel-w)/2 - 20px)}
-}
-/* Phone / tablet: the 3D stage on top, options below as a sheet */
+/* Phone / tablet: logo on top, phone in the middle, text below */
 @media (max-width:899px){
-  .stage{height:70vh;height:70svh;min-height:480px}
-  .title{top:78px}
-  .title h1{font-size:clamp(30px,8.4vw,44px)}
-  .title h1 br{display:none}
-  .title p{display:none}
-  .hint{bottom:34px;font-size:11.5px}
-  .moods{bottom:34px;left:18px}
-  .hint{left:auto;right:18px;transform:none}
-  .panel{position:relative;z-index:6;margin-top:-22px;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(60,40,60,.08)}
-  .panel__in{padding:22px 18px calc(26px + env(safe-area-inset-bottom))}
+  .head{height:70px}
+  .head__nav{display:none}
+  .head > a{grid-column:2}
+  .logo{width:112px}
+  .copy{left:20px;right:20px;top:auto;bottom:calc(26px + env(safe-area-inset-bottom));transform:none;max-width:none;text-align:center}
+  .eyebrow{display:none}
+  .copy h1{font-size:clamp(25px,7vw,34px);margin-top:0}
+  .copy p{display:none}
+  .ctas{justify-content:center;margin-top:16px;gap:16px}
+  .btn{height:46px;padding:0 22px;font-size:13.5px}
+  .link{font-size:13px}
+  .now{left:0;right:0;bottom:auto;top:calc(var(--phone-bottom,70%) + 12px);justify-content:center;flex-direction:column;gap:8px}
+  .now__txt{text-align:center;min-width:0}
+  .now__txt small{font-size:10px}
+  .now__txt b{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){
-  .title > *,.panel{animation:none;opacity:1;transform:none}
-}
+@media (prefers-reduced-motion:reduce){ .copy > *{animation:none;opacity:1;transform:none} }
 </style>
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
 
-<section class="stage" id="stage" aria-label="3D հրավիրատոմս">
-  <div class="sky is-on" data-sky="pink"></div>
-  <div class="sky" data-sky="dusk"></div>
-  <div class="sky" data-sky="olive"></div>
-  <canvas id="gl" aria-label="Պտտվող ծրար՝ կնիքով։ Սեղմեք՝ բացելու համար։" role="img"></canvas>
+<section class="banner" id="banner" aria-label="Once">
+  <div class="sky"></div>
+  <canvas id="gl" role="img" aria-label="Հեռախոս, որի էկրանին թերթվում են Once-ի հրավիրատոմսերը"></canvas>
 
   <header class="head">
+    <nav class="head__nav" aria-label="Բաժիններ">
+      <a href="../concept/#wedding">Հարսանիք</a>
+      <a href="../concept/">Մկրտություն</a>
+      <a href="../concept/#birthday">Ծնունդ</a>
+    </nav>
     <a href="../new/" aria-label="Once — գլխավոր էջ"><span class="logo"></span></a>
-    <a class="head__back" href="../new/">Գլխավոր</a>
+    <span class="head__right"></span>
   </header>
 
-  <div class="title">
-    <h1>Ստեղծեք <br>ձերը</h1>
-    <p>Ընտրեք առիթը և գույները․ ծրարը կբացվի ճիշտ այնպես, ինչպես ձեր հյուրի մոտ։</p>
+  <div class="copy">
+    <p class="eyebrow">Առցանց հրավիրատոմսեր</p>
+    <h1>Պահեր, որ լինում են <em>մեկ անգամ</em></h1>
+    <p>Հարսանիք, մկրտություն, ծնունդ՝ մեկ հղումով, երաժշտությամբ և հյուրերի պատասխաններով։</p>
+    <div class="ctas">
+      <a class="btn" href="../concept/#wedding">Ընտրել հրավիրատոմս <span aria-hidden="true">→</span></a>
+      <a class="link" id="demoLink" href="../templates/wedding/w06/" target="_blank" rel="noopener">Դիտել դեմոն</a>
+    </div>
   </div>
 
-  <div class="moods" role="group" aria-label="Ֆոն">
-    <button class="mood" data-mood="pink" aria-pressed="true" aria-label="Վարդագույն երկինք" style="background-image:url(img/sky-pink-m.jpg)"></button>
-    <button class="mood" data-mood="dusk" aria-pressed="false" aria-label="Երեկոյան երկինք" style="background-image:url(img/sky-dusk-m.jpg)"></button>
-    <button class="mood" data-mood="olive" aria-pressed="false" aria-label="Ձիթապտղի երկինք" style="background-image:url(img/sky-olive-m.jpg)"></button>
-  </div>
-
-  <div class="hint" id="hint">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
-    Պտտեք · սեղմեք՝ բացելու համար
+  <div class="now" aria-live="polite">
+    <div class="now__txt" id="nowTxt"><small>Հարսանիք</small><b>Ծովափ և կինոկադրեր</b></div>
+    <div class="dots" id="dots"></div>
   </div>
   <p class="nogl">Այս սարքում 3D-ն հասանելի չէ։</p>
 </section>
-
-<aside class="panel" aria-label="Կարգավորումներ">
-  <div class="panel__in">
-    <p class="p-eyebrow">Once · հրավիրատոմս</p>
-    <h2 class="p-title" id="pTitle">Անի &amp; Արամ</h2>
-    <p class="p-sub">Ծրար կնիքով, որը բացվում է հյուրի հեռախոսում։</p>
-
-    <div class="group">
-      <div class="group__label">Առիթ</div>
-      <div class="seg" id="occasion">
-        <button data-v="wedding" aria-pressed="true">Հարսանիք</button>
-        <button data-v="baptism" aria-pressed="false">Մկրտություն</button>
-        <button data-v="birthday" aria-pressed="false">Ծնունդ</button>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group__label">Ծրար <span id="envName">Կաթնագույն</span></div>
-      <div class="sw" id="envSw"></div>
-    </div>
-
-    <div class="group">
-      <div class="group__label">Կնիք <span id="sealName">Բորդո</span></div>
-      <div class="sw" id="sealSw"></div>
-    </div>
-
-    <label class="toggle"><input type="checkbox" id="gold"><b></b> Ոսկեգույն ներդիր</label>
-
-    <div class="actions">
-      <button class="btn btn--ghost" id="openBtn" type="button">Բացել</button>
-      <a class="btn btn--main" href="../new/">Պատվիրել այս ոճով →</a>
-    </div>
-    <p class="note">Նախատիպ։ Գույներն ու տեքստը փոխվում են իրական ժամանակում։</p>
-  </div>
-</aside>
 
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from '../assets/vendor/three/RoomEnvironment.js';
 
-/* ---------------- Options (edit names / colours here) ---------------- */
-const ENVELOPES = [
-  { name:'Կաթնագույն',  hex:'#EEE6D5' },
-  { name:'Ձիթապտղի',    hex:'#A8AE64' },
-  { name:'Փոշեվարդ',    hex:'#DDB7B0' },
-  { name:'Մառախուղ',    hex:'#C4CDD4' },
-  { name:'Անտառ',       hex:'#3F4A36' },
+/* ---------- The invitations the phone shows (in this order) ----------
+   img  = a long screenshot of the demo, 585px wide (made at 390px phone width)
+   link = the live demo                                                    */
+const DEMOS = [
+  { kind:'Հարսանիք', name:'Ծովափ և կինոկադրեր',  img:'screens/w06.jpg', link:'../templates/wedding/w06/' },
+  { kind:'Ծնունդ',    name:'Վարդագույն օդապարիկ', img:'screens/b02.jpg', link:'../templates/birthday/b02/' },
+  { kind:'Հարսանիք', name:'Ֆոտոխցիկ',            img:'screens/w11.jpg', link:'../templates/wedding/w11/' },
 ];
-const SEALS = [
-  { name:'Բորդո',       hex:'#7B1F2A', metal:0 },
-  { name:'Ոսկի',        hex:'#B48C42', metal:.65 },
-  { name:'Ձիթապտղի',    hex:'#5F6431', metal:0 },
-  { name:'Կաթնագույն',  hex:'#E6DCC6', metal:0 },
-  { name:'Սև',          hex:'#1E1E1E', metal:0 },
-];
-const OCCASIONS = {
-  wedding:  { eyebrow:'ՀԱՐՍԱՆԵԿԱՆ ՀՐԱՎԻՐԱՏՈՄՍ', name:'Անի & Արամ', line:'Սիրով հրավիրում ենք կիսելու մեր «այո»-ն', date:'19 · 06 · 2027', place:'Երևան', emblem:'rings' },
-  baptism:  { eyebrow:'ՄԿՐՏՈՒԹՅԱՆ ՀՐԱՎԻՐԱՏՈՄՍ', name:'Դավիթ',      line:'Առաջին օրհնությունը տրվում է մեկ անգամ',  date:'12 · 09 · 2027', place:'Էջմիածին', emblem:'cross' },
-  birthday: { eyebrow:'ԾՆՆԴՅԱՆ ՀՐԱՎԻՐԱՏՈՄՍ',    name:'Միա · 3',    line:'Այս տարիքը լինում է մեկ անգամ',           date:'05 · 04 · 2027', place:'Երևան', emblem:'three' },
-};
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stage = document.getElementById('stage');
+const banner = document.getElementById('banner');
 const canvas = document.getElementById('gl');
-
-/* ---------------- Sky backgrounds ---------------- */
 const isMobile = () => innerWidth < 900;
-function paintSkies(){
-  document.querySelectorAll('.sky').forEach(el=>{
-    el.style.backgroundImage = `url(img/sky-${el.dataset.sky}${isMobile()?'-m':''}.jpg)`;
-  });
-}
-paintSkies();
-document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.mood').forEach(x=>x.setAttribute('aria-pressed', x===b));
-  document.querySelectorAll('.sky').forEach(s=>s.classList.toggle('is-on', s.dataset.sky===b.dataset.mood));
-  document.querySelector('meta[name=theme-color]').content = {pink:'#E9D9E3',dusk:'#D9C8EC',olive:'#DAD9BF'}[b.dataset.mood];
-}));
+if (isMobile()) document.querySelector('.sky').style.backgroundImage = 'url(img/sky-sage-m.jpg)';
 
-/* ---------------- Renderer ---------------- */
+/* ---------- Renderer ---------- */
 let renderer;
-try{
-  renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-}catch(e){ document.body.classList.add('no-webgl'); throw e; }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' }); }
+catch(e){ document.body.classList.add('no-webgl'); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.9;
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
+camera.position.set(0, 0, 10);
+const key = new THREE.DirectionalLight(0xfff3ea, 1.6); key.position.set(-3, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xf1dcff, 1.2); rim.position.set(4, 2, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xfff6f8, 0xd9cfc0, .6));
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-camera.position.set(0, 0, 8);
-
-const key = new THREE.DirectionalLight(0xfff1e6, 2.1);
-key.position.set(-3, 4, 6);
-key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024);
-key.shadow.camera.left = -2.5; key.shadow.camera.right = 2.5;
-key.shadow.camera.top = 2.5;   key.shadow.camera.bottom = -2.5;
-key.shadow.camera.near = 1;    key.shadow.camera.far = 16;
-key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01; key.shadow.radius = 5;
-scene.add(key);
-const rim = new THREE.DirectionalLight(0xf3d9ff, 0.8);
-rim.position.set(4, 1, -3);
-scene.add(rim);
-scene.add(new THREE.HemisphereLight(0xfff4f8, 0xd8c8b8, 0.5));
-
-/* ---------------- Procedural textures ---------------- */
-function canvasTex(w, h, draw, srgb=true){
-  const c = document.createElement('canvas'); c.width=w; c.height=h;
-  draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c);
-  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+/* ---------- Phone geometry (iPhone-like proportions) ---------- */
+const W = 1.43, H = 2.96, D = .16, R = .22;     // body
+const SW = W - .1, SH = H - .1, SR = R - .05;    // screen (390:844 ≈ SW:SH)
+function rrect(w, h, r){
+  const s = new THREE.Shape(), x = -w/2, y = -h/2;
+  s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.absarc(x+w-r, y+r, r, -Math.PI/2, 0);
+  s.lineTo(x+w, y+h-r); s.absarc(x+w-r, y+h-r, r, 0, Math.PI/2);
+  s.lineTo(x+r, y+h); s.absarc(x+r, y+h-r, r, Math.PI/2, Math.PI);
+  s.lineTo(x, y+r); s.absarc(x+r, y+r, r, Math.PI, Math.PI*1.5);
+  return s;
 }
-// Paper grain: soft noise + a few fibres (used as bump + light colour variation)
-const paperBump = canvasTex(512, 512, (g,w,h)=>{
-  const img = g.createImageData(w,h);
-  for (let i=0;i<img.data.length;i+=4){ const v = 128 + (Math.random()-.5)*46; img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=255; }
-  g.putImageData(img,0,0);
-  g.globalAlpha=.08; g.strokeStyle='#fff'; g.lineWidth=1;
-  for(let i=0;i<260;i++){ const x=Math.random()*w,y=Math.random()*h,a=Math.random()*Math.PI,l=6+Math.random()*18;
-    g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a)*l*.5+3,y+Math.sin(a)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l); g.stroke(); }
-}, false);
-paperBump.wrapS = paperBump.wrapT = THREE.RepeatWrapping;
-paperBump.repeat.set(2.2, 2.2);
-
-/* ---------------- Materials ---------------- */
-const paperMat = new THREE.MeshPhysicalMaterial({ color:ENVELOPES[0].hex, roughness:.82, sheen:.35, sheenRoughness:.8, sheenColor:0xffffff,
-  bumpMap:paperBump, bumpScale:.6 });
-const linerPlain = new THREE.MeshStandardMaterial({ roughness:.9, bumpMap:paperBump, bumpScale:.5 });
-const linerGold  = new THREE.MeshStandardMaterial({ color:'#C9A55E', metalness:.75, roughness:.38, bumpMap:paperBump, bumpScale:.8 });
-// pocket layers get a hair darker so the folds read like real paper
-const pocketSide = paperMat.clone(), pocketBottom = paperMat.clone();
-const sealMat = new THREE.MeshPhysicalMaterial({ color:SEALS[0].hex, roughness:.32, clearcoat:.7, clearcoatRoughness:.28, bumpScale:6 });
-
-/* ---------------- Envelope geometry ---------------- */
-const W = 2.2, H = 1.5, hw = W/2, hh = H/2;
-const paperExtrude = { depth:.002, bevelEnabled:true, bevelThickness:.0015, bevelSize:.012, bevelSegments:3, curveSegments:18 };
-
-const root = new THREE.Group();      // floats / rotates
-const env  = new THREE.Group();      // the envelope itself
-root.add(env); scene.add(root);
-
-// Body with the address side (back, -z) printed
-const addrTex = canvasTex(1100, 750, ()=>{});
-function drawAddress(){
-  const c = addrTex.image, g = c.getContext('2d'), w=c.width, h=c.height;
-  g.clearRect(0,0,w,h);
-  g.fillStyle='#ffffff'; g.fillRect(0,0,w,h);
-  g.fillStyle='rgba(40,38,30,.78)';
-  g.textAlign='left'; g.font='300 44px "Noto Serif Armenian", Georgia, serif';
-  g.fillText('Սիրելի հյուր,', w*.42, h*.56);
-  g.strokeStyle='rgba(40,38,30,.35)'; g.lineWidth=2;
-  [0.64,0.74].forEach(y=>{ g.beginPath(); g.moveTo(w*.42,h*y); g.lineTo(w*.9,h*y); g.stroke(); });
-  // stamp
-  g.save(); g.translate(w*.83,h*.2); g.rotate(.04);
-  g.fillStyle='rgba(0,0,0,.05)'; g.fillRect(-64,-80,128,160);
-  g.strokeStyle='rgba(40,38,30,.55)'; g.setLineDash([4,6]); g.lineWidth=3; g.strokeRect(-64,-80,128,160); g.setLineDash([]);
-  g.font='500 36px "Noto Sans Armenian", sans-serif'; g.textAlign='center'; g.fillStyle='rgba(40,38,30,.7)'; g.fillText('once.',0,12);
-  g.restore();
-  addrTex.needsUpdate = true;
+function planeUV(geo){ // map shape coordinates to 0..1 uv
+  geo.computeBoundingBox(); const b = geo.boundingBox, p = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i=0;i<p.count;i++) uv.setXY(i, (p.getX(i)-b.min.x)/(b.max.x-b.min.x), (p.getY(i)-b.min.y)/(b.max.y-b.min.y));
+  uv.needsUpdate = true; return geo;
 }
-const addrMat = new THREE.MeshPhysicalMaterial({ map:addrTex, roughness:.82, sheen:.35, sheenRoughness:.8, bumpMap:paperBump, bumpScale:.6 });
-const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, .012),
-  [paperMat, paperMat, paperMat, paperMat, paperMat, addrMat]);
-body.castShadow = body.receiveShadow = true;
-env.add(body);
 
-// Pocket: two side flaps + bottom flap (front, +z)
-function shapeMesh(shape, z, mat=paperMat){
-  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, paperExtrude), mat);
-  m.position.z = z; m.castShadow = m.receiveShadow = true; return m;
+const root = new THREE.Group(); scene.add(root);   // floats
+const phone = new THREE.Group(); root.add(phone);
+
+// titanium frame
+const bv = .05;
+const bodyGeo = new THREE.ExtrudeGeometry(rrect(W-2*bv, H-2*bv, R-bv), { depth:D-2*bv, bevelEnabled:true, bevelThickness:bv, bevelSize:bv, bevelSegments:10, curveSegments:32 });
+bodyGeo.translate(0, 0, -(D-2*bv)/2);
+const frameMat = new THREE.MeshPhysicalMaterial({ color:'#d3d0c2', metalness:1, roughness:.28, clearcoat:.4, clearcoatRoughness:.2 });
+phone.add(new THREE.Mesh(bodyGeo, frameMat));
+const FZ = D/2;  // front face z
+
+// front black glass + screen
+const glass = new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.07, H-.07, R-.035), 32),
+  new THREE.MeshPhysicalMaterial({ color:'#050505', roughness:.08, metalness:0, clearcoat:1, clearcoatRoughness:.05 }));
+glass.position.z = FZ + .0006; phone.add(glass);
+const screenMat = new THREE.MeshBasicMaterial({ color:0xffffff, toneMapped:false });
+const screen = new THREE.Mesh(planeUV(new THREE.ShapeGeometry(rrect(SW, SH, SR), 32)), screenMat);
+screen.position.z = FZ + .0012; phone.add(screen);
+const screen2Mat = new THREE.MeshBasicMaterial({ color:0xffffff, toneMapped:false, transparent:true, opacity:0, depthWrite:false });
+const screen2 = new THREE.Mesh(screen.geometry, screen2Mat);
+screen2.position.z = FZ + .0015; phone.add(screen2);
+// dynamic island
+const island = new THREE.Mesh(new THREE.ShapeGeometry(rrect(.40, .118, .059), 16), new THREE.MeshBasicMaterial({ color:0x000000 }));
+island.position.set(0, SH/2 - .11, FZ + .002); phone.add(island);
+// glass glare (slides as the phone turns)
+const glareTex = (()=>{ const c=document.createElement('canvas'); c.width=256; c.height=512; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,256,512); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.42,'rgba(255,255,255,0)');
+  gr.addColorStop(.5,'rgba(255,255,255,.55)'); gr.addColorStop(.6,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr; g.fillRect(0,0,256,512); const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; return t; })();
+const glareMat = new THREE.MeshBasicMaterial({ map:glareTex, transparent:true, opacity:.16, blending:THREE.AdditiveBlending, depthWrite:false, toneMapped:false });
+const glare = new THREE.Mesh(planeUV(new THREE.ShapeGeometry(rrect(SW, SH, SR), 32)), glareMat);
+glare.position.z = FZ + .0024; phone.add(glare);
+
+// back (never turned to the viewer, kept plain)
+const back = new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.1, H-.1, R-.05), 32), new THREE.MeshStandardMaterial({ color:'#d8d4c6', roughness:.5 }));
+back.rotation.y = Math.PI; back.position.z = -FZ - .0006; phone.add(back);
+
+// side buttons
+function sideBtn(x, y, h){ const m = new THREE.Mesh(new THREE.CapsuleGeometry(.018, h, 4, 12), frameMat); m.position.set(x, y, 0); phone.add(m); }
+sideBtn(-W/2 - .006, .78, .09);  sideBtn(-W/2 - .006, .52, .2);  sideBtn(-W/2 - .006, .24, .2);  sideBtn(W/2 + .006, .5, .32);
+
+/* ---------- Screens (long screenshots that scroll) ---------- */
+const loader = new THREE.TextureLoader();
+const maxTex = renderer.capabilities.maxTextureSize;
+const textures = [];
+function loadTex(i){
+  if (textures[i]) return textures[i];
+  textures[i] = new Promise(res => loader.load(DEMOS[i].img, t => {
+    const img = t.image;
+    if (img.height > maxTex){ // older devices: shrink to fit
+      const k = maxTex / img.height, c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = maxTex;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); t.image = c;
+    }
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    t.userData.view = Math.min(1, (t.image.width * SH / SW) / t.image.height);   // part of the image one screen shows
+    res(t);
+  }));
+  return textures[i];
 }
-const sideL = new THREE.Shape();
-sideL.moveTo(-hw, hh-.004); sideL.lineTo(-.16, .07); sideL.quadraticCurveTo(-.07, .0, -.16, -.07); sideL.lineTo(-hw, -hh+.004); sideL.closePath();
-const sideR = new THREE.Shape();
-sideR.moveTo(hw, hh-.004); sideR.lineTo(.16, .07); sideR.quadraticCurveTo(.07, .0, .16, -.07); sideR.lineTo(hw, -hh+.004); sideR.closePath();
-const bottom = new THREE.Shape();
-bottom.moveTo(-hw+.004, -hh); bottom.lineTo(-.24, .0); bottom.quadraticCurveTo(0, .14, .24, .0); bottom.lineTo(hw-.004, -hh); bottom.closePath();
-env.add(shapeMesh(sideL, .022, pocketSide), shapeMesh(sideR, .022, pocketSide), shapeMesh(bottom, .030, pocketBottom));
-
-// Top flap on a hinge at the top edge
-const hinge = new THREE.Group(); hinge.position.set(0, hh, .04); env.add(hinge);
-const flapShape = new THREE.Shape();
-flapShape.moveTo(-hw, 0); flapShape.lineTo(-.22, -.86); flapShape.quadraticCurveTo(0, -1.0, .22, -.86); flapShape.lineTo(hw, 0); flapShape.closePath();
-const flap = shapeMesh(flapShape, 0); hinge.add(flap);
-const liner = new THREE.Mesh(new THREE.ShapeGeometry(flapShape.clone(), 18), linerPlain);
-// inset the liner a little and put it on the inner face
-liner.scale.set(.93, .93, 1); liner.position.set(0, -.012, -.0025); liner.rotation.y = Math.PI;
-liner.receiveShadow = true; hinge.add(liner);
-// the liner faces -z (inner side); the outline is symmetric so rotating it keeps the shape.
-
-// Wax seal on the flap tip
-function sealShape(r){
-  const pts=[]; const n=72;
-  const ph=[Math.random()*6, Math.random()*6, Math.random()*6];
-  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2;
-    const k = 1 + .035*Math.sin(a*5+ph[0]) + .025*Math.sin(a*9+ph[1]) + .018*Math.sin(a*14+ph[2]);
-    pts.push(new THREE.Vector2(Math.cos(a)*r*k, Math.sin(a)*r*k)); }
-  return new THREE.Shape(pts);
+function showScroll(t, s){ // s: 0 = top … 1 = bottom
+  const v = t.userData.view; t.repeat.set(1, v); t.offset.set(0, (1 - v) * (1 - s));
 }
-const SR = .24;
-const sealGeo = new THREE.ExtrudeGeometry(sealShape(SR), { depth:.03, bevelEnabled:true, bevelThickness:.028, bevelSize:.035, bevelSegments:8, curveSegments:24 });
-const sealTex = canvasTex(512, 512, ()=>{}, false);
-sealTex.repeat.set(1/(2*SR*1.15), 1/(2*SR*1.15)); sealTex.offset.set(.5, .5);
-sealMat.bumpMap = sealTex;
-function drawEmblem(kind){
-  const g = sealTex.image.getContext('2d'), s=512, c=s/2;
-  g.fillStyle='#808080'; g.fillRect(0,0,s,s);
-  // soft dome: lighter in the middle
-  const dome = g.createRadialGradient(c,c,20,c,c,c); dome.addColorStop(0,'#8a8a8a'); dome.addColorStop(1,'#707070');
-  g.fillStyle=dome; g.fillRect(0,0,s,s);
-  g.save(); g.filter='blur(2.2px)';
-  // pressed inner ring (darker = lower)
-  g.strokeStyle='#5a5a5a'; g.lineWidth=10; g.beginPath(); g.arc(c,c,s*.36,0,Math.PI*2); g.stroke();
-  g.strokeStyle='#a8a8a8'; g.lineWidth=4; g.beginPath(); g.arc(c,c,s*.36+9,0,Math.PI*2); g.stroke();
-  // tiny dots around
-  g.fillStyle='#5c5c5c';
-  for(let i=0;i<36;i++){ const a=i/36*Math.PI*2; g.beginPath(); g.arc(c+Math.cos(a)*s*.42, c+Math.sin(a)*s*.42, 4, 0, Math.PI*2); g.fill(); }
-  g.strokeStyle='#c4c4c4'; g.fillStyle='#c4c4c4'; g.lineCap='round';
-  if (kind==='rings'){
-    g.lineWidth=16;
-    g.beginPath(); g.arc(c-34,c+6,62,0,Math.PI*2); g.stroke();
-    g.beginPath(); g.arc(c+34,c+6,62,0,Math.PI*2); g.stroke();
-    // small diamond
-    g.beginPath(); g.moveTo(c+34,c-84); g.lineTo(c+50,c-66); g.lineTo(c+34,c-50); g.lineTo(c+18,c-66); g.closePath(); g.fill();
-  } else if (kind==='cross'){
-    g.lineWidth=20;
-    g.beginPath(); g.moveTo(c,c-96); g.lineTo(c,c+100); g.moveTo(c-64,c-30); g.lineTo(c+64,c-30); g.stroke();
-    g.lineWidth=8; [[c,c-96],[c,c+100],[c-64,c-30],[c+64,c-30]].forEach(([x,y])=>{ g.beginPath(); g.arc(x,y,13,0,Math.PI*2); g.stroke(); });
-  } else {
-    g.font='400 230px "Noto Serif Armenian", Georgia, serif'; g.textAlign='center'; g.textBaseline='middle';
-    g.fillText('3', c, c+12);
+
+/* ---------- Label + dots ---------- */
+const dots = document.getElementById('dots'), nowTxt = document.getElementById('nowTxt'), demoLink = document.getElementById('demoLink');
+DEMOS.forEach((d, i) => { const b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label', d.name); b.innerHTML = '<i></i>';
+  b.addEventListener('click', () => goTo(i)); dots.appendChild(b); });
+function setLabel(i){
+  nowTxt.style.opacity = 0;
+  setTimeout(()=>{ nowTxt.innerHTML = `<small>${DEMOS[i].kind}</small><b>${DEMOS[i].name}</b>`; nowTxt.style.opacity = 1; }, 250);
+  demoLink.href = DEMOS[i].link;
+  [...dots.children].forEach((b, k) => { b.setAttribute('aria-current', k===i); if (k!==i) b.firstChild.style.transform = `scaleX(${k<i?1:0})`; });
+}
+
+/* ---------- Timeline ----------
+   hold → one smooth, unbroken scroll to the bottom → the next invitation fades in on the screen */
+const HOLD = 1.4, PER_SCREEN = 1.5, END = .9, FADE = 1.1;
+let cur = 0, curTex = null, phase = 'wait', pt = 0, scrollS = 0, scrollDur = 6, nextIdx = 1, nextTex = null;
+function show(i, t){
+  cur = i; curTex = t; screenMat.map = t; screenMat.needsUpdate = true;
+  scrollS = 0; showScroll(t, 0);
+  scrollDur = Math.max(4, (1 / t.userData.view - 1) * PER_SCREEN);
+  setLabel(i); loadTex((i + 1) % DEMOS.length);
+}
+function startFade(i){
+  nextIdx = i; nextTex = null; phase = 'fade'; pt = 0;
+  loadTex(i).then(t => { if (nextIdx === i){ nextTex = t; showScroll(t, 0); screen2Mat.map = t; screen2Mat.needsUpdate = true; } });
+}
+function goTo(i){ if (phase === 'fade' || phase === 'wait' || i === cur) return; startFade(i); }
+
+const easeIO = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+const easeSine = t => .5 - Math.cos(Math.PI*t)/2;
+const easeOut = t => 1 - Math.pow(1-t, 3);
+function step(dt){
+  pt += dt;
+  if (phase === 'hold'){ if (pt > HOLD){ phase = 'scroll'; pt = 0; } }
+  else if (phase === 'scroll'){
+    const k = Math.min(1, pt / scrollDur);
+    scrollS = easeSine(k); showScroll(curTex, scrollS);
+    if (k >= 1){ phase = 'end'; pt = 0; }
   }
-  g.restore();
-  sealTex.needsUpdate = true;
-}
-const seal = new THREE.Mesh(sealGeo, sealMat);
-seal.position.set(0, -.80, .028); seal.rotation.z = -.08;
-seal.castShadow = seal.receiveShadow = true;
-hinge.add(seal);
-
-// Invitation card inside
-const CW = W*.9, CH = H*.88;
-const cardTex = canvasTex(1400, Math.round(1400*CH/CW), ()=>{});
-function drawCard(o){
-  const c = cardTex.image, g = c.getContext('2d'), w=c.width, h=c.height;
-  g.fillStyle='#FBF8F1'; g.fillRect(0,0,w,h);
-  // deckle border
-  g.strokeStyle='rgba(95,100,49,.55)'; g.lineWidth=2; g.strokeRect(40,40,w-80,h-80);
-  g.textAlign='center'; g.fillStyle='#5f6431';
-  g.font='500 26px "Noto Sans Armenian", sans-serif';
-  if ('letterSpacing' in g) g.letterSpacing='6px';
-  g.fillText(o.eyebrow, w/2, h*.15);
-  if ('letterSpacing' in g) g.letterSpacing='0px';
-  // olive sprig
-  g.save(); g.translate(w/2, h*.22); g.strokeStyle='#8c9150'; g.fillStyle='#A8AE64'; g.lineWidth=3;
-  g.beginPath(); g.moveTo(-90,0); g.quadraticCurveTo(0,-14,90,0); g.stroke();
-  for(let i=-3;i<=3;i++){ if(!i) continue; const x=i*26; g.save(); g.translate(x,-6+Math.abs(i)*1.5); g.rotate(i<0?-.6:.6);
-    g.beginPath(); g.ellipse(0,-10,5,13,0,0,Math.PI*2); g.fill(); g.restore(); }
-  g.restore();
-  g.fillStyle='#23241c';
-  g.font='300 118px "Noto Serif Armenian", Georgia, serif';
-  g.fillText(o.name, w/2, h*.40);
-  g.fillStyle='#55554d'; g.font='300 36px "Noto Serif Armenian", Georgia, serif';
-  g.fillText(o.line, w/2, h*.50);
-  g.fillStyle='#23241c'; g.font='400 50px "Noto Serif Armenian", Georgia, serif';
-  g.fillText(o.date, w/2, h*.62);
-  g.fillStyle='#6f6f66'; g.font='300 30px "Noto Sans Armenian", sans-serif';
-  g.fillText(o.place, w/2, h*.68);
-  g.fillStyle='#8c9150'; g.font='500 30px "Noto Sans Armenian", sans-serif';
-  g.fillText('once.', w/2, h*.9);
-  cardTex.needsUpdate = true;
-}
-const cardMat = new THREE.MeshStandardMaterial({ map:cardTex, roughness:.75, bumpMap:paperBump, bumpScale:.35 });
-const cardEdge = new THREE.MeshStandardMaterial({ color:'#F4EFE4', roughness:.8 });
-const card = new THREE.Mesh(new THREE.BoxGeometry(CW, CH, .004), [cardEdge,cardEdge,cardEdge,cardEdge,cardMat,cardEdge]);
-card.position.set(0, -.03, .014);
-card.castShadow = card.receiveShadow = true;
-env.add(card);
-
-/* ---------------- Apply options ---------------- */
-let occ = 'wedding', envIdx = 0, sealIdx = 0;
-function shade(hex, k){ return new THREE.Color(hex).multiplyScalar(k); }
-function applyEnvelope(){
-  const e = ENVELOPES[envIdx];
-  paperMat.color.set(e.hex);
-  pocketSide.color.copy(shade(e.hex, .93));
-  pocketBottom.color.copy(shade(e.hex, .97));
-  addrMat.color.set(e.hex);
-  linerPlain.color.copy(shade(e.hex, .86));
-  document.getElementById('envName').textContent = e.name;
-}
-function applySeal(){
-  const s = SEALS[sealIdx];
-  sealMat.color.set(s.hex); sealMat.metalness = s.metal; sealMat.roughness = s.metal ? .3 : .32;
-  document.getElementById('sealName').textContent = s.name;
-}
-function applyOccasion(){
-  const o = OCCASIONS[occ];
-  drawCard(o); drawEmblem(o.emblem);
-  document.getElementById('pTitle').textContent = o.name;
-}
-document.getElementById('gold').addEventListener('change', e=>{ liner.material = e.target.checked ? linerGold : linerPlain; });
-
-function swatches(id, list, onPick){
-  const box = document.getElementById(id);
-  list.forEach((it,i)=>{
-    const b = document.createElement('button'); b.type='button';
-    b.setAttribute('aria-pressed', i===0); b.setAttribute('aria-label', it.name);
-    b.innerHTML = `<i style="background:${it.hex}${it.metal?';background-image:linear-gradient(135deg,#e7cf8f,#a47b32 60%,#d9bb72)':''}"></i>${it.name}`;
-    b.addEventListener('click', ()=>{ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); onPick(i); nudge(); });
-    box.appendChild(b);
-  });
-}
-swatches('envSw', ENVELOPES, i=>{ envIdx=i; applyEnvelope(); });
-swatches('sealSw', SEALS, i=>{ sealIdx=i; applySeal(); });
-document.querySelectorAll('#occasion button').forEach(b=>b.addEventListener('click', ()=>{
-  document.querySelectorAll('#occasion button').forEach(x=>x.setAttribute('aria-pressed', x===b));
-  occ = b.dataset.v; applyOccasion(); setOpen(true);
-}));
-
-/* ---------------- Interaction ---------------- */
-let openTarget = 0, openT = 0;          // 0 closed → 1 open (card out)
-let spinY = 0, spinV = 0, lastUser = -10;
-let drag = null, moved = 0;
-const openBtn = document.getElementById('openBtn');
-function setOpen(v){ openTarget = v ? 1 : 0; openBtn.textContent = v ? 'Փակել' : 'Բացել'; }
-openBtn.addEventListener('click', ()=>setOpen(!openTarget));
-let bounce = 0;
-function nudge(){ bounce = 1; }
-
-canvas.addEventListener('pointerdown', e=>{
-  drag = { x:e.clientX, y:e.clientY, id:e.pointerId, t:performance.now() }; moved = 0;
-});
-addEventListener('pointermove', e=>{
-  // background parallax
-  const r = stage.getBoundingClientRect();
-  const nx = (e.clientX - r.left)/r.width - .5, ny = (e.clientY - r.top)/r.height - .5;
-  document.querySelectorAll('.sky').forEach(s=>{ s.style.setProperty('--sx', (-nx*14)+'px'); s.style.setProperty('--sy', (-ny*10)+'px'); });
-  look.x = nx; look.y = ny;
-  if (!drag || e.pointerId !== drag.id) return;
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (!moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8 && e.pointerType==='touch'){ drag=null; return; } // let the page scroll
-  moved += Math.abs(dx);
-  if (moved > 4){ canvas.classList.add('is-drag'); if (canvas.hasPointerCapture && !canvas.hasPointerCapture(e.pointerId)) canvas.setPointerCapture(e.pointerId); }
-  spinV = dx * .012; spinY += spinV; drag.x = e.clientX; drag.y = e.clientY; lastUser = clock.elapsedTime;
-  hideHint();
-});
-addEventListener('pointerup', e=>{
-  if (!drag) return;
-  canvas.classList.remove('is-drag');
-  if (moved < 6){ // a tap: open / close when the envelope is hit
-    if (hitEnvelope(e)) { setOpen(!openTarget); hideHint(); }
+  else if (phase === 'end'){ if (pt > END) startFade((cur + 1) % DEMOS.length); }
+  else if (phase === 'fade'){
+    if (!nextTex){ pt = 0; }                       // still loading
+    else {
+      const k = Math.min(1, pt / FADE);
+      screen2Mat.opacity = easeIO(k);
+      if (k >= 1){ show(nextIdx, nextTex); screen2Mat.opacity = 0; phase = 'hold'; pt = 0; }
+    }
   }
-  drag = null;
-});
-addEventListener('pointercancel', ()=>{ drag=null; canvas.classList.remove('is-drag'); });
+  const bar = dots.children[cur] && dots.children[cur].firstChild;
+  if (bar) bar.style.transform = `scaleX(${phase==='fade' || phase==='end' ? 1 : scrollS})`;
+}
+
+/* ---------- Interaction: drag to turn, tap to open the demo ---------- */
+let spinY = 0, spinV = 0, lastUser = -10, drag = null, moved = 0;
 const look = { x:0, y:0 };
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-function hitEnvelope(e){
-  const r = canvas.getBoundingClientRect();
-  ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
-  ray.setFromCamera(ndc, camera);
-  return ray.intersectObject(root, true).length > 0;
-}
-let hintHidden = false;
-function hideHint(){ if (hintHidden) return; hintHidden = true; document.getElementById('hint').style.opacity = 0; }
+function hitPhone(e){ const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc, camera);
+  return ray.intersectObject(phone, true).length > 0; }
+canvas.addEventListener('pointerdown', e => { drag = { x:e.clientX, y:e.clientY, id:e.pointerId }; moved = 0; });
+addEventListener('pointermove', e => {
+  const r = banner.getBoundingClientRect();
+  look.x = (e.clientX - r.left)/r.width - .5; look.y = (e.clientY - r.top)/r.height - .5;
+  const sky = document.querySelector('.sky'); sky.style.setProperty('--sx', (-look.x*16)+'px'); sky.style.setProperty('--sy', (-look.y*10)+'px');
+  if (!drag){ if (e.target === canvas && e.pointerType === 'mouse') canvas.style.cursor = hitPhone(e) ? 'pointer' : 'default'; return; }
+  if (e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!moved && e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8){ drag = null; return; }
+  moved += Math.abs(dx);
+  if (moved > 4){ canvas.classList.add('is-drag'); try{ canvas.setPointerCapture(e.pointerId); }catch(_){} }
+  spinV = dx * .006; spinY = Math.max(-.45, Math.min(.45, spinY + spinV)); drag.x = e.clientX; drag.y = e.clientY; lastUser = clock.elapsedTime;
+});
+addEventListener('pointerup', e => {
+  if (!drag) return; canvas.classList.remove('is-drag');
+  if (moved < 6 && hitPhone(e)) window.open(DEMOS[cur].link, '_blank', 'noopener');
+  drag = null;
+});
+addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('is-drag'); });
 
-/* ---------------- Layout ---------------- */
+/* ---------- Layout: fit the phone into its box ---------- */
 function resize(){
-  const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w/h;
-  // the free box (px) where the envelope should sit: between the title and the panel
-  const sr = stage.getBoundingClientRect(), tr = document.querySelector('.title h1').getBoundingClientRect();
-  let L, R, T, B;
-  if (isMobile()){ L = 8; R = w-8; T = tr.bottom - sr.top + 14; B = h - 62; }
-  else {
-    const pr = document.querySelector('.panel').getBoundingClientRect();
-    L = tr.right - sr.left + 24; R = pr.left - sr.left - 24; T = 84; B = h - 64;
-    if (R - L < 380){ L = Math.max(24, R - 520); }  // narrow desktop: allow overlap with the big title
-  }
-  const ppu = Math.min((R-L)/2.6, (B-T)/2.75);    // pixels per 3D unit
+  const w = banner.clientWidth, h = banner.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  let L, Rr, T, B;
+  if (isMobile()){
+    const copyTop = document.querySelector('.copy').getBoundingClientRect().top - banner.getBoundingClientRect().top;
+    L = 0; Rr = w; T = 76; B = copyTop - 70;               // room for the label under the phone
+  } else { L = w*.5; Rr = w - 40; T = 92; B = h - 100; }
+  const ppu = Math.min((Rr-L)/2.2, (B-T)/3.3);             // pixels per 3D unit
   const vFov = THREE.MathUtils.degToRad(camera.fov);
   camera.position.z = h / (2*Math.tan(vFov/2)*ppu);
-  camera.setViewOffset(w, h, w/2 - (L+R)/2, h/2 - (T+B)/2, w, h);
+  camera.setViewOffset(w, h, w/2 - (L+Rr)/2, h/2 - (T+B)/2, w, h);
   camera.updateProjectionMatrix();
+  if (isMobile()) banner.style.setProperty('--phone-bottom', ((T+B)/2 + H/2*ppu) + 'px');
 }
-let lastMobile = isMobile();
-addEventListener('resize', ()=>{ resize(); if (isMobile()!==lastMobile){ lastMobile=isMobile(); paintSkies(); } });
+addEventListener('resize', resize);
 
-/* ---------------- Animation ---------------- */
+/* ---------- Render loop ---------- */
 const clock = new THREE.Clock();
-const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-const seg = (t,a,b) => Math.min(1, Math.max(0, (t-a)/(b-a)));
-let intro = reduceMotion ? 1 : 0;
-let running = true;
-
+let intro = reduceMotion ? 1 : 0, running = true;
 function tick(){
   if (!running) return;
   const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if (intro < 1) intro = Math.min(1, intro + dt/2.0);
+  const ie = easeOut(intro);
+  if (phase === 'wait' && curTex && intro > .6){ phase = 'hold'; pt = 0; }
+  if (phase !== 'wait') step(reduceMotion ? dt*.6 : dt);
 
-  // intro: the envelope drifts down from above and settles
-  if (intro < 1) intro = Math.min(1, intro + dt/1.8);
-  const ie = 1 - Math.pow(1-intro, 3);
-
-  // open / close
-  const speed = dt / 1.6;
-  openT += Math.sign(openTarget - openT) * Math.min(Math.abs(openTarget - openT), speed);
-  const flapK = ease(seg(openT, 0, .5));
-  const cardK = ease(seg(openT, .42, 1));
-  hinge.rotation.x = -Math.PI * 1.08 * flapK;
-  card.position.y = -.03 + .64 * cardK;
-  // once the flap is up, tuck its hinge behind the card so the card slides out in front of it
-  hinge.position.z = .04 - .0335 * ease(seg(openT, .3, .5));
-
-  // spin: user drag with inertia; gently returns to face front when idle
-  if (!drag){ spinV *= .92; spinY += spinV; }
-  const idle = t - lastUser > 2.2;
-  if (idle || openTarget){ const front = Math.round(spinY/(Math.PI*2))*Math.PI*2; spinY += (front - spinY) * Math.min(1, dt*2.2); }
-
+  if (!drag){ spinV *= .9; spinY = Math.max(-.45, Math.min(.45, spinY + spinV)); }
+  if (t - lastUser > 1.5) spinY += (0 - spinY) * Math.min(1, dt*2);
   const sway = reduceMotion ? 0 : 1;
-  root.rotation.y = spinY + (Math.sin(t*.45)*.22 + look.x*.25) * sway * (1-.6*cardK) + (1-ie)*1.4;
-  root.rotation.x = (Math.sin(t*.6)*.05 + look.y*.12) * sway + .08*cardK - (1-ie)*.3;
-  root.rotation.z = Math.sin(t*.38)*.035*sway + (1-ie)*-.2;
-  root.position.y = (Math.sin(t*.8)*.05*sway) - .3*cardK + (1-ie)*2.4;
-  bounce *= .9; root.scale.setScalar(1 + bounce*.025*Math.sin(t*20));
-
+  const dip = phase === 'fade' && nextTex ? Math.sin(Math.min(1, pt/FADE) * Math.PI) : 0;   // a soft breath during the change
+  root.rotation.y = spinY + (Math.sin(t*.42)*.14 - .16 + look.x*.2) * sway + (1-ie)*1.1;
+  root.rotation.x = (Math.sin(t*.55)*.035 + look.y*.08) * sway - (1-ie)*.35;
+  root.rotation.z = (Math.sin(t*.36)*.022 + .03) * sway + (1-ie)*-.25;
+  root.position.y = Math.sin(t*.8)*.04*sway + (1-ie)*3.4;
+  root.position.z = -dip * .18;
+  glareTex.offset.x = root.rotation.y * .5;
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
+new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting && !document.hidden; if (running && !was){ clock.getDelta(); requestAnimationFrame(tick); } }).observe(banner);
+document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden; if (running && !was){ clock.getDelta(); requestAnimationFrame(tick); } });
 
-/* pause when the stage is off-screen or the tab is hidden */
-new IntersectionObserver(([en])=>{ const was=running; running = en.isIntersecting && !document.hidden; if(running && !was){ clock.getDelta(); requestAnimationFrame(tick);} }).observe(stage);
-document.addEventListener('visibilitychange', ()=>{ const was=running; running = !document.hidden; if(running && !was){ clock.getDelta(); requestAnimationFrame(tick);} });
-
-/* ---------------- Start ---------------- */
-(async ()=>{
-  try{
-    await Promise.all([
-      document.fonts.load('300 100px "Noto Serif Armenian"', 'Անի'),
-      document.fonts.load('400 100px "Noto Serif Armenian"', '19'),
-      document.fonts.load('500 30px "Noto Sans Armenian"', 'ՀԱՐ'),
-    ]);
-  }catch(e){}
-  drawAddress(); applyEnvelope(); applySeal(); applyOccasion();
-  resize();
-  requestAnimationFrame(tick);
-  if (!reduceMotion) setTimeout(()=>{ if (!openTarget && t0Untouched()) setOpen(true); }, 2400);
-})();
-function t0Untouched(){ return lastUser < 0; }
+/* ---------- Start ---------- */
+resize();
+requestAnimationFrame(tick);
+loadTex(0).then(t => show(0, t));
+document.fonts && document.fonts.ready.then(resize);
 </script>
 </body>
 </html>
